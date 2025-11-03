@@ -2,16 +2,16 @@
 
 ## Authors
 - Przemysław Twarowski
-- Wiktor Trawiński
+- Bartosz Paszkiewicz
 - Cezary Jankowski
 - Wiktor Trawiński
 
 
-### Aplication
+## Aplication
 
 The main goal of this project is to build an app which ..
 
-# Technologies
+## Technologies
 1. GUI ..
 2. main logic  ...
 3. Database  ..
