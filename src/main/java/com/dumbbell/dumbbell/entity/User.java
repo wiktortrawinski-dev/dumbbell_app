@@ -2,6 +2,7 @@ package com.dumbbell.dumbbell.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -30,5 +31,7 @@ public class User {
             unique = true
     )
     private String emailAddress;
+
+    @CreationTimestamp
     private LocalDateTime createdAt;
 }

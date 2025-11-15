@@ -2,6 +2,7 @@ package com.dumbbell.dumbbell.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -34,6 +35,8 @@ public class Workout {
     @Column(
             nullable = false
     )
+
+    @CreationTimestamp
     private LocalDateTime workoutDate;
 
     private String title;
