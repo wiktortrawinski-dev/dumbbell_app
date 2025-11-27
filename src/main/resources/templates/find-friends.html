@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Znajdź znajomych</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+<h1>Lista Użytkowników</h1>
+<hr>
+
+<div class="row">
+    <div th:each="user : ${users}" class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title" th:text="${user.username}">Nazwa Użytkownika</h5>
+                <p class="card-text" th:text="${user.emailAddress}">email@email.com</p>
+
+                <div class="d-flex gap-2">
+                    <form th:action="@{/relationships/follow/{id}(id=${user.userId})}" method="post">
+                        <button type="submit" class="btn btn-primary">Obserwuj</button>
+                    </form>
+
+                    <form th:action="@{/relationships/unfollow/{id}(id=${user.userId})}" method="post">
+                        <button type="submit" class="btn btn-outline-danger">Przestań</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
