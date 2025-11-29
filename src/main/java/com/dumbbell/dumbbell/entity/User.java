@@ -31,6 +31,7 @@ public class User {
             unique = true
     )
     private String emailAddress;
+    private String userRole;
 
     @CreationTimestamp
     private LocalDateTime createdAt;
