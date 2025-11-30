@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
 @RestController
 @RequestMapping("/api/exercise_definitions")
 public class ExerciseDefinitionController {
@@ -19,6 +18,9 @@ public class ExerciseDefinitionController {
     public List<ExerciseDefinition> getAll() {
         return service.getAll();
     }
-    @GetMapping("/test")
 
+    @GetMapping("/test")
+    public String test() {
+        return "Test działa!";
+    }
 }
