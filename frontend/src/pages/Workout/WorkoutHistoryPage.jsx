@@ -11,7 +11,7 @@ const WorkoutHistoryPage = () => {
 
     return (
         <div style={{ maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
-            <h2>Historia treningów</h2>
+            <h2>Training history</h2>
             <p>Na razie brak zapisanych treningów.</p>
             <button
                 onClick={handleAddWorkout}

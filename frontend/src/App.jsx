@@ -8,13 +8,16 @@ import RegisterPage from './pages/Auth/RegisterPage';
 import CreateWorkoutPage from './pages/Workout/CreateWorkoutPage.jsx';
 import WorkoutHistoryPage from "./pages/Workout/WorkoutHistoryPage.jsx";
 import AddExercisePage from "./pages/Workout/AddExercisePage.jsx";
+import MainPage from "./pages/MainPage.jsx"
+import Navbar from './Navbar';
 function App() {
   return (
 
     <Router>
       <div className="App">
-
-        <Routes>
+          <Navbar />
+          <div style={{ paddingTop: '70px' }}>
+          <Routes>
           
           {/* TRASA 1: Strona główna */}
           {/*  http://localhost:5173/ */}
@@ -51,7 +54,12 @@ function App() {
                 path="/addexercise"
                 element={<AddExercisePage />}
             />
+            <Route
+                path="/main"
+                element={<MainPage />}
+            />
         </Routes>
+          </div>
       </div>
     </Router>
   );

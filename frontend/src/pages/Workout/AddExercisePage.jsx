@@ -12,7 +12,7 @@ const AddExercisePage = () => {
 
     // Pobieranie wszystkich ćwiczeń z backendu
     useEffect(() => {
-        fetch('http://localhost:8080/api/exercise-definitions')
+        fetch('http://localhost:8080/api/exercise_definitions')
             .then(res => res.json())
             .then(data => setExercises(data))
             .catch(err => console.error('Błąd pobierania ćwiczeń:', err));
