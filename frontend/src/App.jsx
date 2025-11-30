@@ -5,7 +5,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import HomePage from './pages/Auth/HomePage';
 import LoginPage from './pages/Auth/LoginPage';
 import RegisterPage from './pages/Auth/RegisterPage';
-
+import CreateWorkoutPage from './pages/Workout/CreateWorkoutPage.jsx';
+import WorkoutHistoryPage from "./pages/Workout/WorkoutHistoryPage.jsx";
+import AddExercisePage from "./pages/Workout/AddExercisePage.jsx";
 function App() {
   return (
 
@@ -37,7 +39,18 @@ function App() {
           
           {/* Tu można dodać inne trasy dla zalogowanych użytkowników, np.: */}
           {/* <Route path="/dashboard" element={<DashboardPage />} /> */}
-          
+            <Route
+                path="/createworkout"
+                element={<CreateWorkoutPage />}
+            />
+            <Route
+                path="/workouthistory"
+                element={<WorkoutHistoryPage />}
+            />
+            <Route
+                path="/addexercise"
+                element={<AddExercisePage />}
+            />
         </Routes>
       </div>
     </Router>
