@@ -1,4 +1,4 @@
-package com.dumbbell.dumbbell.entity.workout;
+package com.dumbbell.dumbbell.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
