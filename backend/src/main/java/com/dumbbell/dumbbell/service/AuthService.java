@@ -33,12 +33,15 @@ public class AuthService {
         if (userRepository.existsByUsername(request.username())) {
             throw new IllegalStateException("Użytkownik o nazwie: " + request.username() + " już istnieje.");
         }
+        if (userRepository.existsByEmailAddress(request.email())) {
+            throw new IllegalStateException("Adres e-mail '" + request.email() + "' jest już używany.");
+        }
 
 
         // --- 2. Tworzenie i hashowanie hasła ---
         User newUser = User.builder()
                 .username(request.username())
-                .emailAddress(request.emailAddress())
+                .emailAddress(request.email())
 
                 .passwordHash(passwordEncoder.encode(request.password()))
 

@@ -35,7 +35,8 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         // Dostosuj port, jeśli Twoje IDE/Frontend działa na innym
-        configuration.setAllowedOrigins(Arrays.asList("http://localhost:63342", "http://localhost:3000"));
+        configuration.setAllowedOrigins(Arrays.asList("http://localhost:63342", "http://localhost:3000",
+                "http://localhost:5173"));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
         configuration.setAllowCredentials(true);
@@ -60,7 +61,7 @@ public class SecurityConfig {
                 // 4. Autoryzacja
                 .authorizeHttpRequests(auth -> auth
                         // Zezwól na rejestrację i logowanie (tylko metody POST)
-                        .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
 
                         // Opcjonalnie: Zezwól na pre-flight CORS (OPTIONS)
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
