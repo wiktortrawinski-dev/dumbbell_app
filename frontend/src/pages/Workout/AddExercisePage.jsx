@@ -1,102 +1,85 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useWorkoutStore } from '../../store/workoutStore'
 
 const AddExercisePage = () => {
-    const [exercises, setExercises] = useState([]);
-    const [selectedExercises, setSelectedExercises] = useState([]);
-    const navigate = useNavigate();
-    const location = useLocation();
+    const [exercises, setExercises] = useState([])
+    const [loading, setLoading] = useState(true)
+    const navigate = useNavigate()
+    const addExercise = useWorkoutStore((s) => s.addExercise)
 
-    // Możemy przekazać aktualny workout przez state w navigate()
-    const currentWorkout = location.state?.workout || null;
-
-    // Pobieranie wszystkich ćwiczeń z backendu
     useEffect(() => {
         fetch('http://localhost:8080/api/exercise_definitions')
-            .then(res => res.json())
-            .then(data => setExercises(data))
-            .catch(err => console.error('Błąd pobierania ćwiczeń:', err));
-    }, []);
+            .then((r) => r.json())
+            .then((data) => {
+                setExercises(data)
+                setLoading(false)
+            })
+            .catch(() => setLoading(false))
+    }, [])
 
-    const handleAddExercise = (exercise) => {
-        // Dodajemy do listy wybranych ćwiczeń
-        setSelectedExercises(prev => [...prev, exercise]);
-    };
+    const handleAdd = (ex) => {
+        addExercise(ex)
+        navigate(-1)
+    }
 
-    const handleSaveWorkout = async () => {
-        if (!currentWorkout) {
-            alert('Brak aktualnego treningu!');
-            return;
-        }
-
-        try {
-            // Dodajemy wybrane ćwiczenia do backendu dla tego treningu
-            const res = await fetch(`http://localhost:8080/api/workouts/${currentWorkout.workoutId}/add-exercises`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(selectedExercises)
-            });
-
-            if (!res.ok) throw new Error('Błąd dodawania ćwiczeń');
-
-            alert('Ćwiczenia dodane do treningu!');
-            navigate('/createworkout'); // wracamy do strony treningu
-        } catch (err) {
-            console.error(err);
-            alert('Nie udało się dodać ćwiczeń');
-        }
-    };
+    if (loading) return <div style={{ textAlign: 'center', padding: '4rem', fontSize: '1.2rem' }}>Loading...</div>
 
     return (
-        <div style={{ maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
-            <h2>Dodaj ćwiczenia do treningu</h2>
+        <div style={{ maxWidth: '700px', margin: '2rem auto', padding: '1rem' }}>
+            <h1 style={{ textAlign: 'center', color: '#646cff', marginBottom: '2rem' }}>
+                Choose exercise
+            </h1>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center', margin: '1rem 0' }}>
-                {exercises.map(ex => (
+            <div
+                style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+                    gap: '1rem',
+                    margin: '2rem 0',
+                }}
+            >
+                {exercises.map((ex) => (
                     <button
                         key={ex.exerciseDefinitionId}
-                        onClick={() => handleAddExercise(ex)}
+                        onClick={() => handleAdd(ex)}
                         style={{
-                            padding: '0.5rem 1rem',
-                            borderRadius: '6px',
+                            padding: '1.4rem',
+                            borderRadius: '12px',
                             backgroundColor: '#646cff',
-                            color: '#fff',
+                            color: 'white',
                             border: 'none',
-                            cursor: 'pointer'
+                            fontWeight: '600',
+                            cursor: 'pointer',
+                            transition: '0.2s',
                         }}
+                        onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#535bf2')}
+                        onMouseOut={(e) => (e.currentTarget.style.backgroundColor = '#646cff')}
                     >
                         {ex.name}
+                        <br />
+                        <small style={{ opacity: 0.9 }}>{ex.bodyPart || 'Całe ciało'}</small>
                     </button>
                 ))}
             </div>
 
-            {selectedExercises.length > 0 && (
-                <div style={{ marginTop: '1rem' }}>
-                    <h3>Wybrane ćwiczenia:</h3>
-                    <ul>
-                        {selectedExercises.map((ex, index) => (
-                            <li key={index}>{ex.name}</li>
-                        ))}
-                    </ul>
-                    <button
-                        onClick={handleSaveWorkout}
-                        style={{
-                            padding: '0.8rem 1.5rem',
-                            fontSize: '1rem',
-                            cursor: 'pointer',
-                            borderRadius: '8px',
-                            backgroundColor: '#28a745',
-                            color: '#fff',
-                            border: 'none',
-                            marginTop: '1rem'
-                        }}
-                    >
-                        Zapisz ćwiczenia do treningu
-                    </button>
-                </div>
-            )}
+            <div style={{ textAlign: 'center' }}>
+                <button
+                    onClick={() => navigate(-1)}
+                    style={{
+                        padding: '0.8rem 2rem',
+                        background: '#999',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '8px',
+                        cursor: 'pointer',
+                    }}
+                >
+                    Cancel
+                </button>
+            </div>
         </div>
-    );
-};
+    )
+}
 
-export default AddExercisePage;
+export default AddExercisePage

@@ -1,72 +1,78 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useWorkoutStore } from '../../store/workoutStore'
 
 const CreateWorkoutPage = () => {
-    const [secondsElapsed, setSecondsElapsed] = useState(0);
-    const [selectedExercises, setSelectedExercises] = useState([]);
+    const navigate = useNavigate()
+    const { exercises, secondsElapsed, startTimer, tick, clearWorkout } = useWorkoutStore()
 
-    const navigate = useNavigate();
-
-    const handleAddExercise = () => {
-        navigate('/addexercise');
-    };
-
-    // Timer startuje po wejściu
+    // Timer – uruchamiamy raz i co sekundę aktualizujemy
     useEffect(() => {
-        const interval = setInterval(() => {
-            setSecondsElapsed(prev => prev + 1);
-        }, 1000);
+        startTimer()
+        const interval = setInterval(() => tick(), 1000)
+        return () => clearInterval(interval)
+    }, [startTimer, tick])
 
-        return () => clearInterval(interval);
-    }, []);
-
-    // Pobieranie ćwiczeń wybranych na stronie AddExercise
-    useEffect(() => {
-        const saved = JSON.parse(localStorage.getItem("pendingExercises") || "[]");
-        setSelectedExercises(saved);
-    }, []);
-
-    // Zapis treningu (na razie tylko exercises)
-    const handleSave = () => {
-        alert("Saving workout with exercises:\n" + JSON.stringify(selectedExercises, null, 2));
-    };
-
-    const formatTime = (totalSeconds) => {
-        const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
-        const seconds = (totalSeconds % 60).toString().padStart(2, '0');
-        return `${minutes}:${seconds}`;
-    };
+    const formatTime = (s) => {
+        const m = String(Math.floor(s / 60)).padStart(2, '0')
+        const sec = String(s % 60).padStart(2, '0')
+        return `${m}:${sec}`
+    }
 
     return (
-        <div style={{ maxWidth: '600px', margin: '0 auto', padding: '2rem' }}>
-            <h2>Your workout</h2>
+        <div style={{ maxWidth: '600px', margin: '0 auto', padding: '2rem', fontFamily: 'system-ui' }}>
+            <h1 style={{ textAlign: 'center', color: '#646cff' }}>Twój trening</h1>
 
-            {/* Timer */}
-            <div style={{ marginBottom: '1rem', fontSize: '1.2rem', fontWeight: 'bold' }}>
-                Timer: {formatTime(secondsElapsed)}
+            <div style={{ textAlign: 'center', fontSize: '3.8rem', fontWeight: 'bold', color: '#646cff', margin: '2rem 0' }}>
+                {formatTime(secondsElapsed)}
             </div>
 
-            {/* Przycisk dodania ćwiczeń */}
-            <button onClick={handleAddExercise} style={{ marginBottom: '2rem' }}>
-                ADD EXERCISE
-            </button>
+            <div style={{ textAlign: 'center', margin: '2rem 0' }}>
+                <button
+                    onClick={() => navigate('/addexercise')}
+                    style={{
+                        padding: '1rem 3rem',
+                        fontSize: '1.2rem',
+                        backgroundColor: '#646cff',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '12px',
+                        cursor: 'pointer',
+                    }}
+                >
+                    + ADD EXERCISE
+                </button>
+            </div>
 
-            <h3>Exercises:</h3>
-            {selectedExercises.length === 0 && <p>No exercises added yet.</p>}
-            <ul>
-                {selectedExercises.map((ex, index) => (
-                    <li key={index}>
-                        {ex.name} ({ex.bodyPart})
-                    </li>
-                ))}
-            </ul>
+            <h2>exercises ({exercises.length})</h2>
+            {exercises.length === 0 ? (
+                <p style={{ textAlign: 'center', color: '#888', fontStyle: 'italic' }}>
+                    Start your workout!!!
+                </p>
+            ) : (
+                <ul style={{ padding: 0, listStyle: 'none' }}>
+                    {exercises.map((ex) => (
+                        <li
+                            key={ex.tempId}
+                            style={{
+                                background: '#f0f2ff',
+                                padding: '1.2rem',
+                                margin: '0.8rem 0',
+                                borderRadius: '12px',
+                                boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                            }}
+                        >
+                            <strong style={{ color: '#646cff' }}>{ex.name}</strong>
+                            <br />
+                            <small style={{ color: '#666' }}>{ex.bodyPart || 'Całe ciało'}</small>
+                        </li>
+                    ))}
+                </ul>
+            )}
 
-            {/* Zapis treningu */}
-            <button onClick={handleSave} style={{ marginTop: '2rem' }}>
-                SAVE WORKOUT
-            </button>
+
         </div>
-    );
-};
+    )
+}
 
-export default CreateWorkoutPage;
+export default CreateWorkoutPage
