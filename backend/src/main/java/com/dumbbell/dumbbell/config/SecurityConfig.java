@@ -65,6 +65,8 @@ public class SecurityConfig {
                         // Opcjonalnie: Zezwól na pre-flight CORS (OPTIONS)
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
+                        .requestMatchers("/", "/error").permitAll()
+
                         // Wszystko inne wymaga uwierzytelnienia
                         .anyRequest().authenticated()
                 );
