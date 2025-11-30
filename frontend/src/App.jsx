@@ -1,35 +1,47 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+// 2.  komponenty, które będą wyświetlane jako strony
+import HomePage from './pages/Auth/HomePage';
+import LoginPage from './pages/Auth/LoginPage';
+import RegisterPage from './pages/Auth/RegisterPage';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+
+    <Router>
+      <div className="App">
+
+        <Routes>
+          
+          {/* TRASA 1: Strona główna */}
+          {/*  http://localhost:5173/ */}
+          <Route 
+            path="/" 
+            element={<HomePage />} 
+          />
+          
+          {/* TRASA 2: Logowanie */}
+          {/*  http://localhost:5173/login */}
+          <Route 
+            path="/login" 
+            element={<LoginPage />} 
+          />
+          
+          {/* TRASA 3: Rejestracja */}
+          {/* http://localhost:5173/register */}
+          <Route 
+            path="/register" 
+            element={<RegisterPage />} 
+          />
+          
+          {/* Tu można dodać inne trasy dla zalogowanych użytkowników, np.: */}
+          {/* <Route path="/dashboard" element={<DashboardPage />} /> */}
+          
+        </Routes>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </Router>
+  );
 }
 
-export default App
+export default App;
