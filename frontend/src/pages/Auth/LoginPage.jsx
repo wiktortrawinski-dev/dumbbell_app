@@ -1,21 +1,80 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import './LoginPage.css';
+
 const LoginPage = () => {
+  const navigate = useNavigate();
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
+  const [isError, setIsError] = useState(false);
+
+
+  useEffect(() => {
+    if (message) {
+      const timer = setTimeout(() => {
+        setMessage('');
+        setIsError(false);
+      }, 3000);
+
+
+      return () => clearTimeout(timer);
+    }
+  }, [message]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // logika BACKENDU (np. axios.post('/api/login', ...))
-    console.log('Logowanie:', { username, password });
+    setMessage('');
+    setIsError(false);
+
+    const loginData = { username, password };
+
+    axios.post('/api/auth/login', loginData)
+      .then(response => {
+
+        const token = response.data.token;
+        localStorage.setItem('authToken', token);
+
+
+        setMessage('Logowanie udane! Przekierowanie...');
+        setIsError(false);
+
+
+        setTimeout(() => {
+             navigate('/home');
+        }, 1500);
+
+      })
+      .catch(error => {
+        setIsError(true);
+
+        if (error.response && error.response.status === 401) {
+
+            setMessage("Nieprawidłowa nazwa użytkownika lub hasło.");
+        } else {
+
+            setMessage('Wystąpił nieoczekiwany błąd logowania. Spróbuj później.');
+        }
+      });
   };
 
   return (
       <div className="login-page">
         <div className="auth-container">
           <h2>Logowanie</h2>
+
+
+          {message && (
+            <div className={`message-box ${isError ? 'error' : 'success'}`}>
+              {isError && <span>BŁĄD: </span>}
+              {message}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit}>
-            <div>
+            <div className="form-group">
               <label>Nazwa użytkownika:</label>
               <input
                 type="text"
@@ -24,7 +83,7 @@ const LoginPage = () => {
                 required
               />
             </div>
-            <div>
+            <div className="form-group">
               <label>Hasło:</label>
               <input
                 type="password"
@@ -35,7 +94,7 @@ const LoginPage = () => {
             </div>
             <button type="submit">Zaloguj się</button>
           </form>
-          <p>Nie masz konta? <a href="/register">Zarejestruj się</a></p>
+          <p className="redirect-text">Nie masz konta? <a href="/register">Zarejestruj się</a></p>
         </div>
       </div>
   );

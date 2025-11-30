@@ -47,3 +47,35 @@ button {
 button:hover {
   background-color: #0056b3;
 }
+
+.message-box {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.message-box.error {
+    color: white;
+    background-color: #d9534f;
+    border: 1px solid #c9302c;
+}
+
+
+.message-box.success {
+    color: #3c763d;
+    background-color: #dff0d8;
+    border: 1px solid #d6e9c6;
+}
+
+.redirect-text {
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.redirect-text a {
+    color: #007bef;
+    text-decoration: none;
+}

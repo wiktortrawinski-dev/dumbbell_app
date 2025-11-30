@@ -23,7 +23,7 @@ function AppWrapper() {
             <div style={{ paddingTop: showNavbar ? '70px' : '0px' }}>
                 <Routes>
                     <Route path="/" element={<EntryPage />} />
-                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/login" element={<LoginPage />}/>
                     <Route path="/register" element={<RegisterPage />} />
                     <Route path="/createworkout" element={<CreateWorkoutPage />} />
                     <Route path="/workouthistory" element={<WorkoutHistoryPage />} />
