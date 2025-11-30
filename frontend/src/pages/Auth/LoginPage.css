@@ -4,15 +4,16 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #f0f2f5;
+  width: 100vw;
+  background-color: #ADADAD;
 }
 
 
 .auth-container {
-  background-color: white;
+  background-color: #4FA18E;
   padding: 2rem;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Ci
+  box-shadow: 0 4px 12px rgba(10, 0, 3, 0.1); /* Ci
   width: 100%;
   max-width: 400px;
   text-align: center;        /* wyśrodkowanie tekstu wewnątrz */
@@ -29,12 +30,13 @@ input {
   padding: 10px;
   margin-top: 5px;
   box-sizing: border-box;
+  background-color: #969696
 }
 
 button {
   width: 100%;
   padding: 10px;
-  background-color: #007bff;
+  background-color: #007bef;
   color: white;
   border: none;
   border-radius: 4px;

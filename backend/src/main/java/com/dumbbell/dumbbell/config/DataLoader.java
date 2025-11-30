@@ -2,8 +2,10 @@ package com.dumbbell.dumbbell.config;
 
 import com.dumbbell.dumbbell.entity.Relationship;
 import com.dumbbell.dumbbell.entity.User;
+import com.dumbbell.dumbbell.entity.Workout;
 import com.dumbbell.dumbbell.repository.RelationshipRepository;
 import com.dumbbell.dumbbell.repository.UserRepository;
+import com.dumbbell.dumbbell.repository.WorkoutRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -14,10 +16,14 @@ public class DataLoader implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final RelationshipRepository relationshipRepository;
+    private final WorkoutRepository workoutRepository;
 
-    public DataLoader(UserRepository userRepository, RelationshipRepository relationshipRepository) {
+    public DataLoader(UserRepository userRepository,
+                      RelationshipRepository relationshipRepository,
+                      WorkoutRepository workoutRepository) {
         this.userRepository = userRepository;
         this.relationshipRepository = relationshipRepository;
+        this.workoutRepository = workoutRepository;
     }
 
     @Override
@@ -77,6 +83,20 @@ public class DataLoader implements CommandLineRunner {
                     .build();
 
             relationshipRepository.saveAll(List.of(r1, r2, r3, r4));
+
+            Workout workout_marek = Workout.builder()
+                    .user(marek)
+                    .title("klata")
+                    .build();
+
+            workoutRepository.save(workout_marek);
+
+            Workout workout_robert = Workout.builder()
+                    .user(robert)
+                    .title("plecy")
+                    .build();
+
+            workoutRepository.save(workout_robert);
         }
     }
 }
