@@ -67,6 +67,8 @@ public class SecurityConfig {
 
                         .requestMatchers("/", "/error").permitAll()
 
+                        .requestMatchers(HttpMethod.GET, "/api/community/feed").permitAll()
+
                         // Wszystko inne wymaga uwierzytelnienia
                         .anyRequest().authenticated()
                 );
