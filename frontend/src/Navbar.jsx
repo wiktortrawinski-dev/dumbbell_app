@@ -29,7 +29,7 @@ const Navbar = () => {
 
     return (
         <nav style={navStyle}>
-            <Link to="/main" style={linkStyle}>Home</Link>
+            <Link to="/home" style={linkStyle}>Home</Link>
             <Link to="/" style={linkStyle}>Friends</Link>
             <Link to="/workouthistory" style={linkStyle}>Workout History</Link>
             <Link to="/" style={linkStyle}>Statistics</Link>

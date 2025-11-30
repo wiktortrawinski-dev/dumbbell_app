@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const HomePage = () => {
+const EntryPage = () => {
   return (
     <div>
       <h1>Witaj w aplikacji DUMBbell!</h1>
@@ -13,4 +13,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage;
+export default EntryPage;
