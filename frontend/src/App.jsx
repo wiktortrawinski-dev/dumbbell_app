@@ -1,7 +1,5 @@
-
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
-// komponenty
 import EntryPage from './pages/Auth/EntryPage';
 import LoginPage from './pages/Auth/LoginPage';
 import RegisterPage from './pages/Auth/RegisterPage';
@@ -10,10 +8,10 @@ import WorkoutHistoryPage from "./pages/Workout/WorkoutHistoryPage.jsx";
 import AddExercisePage from "./pages/Workout/AddExercisePage.jsx";
 import Navbar from './Navbar';
 import HomePage from "./pages/HomePage.jsx"
+import FeedPage from "./pages/Community/FeedPage.jsx"
 
 function AppWrapper() {
     const location = useLocation();
-
 
     const noNavbarPaths = ['/', '/register', '/login'];
 
@@ -31,6 +29,7 @@ function AppWrapper() {
                     <Route path="/workouthistory" element={<WorkoutHistoryPage />} />
                     <Route path="/addexercise" element={<AddExercisePage />} />
                     <Route path="/home" element={<HomePage />} />
+                    <Route path="/feed" element={<FeedPage />} />
                 </Routes>
             </div>
         </div>
