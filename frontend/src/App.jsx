@@ -5,14 +5,19 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import HomePage from './pages/Auth/HomePage';
 import LoginPage from './pages/Auth/LoginPage';
 import RegisterPage from './pages/Auth/RegisterPage';
-
+import CreateWorkoutPage from './pages/Workout/CreateWorkoutPage.jsx';
+import WorkoutHistoryPage from "./pages/Workout/WorkoutHistoryPage.jsx";
+import AddExercisePage from "./pages/Workout/AddExercisePage.jsx";
+import MainPage from "./pages/MainPage.jsx"
+import Navbar from './Navbar';
 function App() {
   return (
 
     <Router>
       <div className="App">
-
-        <Routes>
+          <Navbar />
+          <div style={{ paddingTop: '70px' }}>
+          <Routes>
           
           {/* TRASA 1: Strona główna */}
           {/*  http://localhost:5173/ */}
@@ -37,8 +42,24 @@ function App() {
           
           {/* Tu można dodać inne trasy dla zalogowanych użytkowników, np.: */}
           {/* <Route path="/dashboard" element={<DashboardPage />} /> */}
-          
+            <Route
+                path="/createworkout"
+                element={<CreateWorkoutPage />}
+            />
+            <Route
+                path="/workouthistory"
+                element={<WorkoutHistoryPage />}
+            />
+            <Route
+                path="/addexercise"
+                element={<AddExercisePage />}
+            />
+            <Route
+                path="/main"
+                element={<MainPage />}
+            />
         </Routes>
+          </div>
       </div>
     </Router>
   );
