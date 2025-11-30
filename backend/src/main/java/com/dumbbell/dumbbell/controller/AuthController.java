@@ -6,8 +6,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.dumbbell.dumbbell.dto.RegisterRequest;
 import com.dumbbell.dumbbell.dto.LoginRequest;
-
-
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import java.util.HashMap;
+import java.util.Map;
 //kontroler
 @RestController
 @RequestMapping("/auth")
@@ -26,10 +28,21 @@ public class AuthController {
             return new ResponseEntity<>("Udało się pomyślnie zarejestrować", HttpStatus.CREATED);
 
         } catch (IllegalStateException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST); //user juz istnieje
 
-        } catch (Exception e) {
-            return new ResponseEntity<>("Wystąpił nieoczekiwany bład serwera", HttpStatus.INTERNAL_SERVER_ERROR);
+            Map<String, Object> body = new HashMap<>();
+            body.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+
+        } catch (DataIntegrityViolationException e) {
+
+            Map<String, Object> body = new HashMap<>();
+            body.put("message", "Użytkownik lub e-mail może już istnieć.");
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+        }catch (Exception e) {
+
+            System.err.println("Nieoczekiwany błąd serwera: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Wystąpił nieoczekiwany błąd serwera.");
         }
 
     }
