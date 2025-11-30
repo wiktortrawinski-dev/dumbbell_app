@@ -31,6 +31,7 @@ public class AuthController {
         } catch (Exception e) {
             return new ResponseEntity<>("Wystąpił nieoczekiwany bład serwera", HttpStatus.INTERNAL_SERVER_ERROR);
         }
+
     }
 
     @PostMapping("/login")
