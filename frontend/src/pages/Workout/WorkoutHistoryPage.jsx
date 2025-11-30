@@ -5,14 +5,14 @@ const WorkoutHistoryPage = () => {
     const navigate = useNavigate();
 
     const handleAddWorkout = () => {
-        // Przekierowanie do strony tworzenia treningu
+
         navigate('/createworkout');
     };
 
     return (
         <div style={{ maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
             <h2>Training history</h2>
-            <p>Na razie brak zapisanych treningów.</p>
+            <p>0 saved workouts</p>
             <button
                 onClick={handleAddWorkout}
                 style={{
