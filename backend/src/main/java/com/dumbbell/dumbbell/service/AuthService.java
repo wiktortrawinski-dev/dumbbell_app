@@ -9,23 +9,22 @@ import org.springframework.transaction.annotation.Transactional;
 import com.dumbbell.dumbbell.dto.RegisterRequest;
 import com.dumbbell.dumbbell.dto.LoginRequest;
 import java.util.Optional;
-
+import com.dumbbell.dumbbell.service.JwtService;
 
 
 @Service
 public class AuthService {
-
+    private final JwtService jwtService;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
-    /**
-     * Logika rejestracji nowego użytkownika.
-     */
+
     @Transactional
     public User registerUser(RegisterRequest request) {
 
@@ -38,7 +37,7 @@ public class AuthService {
         }
 
 
-        // --- 2. Tworzenie i hashowanie hasła ---
+
         User newUser = User.builder()
                 .username(request.username())
                 .emailAddress(request.email())
@@ -52,12 +51,8 @@ public class AuthService {
         return userRepository.save(newUser);
     }
 
-    /**
-     * logowanie użytkownika.
-     * W przypadku Spring Security, ta metoda często zwraca JWT.
-     * @param request DTO z danymi logowania
-     * @return String z informacją o powodzeniu. W docelowej aplikacji: Token JWT.
-     */
+
+
     public String loginUser(LoginRequest request) {
 
        //znalezienie uzytkownika
@@ -75,8 +70,8 @@ public class AuthService {
             throw new IllegalArgumentException("Nieprawidłowa nazwa użytkownika lub hasło.");
         }
 
-        // sukces-> generowanie tokenu
 
-        return "Użytkownik " + user.getUsername() + " został pomyślnie zalogowany. (Tutaj byłby token JWT)";
+
+        return jwtService.generateToken(user.getUsername());
     }
 }
