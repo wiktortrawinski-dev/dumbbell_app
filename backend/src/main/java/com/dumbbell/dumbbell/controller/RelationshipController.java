@@ -4,19 +4,19 @@ import com.dumbbell.dumbbell.entity.Relationship;
 import com.dumbbell.dumbbell.entity.User;
 import com.dumbbell.dumbbell.repository.UserRepository;
 import com.dumbbell.dumbbell.service.RelationshipService;
+import org.apache.coyote.Response;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@RestController
 @Controller
-@RequestMapping("/relationships")
+@RequestMapping("/api/relationships")
 public class RelationshipController {
 
     private final RelationshipService relationshipService;
@@ -36,22 +36,22 @@ public class RelationshipController {
     }
 
     @PostMapping("/follow/{userId}")
-    public String followUser(@PathVariable Long userId) {
+    public ResponseEntity<?> followUser(@PathVariable Long userId) {
         // loading logged userId by currently hardcoded
         Long currentUserId = 1L;
 
         relationshipService.followUser(currentUserId, userId);
 
-        return "redirect:/users/profile/" + userId;
+        return ResponseEntity.ok().build();
     }
 
     @PostMapping("/unfollow/{userId}")
-    public String unfollowUser(@PathVariable Long userId) {
+    public ResponseEntity<?> unfollowUser(@PathVariable Long userId) {
         Long currentUserId = 1L;
 
         relationshipService.unfollowUser(currentUserId, userId);
 
-        return "redirect:/relationships/find/";
+        return ResponseEntity.ok().build();
     }
 
     // people that user follows
