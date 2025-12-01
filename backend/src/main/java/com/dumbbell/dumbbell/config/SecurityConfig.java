@@ -4,13 +4,18 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -21,20 +26,42 @@ import java.util.Arrays;
 @EnableWebSecurity
 public class SecurityConfig {
 
+
+    private final JwtAuthenticationFilter jwtAuthFilter;
+    private final UserDetailsService userDetailsService;
+
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthFilter, UserDetailsService userDetailsService) {
+        this.jwtAuthFilter = jwtAuthFilter;
+        this.userDetailsService = userDetailsService;
+    }
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
-        return configuration.getAuthenticationManager();
+    public AuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
+
+        authProvider.setUserDetailsService(userDetailsService);
+
+        authProvider.setPasswordEncoder(passwordEncoder());
+        return authProvider;
     }
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
+    }
+
+
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        // Dostosuj port, jeśli Twoje IDE/Frontend działa na innym
+
         configuration.setAllowedOrigins(Arrays.asList("http://localhost:63342", "http://localhost:3000",
                 "http://localhost:5173"));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
@@ -42,35 +69,42 @@ public class SecurityConfig {
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/api/**", configuration);
+
+        source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                // 1. CORS
+                //  CORS
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-                // 2. Wyłączenie CSRF (dla API RESTowego)
-                .csrf(csrf -> csrf.disable())
+                //  Wyłączenie CSRF (dla API RESTowego)
+                .csrf(AbstractHttpConfigurer::disable) // Użycie nowszej lambdy
 
-                // 3. Zarządzanie sesją (stateless)
+                // Rejestracja AuthenticationProvider
+                .authenticationProvider(authenticationProvider())
+
+                //  Zarządzanie sesją (stateless) - KLUCZOWE DLA JWT
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-                // 4. Autoryzacja
+                //  Autoryzacja
                 .authorizeHttpRequests(auth -> auth
-                        // Zezwól na rejestrację i logowanie (tylko metody POST)
-                        .requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
 
-                        // Opcjonalnie: Zezwól na pre-flight CORS (OPTIONS)
+                        //.requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/auth/**","/api/auth/**").permitAll()
 
-                        .requestMatchers("/api/community/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/community/feed").permitAll()
 
-                        // Wszystko inne wymaga uwierzytelnienia
+                        // inne wymaga uwierzytelnienia JWT
                         .anyRequest().authenticated()
-                );
+                )
+
+                //  Dodanie filtra JWT
+
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

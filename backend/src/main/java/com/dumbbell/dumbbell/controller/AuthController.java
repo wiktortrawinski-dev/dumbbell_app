@@ -50,13 +50,22 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody LoginRequest request) {
         try {
-            String responseMessage = authService.loginUser(request);
+            String token = authService.loginUser(request);
+            Map<String, Object> responseBody = new HashMap<>();
+            responseBody.put("token", token);
+            responseBody.put("message", "Logowanie udane!");
 
-            return new ResponseEntity<>(responseMessage, HttpStatus.OK);
+            return ResponseEntity.ok(responseBody);
+
         } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.UNAUTHORIZED);
+
+            Map<String, Object> body = new HashMap<>();
+            body.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(body);
         } catch (Exception e) {
-            return new ResponseEntity<>("Wystąpił nieoczekiwany bład serwera", HttpStatus.INTERNAL_SERVER_ERROR);
+            System.err.println("Nieoczekiwany błąd logowania: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Wystąpił nieoczekiwany błąd serwera.");
         }
     }
 }
