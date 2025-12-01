@@ -9,6 +9,7 @@ import AddExercisePage from "./pages/Workout/AddExercisePage.jsx";
 import Navbar from './Navbar';
 import HomePage from "./pages/HomePage.jsx"
 import FeedPage from "./pages/Community/FeedPage.jsx"
+import StatsPage from "./pages/Statistics/StatsPage.jsx";
 
 function AppWrapper() {
     const location = useLocation();
@@ -30,6 +31,7 @@ function AppWrapper() {
                     <Route path="/addexercise" element={<AddExercisePage />} />
                     <Route path="/home" element={<HomePage />} />
                     <Route path="/feed" element={<FeedPage />} />
+                    <Route path="/stats" element={<StatsPage />} />
                 </Routes>
             </div>
         </div>

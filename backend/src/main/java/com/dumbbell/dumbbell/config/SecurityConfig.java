@@ -63,6 +63,8 @@ public class SecurityConfig {
                         // Zezwól na rejestrację i logowanie (tylko metody POST)
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
 
+                        .requestMatchers(HttpMethod.GET, "/api/stats").permitAll()
+
                         // Opcjonalnie: Zezwól na pre-flight CORS (OPTIONS)
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
