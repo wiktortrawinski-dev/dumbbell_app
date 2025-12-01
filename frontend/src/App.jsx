@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-
+import axios from 'axios';
 import EntryPage from './pages/Auth/EntryPage';
 import LoginPage from './pages/Auth/LoginPage';
 import RegisterPage from './pages/Auth/RegisterPage';
@@ -11,6 +11,25 @@ import HomePage from "./pages/HomePage.jsx"
 import FeedPage from "./pages/Community/FeedPage.jsx"
 import StatsPage from "./pages/Statistics/StatsPage.jsx";
 
+
+axios.interceptors.request.use(
+    config => {
+
+        const token = localStorage.getItem('authToken');
+
+
+        if (token) {
+            // dodaj do nagłówka Authorization w formacie Bearer
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+
+        return config;
+    },
+    error => {
+
+        return Promise.reject(error);
+    }
+);
 function AppWrapper() {
     const location = useLocation();
 

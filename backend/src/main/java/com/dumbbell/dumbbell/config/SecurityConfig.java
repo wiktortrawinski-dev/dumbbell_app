@@ -4,9 +4,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -42,14 +45,15 @@ public class SecurityConfig {
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/api/**", configuration);
+
+        source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                // 1. CORS
+                //  CORS
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
                 // 2. Wyłączenie CSRF (dla API RESTowego)
@@ -63,14 +67,19 @@ public class SecurityConfig {
                         // Zezwól na rejestrację i logowanie (tylko metody POST)
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/api/stats").permitAll()
-
                         // Opcjonalnie: Zezwól na pre-flight CORS (OPTIONS)
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/auth/**","/api/auth/**").permitAll()
 
-                        // Wszystko inne wymaga uwierzytelnienia
+                        .requestMatchers(HttpMethod.GET, "/api/community/feed").permitAll()
+
+                        // inne wymaga uwierzytelnienia JWT
                         .anyRequest().authenticated()
-                );
+                )
+
+                //  Dodanie filtra JWT
+
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
