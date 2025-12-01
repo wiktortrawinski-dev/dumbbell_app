@@ -34,8 +34,17 @@ const LoginPage = () => {
     axios.post('/api/auth/login', loginData)
       .then(response => {
 
+        console.log("Odpowiedź z serwera po logowaniu:", response.data);
         const token = response.data.token;
-        localStorage.setItem('authToken', token);
+        console.log("Wartość tokena:", token);
+        if (token && typeof token === 'string' && token.includes('.')) {
+                     localStorage.setItem('authToken', token);
+                } else {
+                     // Jeśli token nie jest poprawny, zatrzymaj przekierowanie i pokaż błąd
+                     setMessage('Błąd autoryzacji: Serwer nie zwrócił poprawnego tokena.');
+                     setIsError(true);
+                     return; // ZATRZYMAJ DALSZE DZIAŁANIE
+                }
 
 
         setMessage('Logowanie udane! Przekierowanie...');

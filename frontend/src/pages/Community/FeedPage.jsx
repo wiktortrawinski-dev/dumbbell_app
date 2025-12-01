@@ -1,58 +1,101 @@
 import React, { useState, useEffect } from 'react';
-import CommunityService from '../../services/CommunityService'; // Importujemy nasz łącznik
+import CommunityService from '../../services/CommunityService';
 
-const WorkoutFeedPage = () => {
-    // 1. STAN (Pudełko na dane)
-    // Na początku pudełko 'workouts' jest puste []
+const CommunityFeedPage = () => {
     const [workouts, setWorkouts] = useState([]);
-
-    // Pudełko 'loading' mówi nam, czy dane jeszcze lecą
+    const [friends, setFriends] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // 2. EFEKT (Co ma się stać po wejściu na stronę)
     useEffect(() => {
-        // Wołamy nasz serwis
         CommunityService.getFriendsFeed()
             .then(response => {
-                // SUKCES: Backend przysłał dane!
-                console.log("Dane z backendu:", response.data); // Zobaczysz to w konsoli przeglądarki (F12)
-                setWorkouts(response.data); // Wkładamy dane do pudełka
-                setLoading(false); // Przestajemy wyświetlać "Ładowanie..."
+                console.log("Paczka z backendu:", response.data);
+                setWorkouts(response.data.workouts);
+                setFriends(response.data.friends);
+                setLoading(false);
             })
             .catch(error => {
-                // BŁĄD: Coś poszło nie tak
-                console.error("Błąd!", error);
+                console.error("Błąd pobierania danych!", error);
                 setLoading(false);
             });
-    }, []); // Puste nawiasy [] oznaczają: "Zrób to tylko raz, zaraz po wejściu na stronę"
+    }, []);
 
-    // 3. WIDOK (HTML)
     if (loading) {
-        return <h2>Ładowanie treningów... ⏳</h2>;
+        return <h2 style={{ textAlign: 'center', marginTop: '50px', color: '#333' }}>Ładowanie... ⏳</h2>;
     }
 
     return (
-        <div style={{ padding: '20px' }}>
-            <h1>🏋️ Feed Treningowy</h1>
+        // GŁÓWNY KONTENER
+        // Dodałem color: '#333', żeby domyślny tekst był ciemny
+        <div style={{ display: 'flex', gap: '30px', padding: '20px', maxWidth: '1200px', margin: '0 auto', color: '#333' }}>
 
-            {workouts.length === 0 ? (
-                <p>Brak treningów do wyświetlenia.</p>
-            ) : (
-                // Pętla: Dla każdego treningu stwórz kafelka
-                <div className="feed-list">
-                    {workouts.map(workout => (
-                        <div key={workout.workoutId} style={{ border: '1px solid #ddd', padding: '15px', marginBottom: '10px', borderRadius: '8px' }}>
+            {/* === LEWA KOLUMNA: FEED === */}
+            <div style={{ flex: 3 }}>
+                <h1 style={{ color: '#333' }}>🏋️ Feed Treningowy</h1>
 
-                            <h3>{workout.title}</h3>
-                            <p>Autor: <strong>{workout.username}</strong></p>
-                            <small>Data: {new Date(workout.date).toLocaleString()}</small>
+                {workouts.length === 0 ? (
+                    <p style={{ color: '#666' }}>Brak treningów. Twoi znajomi się lenią!</p>
+                ) : (
+                    <div className="feed-list">
+                        {workouts.map(workout => (
+                            <div key={workout.workoutId} style={styles.workoutCard}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <h3 style={{ margin: '0 0 10px 0', color: '#000' }}>{workout.title}</h3>
+                                    <span style={{ fontSize: '0.8em', color: '#666' }}>
+                                        {new Date(workout.date).toLocaleDateString()}
+                                    </span>
+                                </div>
+                                <p style={{ margin: 0, color: '#333' }}>Autor: <strong>@{workout.username}</strong></p>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
 
-                        </div>
-                    ))}
+            {/* === PRAWA KOLUMNA: ZNAJOMI === */}
+            <div style={{ flex: 1 }}>
+                <div style={styles.sidebarCard}>
+                    <h3 style={{ marginTop: 0, color: '#000' }}>👥 Moi Znajomi</h3>
+                    <hr style={{ border: '0', borderTop: '1px solid #ddd', margin: '10px 0' }} />
+
+                    {friends.length === 0 ? (
+                        <p style={{ fontSize: '0.9em', color: '#666' }}>Nikogo nie obserwujesz.</p>
+                    ) : (
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                            {friends.map(friend => (
+                                <li key={friend.userId} style={{ padding: '8px 0', borderBottom: '1px solid #eee', color: '#333' }}>
+                                    ✅ <strong>{friend.userName}</strong>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
-            )}
+            </div>
+
         </div>
     );
 };
 
-export default WorkoutFeedPage;
+// Style z wymuszonymi kolorami tła i tekstu
+const styles = {
+    workoutCard: {
+        backgroundColor: '#ffffff', // Białe tło kafelka
+        color: '#333333',           // Ciemny tekst
+        border: '1px solid #e0e0e0',
+        borderRadius: '10px',
+        padding: '20px',
+        marginBottom: '20px',
+        boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
+    },
+    sidebarCard: {
+        backgroundColor: '#f9f9f9', // Lekko szare tło paska bocznego
+        color: '#333333',           // Ciemny tekst
+        border: '1px solid #e0e0e0',
+        borderRadius: '10px',
+        padding: '20px',
+        position: 'sticky',
+        top: '20px'
+    }
+};
+
+export default CommunityFeedPage;
