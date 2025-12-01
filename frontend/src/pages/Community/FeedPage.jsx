@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import CommunityService from '../../services/CommunityService';
+import RelationshipService from '../../services/RelationshipService';
 
-const CommunityFeedPage = () => {
+const CommunityPage = () => {
     const [workouts, setWorkouts] = useState([]);
     const [friends, setFriends] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -20,16 +21,24 @@ const CommunityFeedPage = () => {
             });
     }, []);
 
+    const handleUnfollow = (friendId) => {
+        RelationshipService.unfollowUser(friendId)
+            .then(() => {
+                setFriends(prevFriends => prevFriends.filter(friend => friend.userId !== friendId));
+            })
+            .catch(error => {
+                console.error("Nie udało się odobserwować", error);
+                alert("Wystąpił błąd podczas usuwania znajomego.");
+            });
+    };
+
     if (loading) {
         return <h2 style={{ textAlign: 'center', marginTop: '50px', color: '#333' }}>Ładowanie... ⏳</h2>;
     }
 
     return (
-        // GŁÓWNY KONTENER
-        // Dodałem color: '#333', żeby domyślny tekst był ciemny
         <div style={{ display: 'flex', gap: '30px', padding: '20px', maxWidth: '1200px', margin: '0 auto', color: '#333' }}>
 
-            {/* === LEWA KOLUMNA: FEED === */}
             <div style={{ flex: 3 }}>
                 <h1 style={{ color: '#333' }}>🏋️ Feed Treningowy</h1>
 
@@ -52,7 +61,6 @@ const CommunityFeedPage = () => {
                 )}
             </div>
 
-            {/* === PRAWA KOLUMNA: ZNAJOMI === */}
             <div style={{ flex: 1 }}>
                 <div style={styles.sidebarCard}>
                     <h3 style={{ marginTop: 0, color: '#000' }}>👥 Moi Znajomi</h3>
@@ -63,8 +71,19 @@ const CommunityFeedPage = () => {
                     ) : (
                         <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                             {friends.map(friend => (
-                                <li key={friend.userId} style={{ padding: '8px 0', borderBottom: '1px solid #eee', color: '#333' }}>
-                                    ✅ <strong>{friend.userName}</strong>
+                                <li key={friend.userId} style={styles.friendItem}>
+
+                                    <span style={{color: '#333'}}>
+                                        ✅ <strong>{friend.username || friend.userName}</strong>
+                                    </span>
+
+                                    <button
+                                        onClick={() => handleUnfollow(friend.userId)}
+                                        style={styles.unfollowBtn}
+                                        title="Przestań obserwować"
+                                    >
+                                        X
+                                    </button>
                                 </li>
                             ))}
                         </ul>
@@ -76,11 +95,11 @@ const CommunityFeedPage = () => {
     );
 };
 
-// Style z wymuszonymi kolorami tła i tekstu
+// --- STYLE ---
 const styles = {
     workoutCard: {
-        backgroundColor: '#ffffff', // Białe tło kafelka
-        color: '#333333',           // Ciemny tekst
+        backgroundColor: '#ffffff',
+        color: '#333333',
         border: '1px solid #e0e0e0',
         borderRadius: '10px',
         padding: '20px',
@@ -88,14 +107,32 @@ const styles = {
         boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
     },
     sidebarCard: {
-        backgroundColor: '#f9f9f9', // Lekko szare tło paska bocznego
-        color: '#333333',           // Ciemny tekst
+        backgroundColor: '#f9f9f9',
+        color: '#333333',
         border: '1px solid #e0e0e0',
         borderRadius: '10px',
         padding: '20px',
         position: 'sticky',
         top: '20px'
+    },
+    friendItem: {
+        padding: '10px 0',
+        borderBottom: '1px solid #eee',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+    },
+    unfollowBtn: {
+        backgroundColor: '#ff4d4d',  // red
+        color: 'white',
+        border: 'none',
+        borderRadius: '4px',
+        padding: '4px 8px',
+        cursor: 'pointer',
+        fontSize: '0.8em',
+        fontWeight: 'bold',
+        marginLeft: '10px'
     }
 };
 
-export default CommunityFeedPage;
+export default CommunityPage;

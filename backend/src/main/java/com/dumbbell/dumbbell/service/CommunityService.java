@@ -34,17 +34,14 @@ public class CommunityService {
     }
 
     public List<WorkoutFeedResponse> getFriendsWorkouts(Long currentUserId) {
-        // 1. Używamy tej metody SQL, którą napisałeś wcześniej w repozytorium
-        // (Ona sama filtruje po znajomych dzięki podzapytaniu)
+
         List<Workout> workouts = workoutRepository.findFriendsWorkouts(currentUserId);
 
-        // 2. Mapujemy na DTO (paczka dla Reacta)
         return workouts.stream()
                 .map(this::mapToFeedResponse)
                 .collect(Collectors.toList());
     }
 
-    // Metoda pomocnicza
     private WorkoutFeedResponse mapToFeedResponse(Workout workout) {
         return WorkoutFeedResponse.builder()
                 .workoutId(workout.getWorkoutId())
