@@ -9,6 +9,7 @@ import AddExercisePage from "./pages/Workout/AddExercisePage.jsx";
 import Navbar from './Navbar';
 import HomePage from "./pages/HomePage.jsx"
 import FeedPage from "./pages/Community/FeedPage.jsx"
+import MyProfilePage from "./pages/Profile/MyProfilePage.jsx"
 import PrivateRoute from './components/PrivateRoute.jsx';
 
 axios.interceptors.request.use(
@@ -53,6 +54,7 @@ function AppWrapper() {
                         <Route path="/addexercise" element={<AddExercisePage />} />
                         <Route path="/home" element={<HomePage />} />
                         <Route path="/feed" element={<FeedPage />} />
+                        <Route path="/profile" element={<MyProfilePage />} />
                     </Route>
                 </Routes>
             </div>
