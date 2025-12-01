@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link,useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
     const navStyle = {
@@ -10,10 +10,11 @@ const Navbar = () => {
         height: '60px',
         backgroundColor: '#333',
         display: 'flex',
-        justifyContent: 'space-around', // rozstawienie przycisków równomiernie
+        justifyContent: 'space-evenly', // rozstawienie przycisków równomiernie
         alignItems: 'center',
         color: '#fff',
-        zIndex: 1000
+        zIndex: 1000,
+        boxSizing: 'border-box'
     };
 
     const linkStyle = {
@@ -27,13 +28,35 @@ const Navbar = () => {
         textDecoration: 'underline'
     };
 
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        localStorage.removeItem('authToken'); //usun token
+        navigate('/login')
+        }
+    const buttonStyle = {
+            ...linkStyle, // dziedzicz style linków (kolor, font)
+            backgroundColor: 'transparent',
+            border: 'none',
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+            width: 'auto',
+            height: 'auto',
+            display: 'inline-block',
+            padding: '5px 10px',
+            margin: 0
+        };
+
     return (
         <nav style={navStyle}>
             <Link to="/home" style={linkStyle}>Home</Link>
             <Link to="/feed" style={linkStyle}>Friends</Link>
             <Link to="/workouthistory" style={linkStyle}>Workout History</Link>
-            <Link to="/" style={linkStyle}>Statistics</Link>
-            <Link to="/" style={linkStyle}>My profile</Link>
+            <Link to="/home" style={linkStyle}>Statistics</Link>
+            <Link to="/home" style={linkStyle}>My profile</Link>
+            <button onClick={handleLogout} style={buttonStyle}>
+                Logout
+            </button>
         </nav>
     );
 };

@@ -9,7 +9,7 @@ import AddExercisePage from "./pages/Workout/AddExercisePage.jsx";
 import Navbar from './Navbar';
 import HomePage from "./pages/HomePage.jsx"
 import FeedPage from "./pages/Community/FeedPage.jsx"
-
+import PrivateRoute from './components/PrivateRoute.jsx';
 
 axios.interceptors.request.use(
     config => {
@@ -41,14 +41,19 @@ function AppWrapper() {
             {showNavbar && <Navbar />}
             <div style={{ paddingTop: showNavbar ? '70px' : '0px' }}>
                 <Routes>
+                    {/*trasy publiczne*/}
                     <Route path="/" element={<EntryPage />} />
                     <Route path="/login" element={<LoginPage />}/>
                     <Route path="/register" element={<RegisterPage />} />
-                    <Route path="/createworkout" element={<CreateWorkoutPage />} />
-                    <Route path="/workouthistory" element={<WorkoutHistoryPage />} />
-                    <Route path="/addexercise" element={<AddExercisePage />} />
-                    <Route path="/home" element={<HomePage />} />
-                    <Route path="/feed" element={<FeedPage />} />
+
+                    {/*trasy protected*/}
+                    <Route element={<PrivateRoute />}>
+                        <Route path="/createworkout" element={<CreateWorkoutPage />} />
+                        <Route path="/workouthistory" element={<WorkoutHistoryPage />} />
+                        <Route path="/addexercise" element={<AddExercisePage />} />
+                        <Route path="/home" element={<HomePage />} />
+                        <Route path="/feed" element={<FeedPage />} />
+                    </Route>
                 </Routes>
             </div>
         </div>
