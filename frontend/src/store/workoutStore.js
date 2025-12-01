@@ -11,15 +11,33 @@ export const useWorkoutStore = create(
 
             // Akcje
             addExercise: (exercise) =>
-                set((state) => {
-                    const exists = state.exercises.some(
-                        (ex) => ex.exerciseDefinitionId === exercise.exerciseDefinitionId
-                    )
-                    if (exists) return state
-                    return {
-                        exercises: [...state.exercises, { ...exercise, tempId: Date.now() }],
-                    }
-                }),
+                set((state) => ({
+                    exercises: [
+                        ...state.exercises,
+                        {
+                            // Bezpieczne kopiowanie – tylko to, co potrzebne
+                            exerciseDefinitionId: exercise.exerciseDefinitionId,
+                            name: exercise.name,
+                            bodyPart: exercise.bodyPart || 'Całe ciało',
+                            tempId: Date.now(),
+                            sets: [], // pusta tablica serii
+                        },
+                    ],
+                })),
+            addSet: (tempId, reps, weight) =>
+                set((state) => ({
+                    exercises: state.exercises.map((ex) => {
+                        if (ex.tempId !== tempId) return ex
+
+                        const safeReps = parseInt(reps) || 10
+                        const safeWeight = parseFloat(weight) || 0
+
+                        return {
+                            ...ex,
+                            sets: [...ex.sets, { reps: safeReps, weight: safeWeight }],
+                        }
+                    }),
+                })),
 
             clearWorkout: () =>
                 set({

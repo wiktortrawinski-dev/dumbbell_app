@@ -58,7 +58,7 @@ const AddExercisePage = () => {
                     >
                         {ex.name}
                         <br />
-                        <small style={{ opacity: 0.9 }}>{ex.bodyPart || 'Całe ciało'}</small>
+                        <small style={{ opacity: 0.9 }}>{ex.bodyPart || 'Full body'}</small>
                     </button>
                 ))}
             </div>
