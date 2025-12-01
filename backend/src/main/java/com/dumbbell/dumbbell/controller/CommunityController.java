@@ -1,5 +1,6 @@
 package com.dumbbell.dumbbell.controller;
 
+import com.dumbbell.dumbbell.dto.CommunityPageResponse;
 import com.dumbbell.dumbbell.dto.WorkoutFeedResponse;
 import com.dumbbell.dumbbell.service.CommunityService;
 import lombok.RequiredArgsConstructor;
@@ -19,13 +20,13 @@ public class CommunityController {
 
     // Endpoint: GET http://localhost:8080/api/community/feed
     @GetMapping("/feed")
-    public ResponseEntity<List<WorkoutFeedResponse>> getCommunityFeed() {
+    public ResponseEntity<CommunityPageResponse> getCommunityPage() {
 
         // Hardcoded id for now until jwt
         Long currentUserId = 1L;
 
-        List<WorkoutFeedResponse> feed = communityService.getFriendsFeed(currentUserId);
+        CommunityPageResponse communityPage = communityService.getCommunityPage(currentUserId);
 
-        return ResponseEntity.ok(feed);
+        return ResponseEntity.ok(communityPage);
     }
 }

@@ -4,6 +4,7 @@ import com.dumbbell.dumbbell.entity.Relationship;
 import com.dumbbell.dumbbell.entity.RelationshipId;
 import com.dumbbell.dumbbell.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import javax.management.relation.Relation;
@@ -18,4 +19,7 @@ public interface RelationshipRepository extends JpaRepository<Relationship, Rela
 
     // useful to button: follow, unfollow
     boolean existsByFollowerAndFollowed(User follower, User followed);
+
+    @Query("SELECT r.followed FROM Relationship r WHERE r.follower.userId = :currentUserId")
+    List<User> findFriends(Long currentUserId);
 }
