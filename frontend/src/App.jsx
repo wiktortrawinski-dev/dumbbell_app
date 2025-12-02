@@ -11,6 +11,7 @@ import HomePage from "./pages/HomePage.jsx"
 import FeedPage from "./pages/Community/FeedPage.jsx"
 import MyProfilePage from "./pages/Profile/MyProfilePage.jsx"
 import PrivateRoute from './components/PrivateRoute.jsx';
+import SaveWorkoutPage from './pages/Workout/SaveWorkoutPage.jsx'
 
 axios.interceptors.request.use(
     config => {
@@ -55,6 +56,7 @@ function AppWrapper() {
                         <Route path="/home" element={<HomePage />} />
                         <Route path="/feed" element={<FeedPage />} />
                         <Route path="/profile" element={<MyProfilePage />} />
+                        <Route path="/saveworkout" element={<SaveWorkoutPage />} />
                     </Route>
                 </Routes>
             </div>
