@@ -3,15 +3,17 @@ package com.dumbbell.dumbbell.controller;
 import com.dumbbell.dumbbell.dto.StatsResponse;
 import com.dumbbell.dumbbell.service.StatsService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import lombok.RequiredArgsConstructor;
 
-// Używamy adnotacji @RestController do zdefiniowania kontrolera REST API
+
 @RestController
-@RequestMapping("/api/stats") // Ustawiamy GŁÓWNY ADRES API
+@RequestMapping("/api/stats")
 @RequiredArgsConstructor
+@CrossOrigin
 public class StatsController {
 
     // Wstrzykujemy (automatycznie łączymy) stworzony przez nas serwis
