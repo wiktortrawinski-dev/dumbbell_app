@@ -20,7 +20,7 @@ public class WorkoutLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        if (userRepository.count() == 0) {
+        if (userRepository.count() != 0) {
             User user1 = userRepository.findById(1L).orElseThrow();
             User user2 = userRepository.findById(2L).orElseThrow();
 

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import WorkoutService from "../services/WorkoutService";
 
 export const useWorkoutStore = create(
     persist(
@@ -8,6 +9,8 @@ export const useWorkoutStore = create(
             exercises: [],
             startTime: null,
             secondsElapsed: 0,
+            name: "",
+            description: "",
 
             // Akcje
             addExercise: (exercise) =>
@@ -15,12 +18,12 @@ export const useWorkoutStore = create(
                     exercises: [
                         ...state.exercises,
                         {
-                            // Bezpieczne kopiowanie – tylko to, co potrzebne
+
                             exerciseDefinitionId: exercise.exerciseDefinitionId,
                             name: exercise.name,
-                            bodyPart: exercise.bodyPart || 'Całe ciało',
+                            bodyPart: exercise.bodyPart || 'Full body',
                             tempId: Date.now(),
-                            sets: [], // pusta tablica serii
+                            sets: [],
                         },
                     ],
                 })),
@@ -46,13 +49,39 @@ export const useWorkoutStore = create(
                     secondsElapsed: 0,
                 }),
 
-            // Uruchamiamy timer (tylko raz)
+
             startTimer: () =>
                 set((state) => ({
                     startTime: state.startTime || Date.now(),
                 })),
 
-            // Aktualizujemy czas co sekundę
+            setWorkoutDetails: (name, description) =>
+                set({ name, description }),
+
+            saveWorkout: async () => {
+                const state = get();
+                const payload = {
+                    title: state.name,
+                    notes: state.description,
+                    workoutDate: state.startTime ? new Date(state.startTime).toISOString() : new Date().toISOString(),
+                    durationSeconds: state.secondsElapsed || 0
+
+
+                };
+
+                try {
+                    const res = await WorkoutService.saveWorkout(payload);
+                    return { ok: true, data: res };
+                } catch (err) {
+
+                    const info = {
+                        message: err.message,
+                        status: err.response?.status,
+                        serverMessage: err.response?.data,
+                    };
+                    return { ok: false, error: info };
+                }
+            },
             tick: () =>
                 set((state) => {
                     if (!state.startTime) return state
@@ -61,7 +90,7 @@ export const useWorkoutStore = create(
                 }),
         }),
         {
-            name: 'workout-storage', // klucz w localStorage
+            name: 'workout-storage',
         }
     )
 )
