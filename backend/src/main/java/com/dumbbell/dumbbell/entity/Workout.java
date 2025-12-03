@@ -32,12 +32,13 @@ public class Workout {
     )
     private User user;
 
-    @Column(
-            nullable = false
-    )
+//    @Column(
+//            nullable = false
+//    )
 
-    @CreationTimestamp
+//    @CreationTimestamp
     private LocalDateTime workoutDate;
+    private int secondsDuration;
 
     private String title;
 

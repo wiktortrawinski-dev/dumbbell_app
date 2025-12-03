@@ -84,19 +84,19 @@ public class DataLoader implements CommandLineRunner {
 
             relationshipRepository.saveAll(List.of(r1, r2, r3, r4));
 
-            Workout workout_marek = Workout.builder()
-                    .user(marek)
-                    .title("klata")
-                    .build();
-
-            workoutRepository.save(workout_marek);
-
-            Workout workout_robert = Workout.builder()
-                    .user(robert)
-                    .title("plecy")
-                    .build();
-
-            workoutRepository.save(workout_robert);
+//            Workout workout_marek = Workout.builder()
+//                    .user(marek)
+//                    .title("klata")
+//                    .build();
+//
+//            workoutRepository.save(workout_marek);
+//
+//            Workout workout_robert = Workout.builder()
+//                    .user(robert)
+//                    .title("plecy")
+//                    .build();
+//
+//            workoutRepository.save(workout_robert);
         }
     }
 }
