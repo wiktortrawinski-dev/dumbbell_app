@@ -57,6 +57,7 @@ function AppWrapper() {
                         <Route path="/home" element={<HomePage />} />
                         <Route path="/feed" element={<FeedPage />} />
                         <Route path="/profile" element={<MyProfilePage />} />
+                        <Route path="/stats" element={<StatsPage />} />
                     </Route>
                 </Routes>
             </div>
