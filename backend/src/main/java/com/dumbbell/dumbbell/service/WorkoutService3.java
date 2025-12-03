@@ -23,6 +23,7 @@ public class WorkoutService3 {
 
     @Transactional
     public Workout createWorkout(WorkoutUserRequest workoutUserRequest) {
+
         Workout workout = Workout.builder()
                 .title(workoutUserRequest.getTitle())
                 .notes(workoutUserRequest.getNotes())

@@ -16,6 +16,8 @@ public class WorkoutController {
 
     @PostMapping
     public Workout createWorkout(@RequestBody WorkoutUserRequest workoutUserRequest) {
+        System.out.println("workoutcontroller.createWorkout");
+        System.out.println(workoutUserRequest.getWorkoutDate());
         return workoutService3.createWorkout(workoutUserRequest);
     }
     @GetMapping
