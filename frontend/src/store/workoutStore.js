@@ -60,6 +60,7 @@ export const useWorkoutStore = create(
 
             saveWorkout: async () => {
                 const state = get();
+                console.log(state.secondsElapsed)
                 const payload = {
                     title: state.name,
                     notes: state.description,
@@ -68,9 +69,11 @@ export const useWorkoutStore = create(
 
 
                 };
-
+                console.log("111");
                 try {
+                    console.log("XD");
                     const res = await WorkoutService.saveWorkout(payload);
+                    console.log("JD!");
                     return { ok: true, data: res };
                 } catch (err) {
 
@@ -81,6 +84,7 @@ export const useWorkoutStore = create(
                     };
                     return { ok: false, error: info };
                 }
+
             },
             tick: () =>
                 set((state) => {

@@ -1,18 +1,58 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from "react"; //
+import { useNavigate } from "react-router-dom";
+import WorkoutService from "../../services/WorkoutService";
 
 const WorkoutHistoryPage = () => {
+    const [workouts, setWorkouts] = useState([]);
+    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
     const handleAddWorkout = () => {
 
         navigate('/createworkout');
     };
+    useEffect(() => {
+        const fetchWorkouts = async () => {
+            try {
+                const data = await WorkoutService.getUserWorkouts();
+                setWorkouts(data);
+            } catch (err) {
+                console.error('Błąd podczas pobierania treningów:', err);
+            } finally {
+                setLoading(false);
+            }
+        };
 
+        fetchWorkouts();
+        }, []);
     return (
         <div style={{ maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
             <h2>Training history</h2>
-            <p>0 saved workouts</p>
+            {loading ? (
+                <p>Loading workouts...</p>
+            ) : workouts.length === 0 ? (
+                <p>0 saved workouts</p>
+            ) : (
+                <ul style={{ listStyle: 'none', padding: 0 }}>
+                    {workouts.map(workout => (
+                        <li
+                            key={workout.workoutId}
+                            style={{
+                                border: '1px solid #ddd',
+                                borderRadius: '8px',
+                                padding: '1rem',
+                                marginBottom: '1rem',
+                                textAlign: 'left'
+                            }}
+                        >
+                            <h3>{workout.title}</h3>
+                            <p>{workout.notes}</p>
+                            <p>Duration: {workout.secondsDuration} seconds</p>
+                            <p>Date: {new Date(workout.workoutDate).toLocaleString()}</p>
+                        </li>
+                    ))}
+                </ul>
+            )}
             <button
                 onClick={handleAddWorkout}
                 style={{

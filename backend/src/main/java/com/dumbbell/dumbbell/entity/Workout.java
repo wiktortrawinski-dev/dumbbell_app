@@ -1,10 +1,9 @@
 package com.dumbbell.dumbbell.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
+        import lombok.*;
 
-import java.time.LocalDateTime;
+        import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -21,7 +20,6 @@ public class Workout {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long workoutId;
-
     @ManyToOne(
             fetch = FetchType.LAZY,
             optional = false
@@ -32,12 +30,9 @@ public class Workout {
     )
     private User user;
 
-    @Column(
-            nullable = false
-    )
 
-    @CreationTimestamp
     private LocalDateTime workoutDate;
+    private int secondsDuration;
 
     private String title;
 
