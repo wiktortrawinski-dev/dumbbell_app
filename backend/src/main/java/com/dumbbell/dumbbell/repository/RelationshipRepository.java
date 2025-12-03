@@ -20,6 +20,9 @@ public interface RelationshipRepository extends JpaRepository<Relationship, Rela
     // useful to button: follow, unfollow
     boolean existsByFollowerAndFollowed(User follower, User followed);
 
+    long countByFollower(User follower);
+    long countByFollowed(User followed);
+
     @Query("SELECT r.followed FROM Relationship r WHERE r.follower.userId = :currentUserId")
     List<User> findFriends(Long currentUserId);
 }

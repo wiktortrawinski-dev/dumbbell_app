@@ -54,12 +54,19 @@ public class DataLoader implements CommandLineRunner {
                     .passwordHash("stejki")
                     .build();
 
-            List<User> savedUsers = userRepository.saveAll(List.of(janek, marek, kasia, robert));
+            User kuba = User.builder()
+                    .username("kuba333")
+                    .emailAddress("kuba@kuba.pl")
+                    .passwordHash("kuba")
+                    .build();
+
+            List<User> savedUsers = userRepository.saveAll(List.of(janek, marek, kasia, robert, kuba));
 
             janek = savedUsers.get(0);
             marek = savedUsers.get(1);
             kasia = savedUsers.get(2);
             robert = savedUsers.get(3);
+            kuba = savedUsers.get(4);
 
             Relationship r1 = Relationship.builder()
                     .follower(janek)
@@ -82,21 +89,44 @@ public class DataLoader implements CommandLineRunner {
                     .followed(marek)
                     .build();
 
-            relationshipRepository.saveAll(List.of(r1, r2, r3, r4));
+            Relationship r5 = Relationship.builder()
+                    .follower(janek)
+                    .followed(kasia)
+                    .build();
 
-//            Workout workout_marek = Workout.builder()
-//                    .user(marek)
-//                    .title("klata")
-//                    .build();
-//
-//            workoutRepository.save(workout_marek);
-//
-//            Workout workout_robert = Workout.builder()
-//                    .user(robert)
-//                    .title("plecy")
-//                    .build();
-//
-//            workoutRepository.save(workout_robert);
+            Relationship r6 = Relationship.builder()
+                    .follower(janek)
+                    .followed(kuba)
+                    .build();
+
+            relationshipRepository.saveAll(List.of(r1, r2, r3, r4, r5, r6));
+
+            Workout workout_marek = Workout.builder()
+                    .user(marek)
+                    .title("klata")
+                    .build();
+
+            Workout workout_marek2 = Workout.builder()
+                    .user(marek)
+                    .title("nogi")
+                    .build();
+
+            Workout workout_robert = Workout.builder()
+                    .user(robert)
+                    .title("plecy")
+                    .build();
+
+            Workout workout_kasia = Workout.builder()
+                    .user(kasia)
+                    .title("mięśnie głębokie podbrzusza")
+                    .build();
+
+            Workout workout_kuba = Workout.builder()
+                    .user(kuba)
+                    .title("klata biceps barki")
+                    .build();
+
+            workoutRepository.saveAll(List.of(workout_marek,workout_marek2, workout_robert, workout_kasia, workout_kuba));
         }
     }
 }

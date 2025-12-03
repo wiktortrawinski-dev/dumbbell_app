@@ -1,20 +1,33 @@
 package com.dumbbell.dumbbell.service;
 
+
+import com.dumbbell.dumbbell.dto.UserProfile;
 import com.dumbbell.dumbbell.entity.User;
+import com.dumbbell.dumbbell.repository.RelationshipRepository;
 import com.dumbbell.dumbbell.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserService {
-
+@RequiredArgsConstructor
+public class UserService{
     private final UserRepository userRepository;
+    private final RelationshipRepository relationshipRepository;
 
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    public UserProfile getUserProfile(String username){
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(()-> new RuntimeException("User not found"));
 
-    public User getByUsername(String username) {
-        return userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Nie znaleziono użytkownika: " + username));
+        long followersCount = relationshipRepository.countByFollowed(user);
+        long followingCount = relationshipRepository.countByFollower(user);
+
+        return new UserProfile(
+                user.getUsername(),
+                user.getEmailAddress(),
+                user.getBio(),
+                followersCount,
+                followingCount
+        );
+
     }
 }
