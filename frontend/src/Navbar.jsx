@@ -52,7 +52,7 @@ const Navbar = () => {
             <Link to="/home" style={linkStyle}>Home</Link>
             <Link to="/feed" style={linkStyle}>Friends</Link>
             <Link to="/workouthistory" style={linkStyle}>Workout History</Link>
-            <Link to="/home" style={linkStyle}>Statistics</Link>
+            <Link to="/stats" style={linkStyle}>Statistics</Link>
             <Link to="/profile" style={linkStyle}>My profile</Link>
             <button onClick={handleLogout} style={buttonStyle}>
                 Logout

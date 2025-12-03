@@ -97,6 +97,7 @@ public class SecurityConfig {
                         .requestMatchers("/auth/**","/api/auth/**").permitAll()
 
                         .requestMatchers(HttpMethod.GET, "/api/community/feed").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/stats").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/exercise_definitions").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/workouts").permitAll()
                         .requestMatchers(HttpMethod.POST, "/tests").permitAll()

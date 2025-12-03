@@ -9,6 +9,7 @@ import AddExercisePage from "./pages/Workout/AddExercisePage.jsx";
 import Navbar from './Navbar';
 import HomePage from "./pages/HomePage.jsx"
 import FeedPage from "./pages/Community/FeedPage.jsx"
+import StatsPage from "./pages/Statistics/StatsPage.jsx";
 import MyProfilePage from "./pages/Profile/MyProfilePage.jsx"
 import PrivateRoute from './components/PrivateRoute.jsx';
 import SaveWorkoutPage from './pages/Workout/SaveWorkoutPage.jsx'
@@ -56,7 +57,7 @@ function AppWrapper() {
                         <Route path="/home" element={<HomePage />} />
                         <Route path="/feed" element={<FeedPage />} />
                         <Route path="/profile" element={<MyProfilePage />} />
-                        <Route path="/saveworkout" element={<SaveWorkoutPage />} />
+                        <Route path="/stats" element={<StatsPage />} />
                     </Route>
                 </Routes>
             </div>
