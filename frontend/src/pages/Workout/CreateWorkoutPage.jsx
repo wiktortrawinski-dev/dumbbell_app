@@ -6,7 +6,7 @@ const CreateWorkoutPage = () => {
     const navigate = useNavigate()
     const { exercises, secondsElapsed, startTimer, tick, addSet, clearWorkout } = useWorkoutStore()
 
-    // Stan lokalny do wpisywania serii
+
     const [currentReps, setCurrentReps] = useState({})
     const [currentWeight, setCurrentWeight] = useState({})
 
@@ -24,7 +24,7 @@ const CreateWorkoutPage = () => {
 
     return (
         <div style={{ maxWidth: '700px', margin: '0 auto', padding: '2rem', fontFamily: 'system-ui' }}>
-            <h1 style={{ textAlign: 'center', color: '#646cff' }}>Twój trening</h1>
+            <h1 style={{ textAlign: 'center', color: '#646cff' }}>YOUR WOKOUT</h1>
 
             <div style={{ textAlign: 'center', fontSize: '3.8rem', fontWeight: 'bold', color: '#646cff' }}>
                 {formatTime(secondsElapsed)}
@@ -43,12 +43,12 @@ const CreateWorkoutPage = () => {
                         cursor: 'pointer',
                     }}
                 >
-                    + DODAJ ĆWICZENIE
+                    + Add exercise
                 </button>
             </div>
 
             {exercises.length === 0 ? (
-                <p style={{ textAlign: 'center', color: '#888' }}>Brak ćwiczeń – zacznij trening!</p>
+                <p style={{ textAlign: 'center', color: '#888' }}>Start your workout!!!</p>
             ) : (
                 <div>
                     {exercises.map((ex) => (
@@ -63,17 +63,17 @@ const CreateWorkoutPage = () => {
                             }}
                         >
                             <h3 style={{ margin: '0 0 1rem 0', color: '#646cff' }}>
-                                {ex.name} <small style={{ opacity: 0.7 }}>({ex.bodyPart || 'Całe ciało'})</small>
+                                {ex.name} <small style={{ opacity: 0.7 }}>({ex.bodyPart || 'Full body'})</small>
                             </h3>
 
-                            {/* Lista serii */}
+
                             {ex.sets.length > 0 ? (
                                 <table style={{ width: '100%', marginBottom: '1rem' }}>
                                     <thead>
                                     <tr style={{ textAlign: 'left', color: '#555' }}>
-                                        <th>Seria</th>
-                                        <th>Powtórzenia</th>
-                                        <th>Ciężar (kg)</th>
+                                        <th>set</th>
+                                        <th>reps</th>
+                                        <th>weight (kg)</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -87,16 +87,16 @@ const CreateWorkoutPage = () => {
                                     </tbody>
                                 </table>
                             ) : (
-                                <p style={{ color: '#999', fontStyle: 'italic' }}>Brak serii</p>
+                                <p style={{ color: '#999', fontStyle: 'italic' }}>0 sets done</p>
                             )}
 
-                            {/* Formularz dodawania serii */}
+
 
                             <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center', marginTop: '1rem', flexWrap: 'wrap' }}>
                                 <input
                                     type="number"
                                     min="1"
-                                    placeholder="Powt."
+                                    placeholder="reps"
                                     value={currentReps[ex.tempId] || ''}
                                     onChange={(e) => setCurrentReps(prev => ({ ...prev, [ex.tempId]: e.target.value }))}
                                     style={{
@@ -113,7 +113,7 @@ const CreateWorkoutPage = () => {
                                     type="number"
                                     min="0"
                                     step="2.5"
-                                    placeholder="Ciężar kg"
+                                    placeholder="weight"
                                     value={currentWeight[ex.tempId] || ''}
                                     onChange={(e) => setCurrentWeight(prev => ({ ...prev, [ex.tempId]: e.target.value }))}
                                     style={{
@@ -127,19 +127,19 @@ const CreateWorkoutPage = () => {
                                 />
                                 <button
                                     onClick={() => {
-                                        // Pobieramy wartości
+
                                         const repsRaw = currentReps[ex.tempId] || ''
                                         const weightRaw = currentWeight[ex.tempId] || ''
 
-                                        // Konwertujemy na liczby, z domyślnymi wartościami
+
                                         const reps = repsRaw === '' ? 10 : parseInt(repsRaw) || 10
                                         const weight = weightRaw === '' ? 0 : parseFloat(weightRaw) || 0
 
-                                        // Dodajemy serię tylko jeśli powtórzenia > 0
+
                                         if (reps > 0) {
                                             addSet(ex.tempId, reps, weight)
 
-                                            // Czyścimy TYLKO to jedno ćwiczenie
+
                                             setCurrentReps(prev => ({ ...prev, [ex.tempId]: '' }))
                                             setCurrentWeight(prev => ({ ...prev, [ex.tempId]: '' }))
                                         }
@@ -156,7 +156,7 @@ const CreateWorkoutPage = () => {
                                         boxShadow: '0 2px 8px rgba(100,108,255,0.3)'
                                     }}
                                 >
-                                    + Dodaj serię
+                                    + Add Set
                                 </button>
                             </div>
                         </div>
@@ -167,10 +167,30 @@ const CreateWorkoutPage = () => {
             {exercises.length > 0 && (
                 <div style={{ textAlign: 'center', marginTop: '3rem' }}>
                     <button
-                        onClick={() => confirm('Na pewno wyczyścić trening?') && clearWorkout()}
+                        onClick={() => {
+
+                            navigate('/saveworkout');
+
+                        }}
+                        style={{
+                            background: '#4caf50',
+                            color: 'white',
+                            padding: '1rem 2.5rem',
+                            border: 'none',
+                            borderRadius: '12px',
+                            fontSize: '1.1rem',
+                            fontWeight: 'bold',
+                            cursor: 'pointer',
+                            boxShadow: '0 4px 12px rgba(76,175,80,0.3)'
+                        }}
+                    >
+                        Save workout
+                    </button>
+                    <button
+                        onClick={() => confirm('Are you sure you want to abandon your workout?') && clearWorkout()}
                         style={{ background: '#ff4444', color: 'white', padding: '1rem 2rem', border: 'none', borderRadius: '12px' }}
                     >
-                        Wyczyść cały trening
+                        Cancel Workout
                     </button>
                 </div>
             )}
