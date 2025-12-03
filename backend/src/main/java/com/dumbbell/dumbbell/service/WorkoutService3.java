@@ -1,6 +1,7 @@
 package com.dumbbell.dumbbell.service;
 
 import com.dumbbell.dumbbell.dto.WorkoutUserRequest;
+import com.dumbbell.dumbbell.dto.WorkoutUserResponse;
 import com.dumbbell.dumbbell.entity.Workout;
 import com.dumbbell.dumbbell.entity.User;
 import com.dumbbell.dumbbell.repository.WorkoutRepository;
@@ -11,7 +12,7 @@ import com.dumbbell.dumbbell.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import java.util.NoSuchElementException;
-
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -28,27 +29,36 @@ public class WorkoutService3 {
                 .secondsDuration(workoutUserRequest.getSecondsDuration() != null ? workoutUserRequest.getSecondsDuration().intValue() : 0)
                 .workoutDate(workoutUserRequest.getWorkoutDate())
                 .build();
-        String username = "robert_burneika3";
+
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String currentUsername = authentication.getName();
         System.out.println("Current username : " + currentUsername);
         User currentUser = userRepository.findByUsername(currentUsername)
                 .orElseThrow(() -> new NoSuchElementException(
                         "Zalogowany użytkownik (" + currentUsername + ") nie został znaleziony w bazie danych."));
-//        User robert = userRepository.findByUsername(username)
-//                .orElseGet(() -> {
-//                    // Jeśli nie istnieje, tworzymy nowego
-//                    User newUser = User.builder()
-//                            .username(username)
-//                            .emailAddress("hardkorowy@koksu3.pl")
-//                            .passwordHash("stejki3")
-//                            .build();
-//                    return userRepository.save(newUser);
-//                });
+//
         userRepository.save(currentUser);
         workout.setUser(currentUser);
         return workoutRepository.save(workout);
     }
 
+    public List<WorkoutUserResponse> getUserWorkouts(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String currentUsername = authentication.getName();
+        User currentUser = userRepository.findByUsername(currentUsername)
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Zalogowany użytkownik (" + currentUsername + ") nie został znaleziony w bazie danych."));
+        List<Workout> workouts = workoutRepository.findByUserUserId(currentUser.getUserId());
+        return workouts.stream()
+                .map(workout -> WorkoutUserResponse.builder()
+                        .workoutId(workout.getWorkoutId())
+                        .title(workout.getTitle())
+                        .notes(workout.getNotes())
+                        .secondsDuration(workout.getSecondsDuration())
+                        .workoutDate(workout.getWorkoutDate())
+                        .build()
+                )
+                .toList();
+    }
 
 }

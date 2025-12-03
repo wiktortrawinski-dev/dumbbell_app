@@ -10,19 +10,19 @@ import com.dumbbell.dumbbell.repository.WorkoutRepository;
 import com.dumbbell.dumbbell.repository.UserRepository;
 import com.dumbbell.dumbbell.entity.Workout;
 import com.dumbbell.dumbbell.entity.User;
-import com.dumbbell.dumbbell.service.WorkoutService2;
+import com.dumbbell.dumbbell.service.WorkoutService3;
 
 @Component
 public class WorkoutLoader implements CommandLineRunner {
 
     private final WorkoutRepository workoutRepository;
     private final UserRepository userRepository;
-    private final WorkoutService2 workoutService2;
+    private final WorkoutService3 workoutService3;
 
-    public WorkoutLoader(WorkoutRepository workoutRepository, UserRepository userRepository, WorkoutService2 workoutService2) {
+    public WorkoutLoader(WorkoutRepository workoutRepository, UserRepository userRepository, WorkoutService3 workoutService3) {
         this.workoutRepository = workoutRepository;
         this.userRepository = userRepository;
-        this.workoutService2 = workoutService2;
+        this.workoutService3 = workoutService3;
     }
 
     @Override

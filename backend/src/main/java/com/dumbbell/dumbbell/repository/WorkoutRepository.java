@@ -15,5 +15,7 @@ public interface WorkoutRepository extends JpaRepository<Workout, Long> {
             "(SELECT r.followed.userId FROM Relationship r WHERE r.follower.userId = :currentUserId) " +
             "ORDER BY w.workoutDate DESC")
     List<Workout> findFriendsWorkouts(Long currentUserId);
+
+    List<Workout> findByUserUserId(Long userId);
 }
 

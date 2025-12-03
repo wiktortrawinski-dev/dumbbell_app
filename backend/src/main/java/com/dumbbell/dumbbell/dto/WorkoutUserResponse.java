@@ -10,10 +10,10 @@ import java.time.LocalDateTime;
 @Builder
 public class WorkoutUserResponse {
     private Long workoutId;
-    private Long userId;
+    private String username;
     private String title;
     private String notes;
     private LocalDateTime workoutDate;
-    private Long durationSeconds;
+    private int secondsDuration;
 }
 

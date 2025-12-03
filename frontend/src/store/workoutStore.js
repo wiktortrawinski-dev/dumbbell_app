@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import WorkoutService from "../services/workoutService";
+import WorkoutService from "../services/WorkoutService.js";
 
 export const useWorkoutStore = create(
     persist(
@@ -68,9 +68,11 @@ export const useWorkoutStore = create(
 
 
                 };
-
+                console.log("111");
                 try {
+                    console.log("XD");
                     const res = await WorkoutService.saveWorkout(payload);
+                    console.log("JD!");
                     return { ok: true, data: res };
                 } catch (err) {
 
