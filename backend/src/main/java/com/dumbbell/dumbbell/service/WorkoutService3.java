@@ -1,34 +1,32 @@
 package com.dumbbell.dumbbell.service;
 
-import com.dumbbell.dumbbell.entity.Test;
-import com.dumbbell.dumbbell.entity.User;
+import com.dumbbell.dumbbell.dto.WorkoutUserRequest;
 import com.dumbbell.dumbbell.entity.Workout;
-import com.dumbbell.dumbbell.repository.TestRepository;
+import com.dumbbell.dumbbell.entity.User;
+import com.dumbbell.dumbbell.repository.WorkoutRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.dumbbell.dumbbell.repository.UserRepository;
-import java.util.List;
-import java.util.Optional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import java.util.NoSuchElementException;
-import com.dumbbell.dumbbell.dto.TestDto;
+
 
 @Service
 @RequiredArgsConstructor
-public class TestService {
+public class WorkoutService3 {
 
-    private final TestRepository testRepository;
+    private final WorkoutRepository workoutRepository;
     private final UserRepository userRepository;
 
     @Transactional
-    public Test save(TestDto testDto) {
-        Test test = Test.builder()
-                .title(testDto.getTitle())
-                .notes(testDto.getNotes())
-                .secondsDuration(testDto.getSecondsDuration() != null ? testDto.getSecondsDuration().intValue() : 0)
-                .workoutDate(testDto.getWorkoutDate())
+    public Workout createWorkout(WorkoutUserRequest workoutUserRequest) {
+        Workout workout = Workout.builder()
+                .title(workoutUserRequest.getTitle())
+                .notes(workoutUserRequest.getNotes())
+                .secondsDuration(workoutUserRequest.getSecondsDuration() != null ? workoutUserRequest.getSecondsDuration().intValue() : 0)
+                .workoutDate(workoutUserRequest.getWorkoutDate())
                 .build();
         String username = "robert_burneika3";
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -48,8 +46,8 @@ public class TestService {
 //                    return userRepository.save(newUser);
 //                });
         userRepository.save(currentUser);
-        test.setUser(currentUser);
-        return testRepository.save(test);
+        workout.setUser(currentUser);
+        return workoutRepository.save(workout);
     }
 
 
