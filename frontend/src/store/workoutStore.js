@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import WorkoutService from "../services/workoutService";
+import WorkoutService from "../services/WorkoutService";
 
 export const useWorkoutStore = create(
     persist(
