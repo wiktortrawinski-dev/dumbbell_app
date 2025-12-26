@@ -12,7 +12,7 @@ export const useWorkoutStore = create(
             name: "",
             description: "",
 
-            // Akcje
+
             addExercise: (exercise) =>
                 set((state) => ({
                     exercises: [
@@ -65,7 +65,7 @@ export const useWorkoutStore = create(
                     title: state.name,
                     notes: state.description,
                     workoutDate: state.startTime ? new Date(state.startTime).toISOString() : new Date().toISOString(),
-                    durationSeconds: state.secondsElapsed || 0
+                    secondsDuration: state.secondsElapsed || 0
 
 
                 };

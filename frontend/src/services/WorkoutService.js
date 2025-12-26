@@ -13,15 +13,14 @@ class WorkoutService {
         }
 
         try {
-            // Wykonujemy zapytanie i czekamy na odpowiedź
+            console.log("Wysyłam dane...");
             const response = await axios.post(API_URL, workoutData, {
                 headers: {
                     "Authorization": `Bearer ${token}`,
                     "Content-Type": "application/json"
                 }
-            },
-            console.log("DZIALA"),
-            );
+            });
+            console.log("Serwer odpowiedział!");
 
             // Jeśli dotarliśmy tutaj – zapytanie się udało (status 2xx)
             console.log("Workout zapisany pomyślnie!", response.data);
@@ -36,11 +35,11 @@ class WorkoutService {
                 console.error("Błąd serwera:", error.response.status, error.response.data);
                 throw new Error(error.response.data.message || `Błąd ${error.response.status}`);
             } else if (error.request) {
-
+                // Zapytanie wyszło, ale nie dostało odpowiedzi (np. serwer wyłączony)
                 console.error("Brak odpowiedzi od serwera", error.request);
                 throw new Error("Nie można połączyć się z serwerem");
             } else {
-
+                // Inny błąd (np. zły format danych)
                 console.error("Błąd konfiguracji zapytania", error.message);
                 throw new Error(error.message);
             }

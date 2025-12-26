@@ -48,6 +48,8 @@ const WorkoutHistoryPage = () => {
                             <h3>{workout.title}</h3>
                             <p>{workout.notes}</p>
                             <p>Duration: {workout.secondsDuration} seconds</p>
+
+{/*                             <p>Duration: {workout.secondsDuration}:{workout.secondsDuration}:{workout.secondsDuration}</p> */}
                             <p>Date: {new Date(workout.workoutDate + "Z").toLocaleString('pl-PL')}</p>
                         </li>
                     ))}
