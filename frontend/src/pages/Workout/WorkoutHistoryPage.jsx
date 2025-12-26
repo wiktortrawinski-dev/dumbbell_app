@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"; //
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import WorkoutService from "../../services/WorkoutService";
 
@@ -48,7 +48,7 @@ const WorkoutHistoryPage = () => {
                             <h3>{workout.title}</h3>
                             <p>{workout.notes}</p>
                             <p>Duration: {workout.secondsDuration} seconds</p>
-                            <p>Date: {new Date(workout.workoutDate).toLocaleString()}</p>
+                            <p>Date: {new Date(workout.workoutDate + "Z").toLocaleString('pl-PL')}</p>
                         </li>
                     ))}
                 </ul>

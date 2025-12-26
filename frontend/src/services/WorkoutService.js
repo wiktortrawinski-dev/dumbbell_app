@@ -29,18 +29,18 @@ class WorkoutService {
             return response.data; // zwracamy dane zwrócone przez serwer (np. zapisany workout z ID)
 
         } catch (error) {
-            // Tutaj trafiamy przy błędach (np. 401, 400, 500, brak sieci itd.)
+
             console.log("ERROR");
             if (error.response) {
                 // Serwer odpowiedział kodem błędu
                 console.error("Błąd serwera:", error.response.status, error.response.data);
                 throw new Error(error.response.data.message || `Błąd ${error.response.status}`);
             } else if (error.request) {
-                // Zapytanie wyszło, ale nie dostało odpowiedzi (np. serwer wyłączony)
+
                 console.error("Brak odpowiedzi od serwera", error.request);
                 throw new Error("Nie można połączyć się z serwerem");
             } else {
-                // Inny błąd (np. zły format danych)
+
                 console.error("Błąd konfiguracji zapytania", error.message);
                 throw new Error(error.message);
             }
