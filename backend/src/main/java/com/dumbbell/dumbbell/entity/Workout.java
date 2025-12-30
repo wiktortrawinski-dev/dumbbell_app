@@ -1,9 +1,10 @@
 package com.dumbbell.dumbbell.entity;
 
 import jakarta.persistence.*;
-        import lombok.*;
-
-        import java.time.LocalDateTime;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -37,4 +38,8 @@ public class Workout {
     private String title;
 
     private String notes;
+
+    @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<LoggedExercise> exercises = new ArrayList<>();
 }

@@ -46,11 +46,11 @@ public class WorkoutLoader implements CommandLineRunner {
                 LocalDateTime dataTreningu = LocalDateTime.parse("2026-01-01T15:30");
                 LocalDateTime teraz = LocalDateTime.now();
 
-                if(workoutRepository.count() == 0) {
-                    workoutRepository.save(new Workout(null, user1, teraz, 0, "Trening siłowy", "Klatka + Biceps, 60 minut"));
-                    workoutRepository.save(new Workout(null, user2, teraz, 0, "Cardio", "Bieganie na bieżni, 30 minut"));
-                    workoutRepository.save(new Workout(null, user1, dataTreningu, 3, "Trening nóg", "Przysiady, wykroki, martwy ciąg, 50 minut"));
-                }
+//                if(workoutRepository.count() == 0) {
+//                    workoutRepository.save(new Workout(null, user1, teraz, 0, "Trening siłowy", "Klatka + Biceps, 60 minut"));
+//                    workoutRepository.save(new Workout(null, user2, teraz, 0, "Cardio", "Bieganie na bieżni, 30 minut"));
+//                    workoutRepository.save(new Workout(null, user1, dataTreningu, 3, "Trening nóg", "Przysiady, wykroki, martwy ciąg, 50 minut"));
+//                }
                 System.out.println("Załadowano 3 treningi startowe.");
 
             }

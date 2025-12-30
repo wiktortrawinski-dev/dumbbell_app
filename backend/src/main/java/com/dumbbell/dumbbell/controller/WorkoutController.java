@@ -15,10 +15,10 @@ public class WorkoutController {
     private final WorkoutService3 workoutService3;
 
     @PostMapping
-    public Workout createWorkout(@RequestBody WorkoutUserRequest workoutUserRequest) {
+    public void createWorkout(@RequestBody WorkoutUserRequest workoutUserRequest) {
         System.out.println("workoutcontroller.createWorkout");
         System.out.println(workoutUserRequest.getWorkoutDate());
-        return workoutService3.createWorkout(workoutUserRequest);
+        workoutService3.createWorkout(workoutUserRequest);
     }
     @GetMapping
     public List<WorkoutUserResponse> getAllWorkouts() {

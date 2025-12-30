@@ -2,7 +2,8 @@ package com.dumbbell.dumbbell.dto;
 
 import lombok.*;
 import java.time.LocalDateTime;
-
+import com.dumbbell.dumbbell.dto.LoggedExerciseDTO;
+import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
@@ -12,5 +13,6 @@ public class WorkoutUserRequest {
     private String title;
     private String notes;
     private LocalDateTime workoutDate;
-    private Long secondsDuration;
+    private int secondsDuration;
+    private List<LoggedExerciseDTO> exercises;
 }

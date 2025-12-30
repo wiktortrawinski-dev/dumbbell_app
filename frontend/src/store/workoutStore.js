@@ -65,15 +65,21 @@ export const useWorkoutStore = create(
                     title: state.name,
                     notes: state.description,
                     workoutDate: state.startTime ? new Date(state.startTime).toISOString() : new Date().toISOString(),
-                    secondsDuration: state.secondsElapsed || 0
+                    secondsDuration: state.secondsElapsed || 0,
+                    exercises: state.exercises.map(ex => ({
+                                exerciseDefinitionId: ex.exerciseDefinitionId,
+                                // Tutaj przesyłamy tablicę serii dla każdego ćwiczenia
+                                sets: ex.sets.map(s => ({
+                                    reps: s.reps,
+                                    weight: s.weight
+                                }))
+                            }))
 
 
                 };
-                console.log("111");
+                console.log("Wysyłany payload:", payload);
                 try {
-                    console.log("XD");
                     const res = await WorkoutService.saveWorkout(payload);
-                    console.log("JD!");
                     return { ok: true, data: res };
                 } catch (err) {
 

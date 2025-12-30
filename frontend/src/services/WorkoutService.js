@@ -6,7 +6,6 @@ const API_URL = "http://localhost:8080/api/workouts";
 class WorkoutService {
     async saveWorkout(workoutData) {
         const token = localStorage.getItem("authToken");
-        console.log("XD#");
 
         if (!token) {
             throw new Error("Brak tokenu autoryzacji – użytkownik nie jest zalogowany");
@@ -24,7 +23,6 @@ class WorkoutService {
 
             // Jeśli dotarliśmy tutaj – zapytanie się udało (status 2xx)
             console.log("Workout zapisany pomyślnie!", response.data);
-            console.log("DZIALA");
             return response.data; // zwracamy dane zwrócone przez serwer (np. zapisany workout z ID)
 
         } catch (error) {
