@@ -4,6 +4,23 @@ import axios from "axios";
 const API_URL = "http://localhost:8080/api/workouts";
 
 class WorkoutService {
+    getAuthHeader = () => {
+        const token = localStorage.getItem("authToken");
+        return token ? { "Authorization": `Bearer ${token}` } : {};
+    }
+
+    handleError = (error) => {
+        if (error.response) {
+            console.error("Błąd serwera:", error.response.status, error.response.data);
+            throw new Error(error.response.data.message || `Błąd ${error.response.status}`);
+        } else if (error.request) {
+            console.error("Brak odpowiedzi od serwera");
+            throw new Error("Nie można połączyć się z serwerem");
+        } else {
+            console.error("Błąd zapytania:", error.message);
+            throw new Error(error.message);
+        }
+    }
     async saveWorkout(workoutData) {
         const token = localStorage.getItem("authToken");
 
@@ -50,6 +67,16 @@ class WorkoutService {
         });
         return response.data;
     }
+    async getWorkoutById(id) {
+            try {
+                const response = await axios.get(`${API_URL}/${id}`, {
+                    headers: this.getAuthHeader()
+                });
+                return response.data;
+            } catch (error) {
+                return this.handleError(error);
+            }
+        }
 }
 
 export default new WorkoutService();

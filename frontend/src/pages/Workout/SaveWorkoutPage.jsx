@@ -24,7 +24,7 @@ const SaveWorkoutPage = () => {
             clearWorkout()
             navigate('/workouthistory')
         } else {
-            alert('error while savinf workout.')
+            alert('error while saving workout.')
         }
     }
 

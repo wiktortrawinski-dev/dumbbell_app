@@ -45,5 +45,6 @@ public class LoggedExercise {
 
     @OneToMany(mappedBy = "loggedExercise", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
+    @OrderBy("setNumber ASC")
     private List<LoggedSet> sets = new ArrayList<>();
 }

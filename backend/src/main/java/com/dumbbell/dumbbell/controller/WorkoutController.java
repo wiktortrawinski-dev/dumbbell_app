@@ -1,8 +1,8 @@
 package com.dumbbell.dumbbell.controller;
 
+import com.dumbbell.dumbbell.dto.WorkoutDetailsDTO;
 import com.dumbbell.dumbbell.dto.WorkoutUserRequest;
 import com.dumbbell.dumbbell.dto.WorkoutUserResponse;
-import com.dumbbell.dumbbell.entity.Workout;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import com.dumbbell.dumbbell.service.WorkoutService3;
@@ -23,5 +23,10 @@ public class WorkoutController {
     @GetMapping
     public List<WorkoutUserResponse> getAllWorkouts() {
         return workoutService3.getUserWorkouts();
+    }
+
+    @GetMapping("/{id}")
+    public WorkoutDetailsDTO getWorkout(@PathVariable Long id) {
+        return workoutService3.getWorkout(id);
     }
 }

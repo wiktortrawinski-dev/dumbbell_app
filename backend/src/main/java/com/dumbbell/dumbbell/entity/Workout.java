@@ -41,5 +41,6 @@ public class Workout {
 
     @OneToMany(mappedBy = "workout", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
+    @OrderBy("exerciseOrder ASC")
     private List<LoggedExercise> exercises = new ArrayList<>();
 }

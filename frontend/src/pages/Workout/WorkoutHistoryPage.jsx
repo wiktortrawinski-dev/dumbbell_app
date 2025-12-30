@@ -18,7 +18,7 @@ const WorkoutHistoryPage = () => {
                 const data = await WorkoutService.getUserWorkouts();
                 setWorkouts(data);
             } catch (err) {
-                console.error('Błąd podczas pobierania treningów:', err);
+                console.error('Error while downloading workouts:', err);
             } finally {
                 setLoading(false);
             }
@@ -38,13 +38,18 @@ const WorkoutHistoryPage = () => {
                     {workouts.map(workout => (
                         <li
                             key={workout.workoutId}
+                            onClick={() => navigate(`/workout/${workout.workoutId}`)}
                             style={{
-                                border: '1px solid #ddd',
-                                borderRadius: '8px',
-                                padding: '1rem',
-                                marginBottom: '1rem',
-                                textAlign: 'left'
-                            }}
+                                    border: '1px solid #ddd',
+                                    borderRadius: '8px',
+                                    padding: '1rem',
+                                    marginBottom: '1rem',
+                                    textAlign: 'left',
+                                    cursor: 'pointer', // Dodaj to
+                                    transition: 'background 0.2s'
+                                }}
+                                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f9f9f9'}
+                                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#fff'}
                         >
                             <h3>{workout.title}</h3>
                             <p>{workout.notes}</p>

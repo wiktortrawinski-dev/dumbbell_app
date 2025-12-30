@@ -1,9 +1,7 @@
 package com.dumbbell.dumbbell.service;
 import java.math.BigDecimal;
-import com.dumbbell.dumbbell.dto.LoggedExerciseDTO;
-import com.dumbbell.dumbbell.dto.LoggedSetDTO;
-import com.dumbbell.dumbbell.dto.WorkoutUserRequest;
-import com.dumbbell.dumbbell.dto.WorkoutUserResponse;
+
+import com.dumbbell.dumbbell.dto.*;
 import com.dumbbell.dumbbell.entity.Workout;
 import com.dumbbell.dumbbell.entity.User;
 import com.dumbbell.dumbbell.entity.*;
@@ -15,6 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.dumbbell.dumbbell.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.RequestParam;
+
 import java.util.NoSuchElementException;
 import java.util.List;
 import java.util.*;
@@ -94,6 +94,28 @@ public class WorkoutService3 {
                         .build()
                 )
                 .toList();
+    }
+    public WorkoutDetailsDTO getWorkout(Long id) {
+        Workout workout = workoutRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Workout not found"));
+
+        // Mapowanie encji na DTO
+        return WorkoutDetailsDTO.builder()
+                .workoutId(workout.getWorkoutId())
+                .title(workout.getTitle())
+                .notes(workout.getNotes())
+                .secondsDuration(workout.getSecondsDuration())
+                .workoutDate(workout.getWorkoutDate().toString())
+                .loggedExercises(workout.getExercises().stream()
+                        .map(le -> LoggedExerciseRequestDTO.builder()
+                                .exerciseName(le.getExerciseDefinition().getName())
+                                .bodyPart(le.getExerciseDefinition().getBodyPart())
+                                .sets(le.getSets().stream()
+                                        .map(set -> new LoggedSetDTO(set.getReps(), set.getWeight()))
+                                        .toList())
+                                .build())
+                        .toList())
+                .build();
     }
 
 }
