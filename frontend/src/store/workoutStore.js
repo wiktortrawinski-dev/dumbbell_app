@@ -41,6 +41,13 @@ export const useWorkoutStore = create(
                         }
                     }),
                 })),
+            removeSet: (exerciseId, setIndex) => set((state) => ({
+                exercises: state.exercises.map((ex) =>
+                    ex.tempId === exerciseId
+                        ? { ...ex, sets: ex.sets.filter((_, i) => i !== setIndex) }
+                        : ex
+                ),
+            })),
 
             clearWorkout: () =>
                 set({

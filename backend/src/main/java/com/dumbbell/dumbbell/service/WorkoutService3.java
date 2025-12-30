@@ -83,7 +83,7 @@ public class WorkoutService3 {
         User currentUser = userRepository.findByUsername(currentUsername)
                 .orElseThrow(() -> new NoSuchElementException(
                         "Zalogowany użytkownik (" + currentUsername + ") nie został znaleziony w bazie danych."));
-        List<Workout> workouts = workoutRepository.findByUserUserId(currentUser.getUserId());
+        List<Workout> workouts = workoutRepository.findByUserUserIdOrderByWorkoutDateDesc(currentUser.getUserId());
         return workouts.stream()
                 .map(workout -> WorkoutUserResponse.builder()
                         .workoutId(workout.getWorkoutId())

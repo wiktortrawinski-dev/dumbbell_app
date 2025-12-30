@@ -4,7 +4,7 @@ import { useWorkoutStore } from '../../store/workoutStore'
 
 const CreateWorkoutPage = () => {
     const navigate = useNavigate()
-    const { exercises, secondsElapsed, startTimer, tick, addSet, clearWorkout } = useWorkoutStore()
+    const { exercises, secondsElapsed, startTimer, tick, addSet, clearWorkout, removeSet } = useWorkoutStore()
 
 
     const [currentReps, setCurrentReps] = useState({})
@@ -68,26 +68,52 @@ const CreateWorkoutPage = () => {
 
 
                             {ex.sets.length > 0 ? (
-                                <table style={{ width: '100%', marginBottom: '1rem' }}>
+                                <table style={{ width: '100%', marginBottom: '1rem', borderCollapse: 'collapse' }}>
                                     <thead>
-                                    <tr style={{ textAlign: 'left', color: '#555' }}>
-                                        <th>set</th>
-                                        <th>reps</th>
-                                        <th>weight (kg)</th>
-                                    </tr>
+                                        <tr style={{ textAlign: 'left', color: '#888', borderBottom: '1px solid #eee', fontSize: '0.9rem' }}>
+                                            <th style={{ padding: '0.5rem', fontWeight: '500' }}>set</th>
+                                            <th style={{ padding: '0.5rem', fontWeight: '500' }}>reps</th>
+                                            <th style={{ padding: '0.5rem', fontWeight: '500' }}>weight (kg)</th>
+                                            {/* Pusty nagłówek zamiast "action" */}
+                                            <th style={{ width: '40px' }}></th>
+                                        </tr>
                                     </thead>
                                     <tbody>
-                                    {ex.sets.map((set, i) => (
-                                        <tr key={i}>
-                                            <td>{i + 1}</td>
-                                            <td>{set.reps}</td>
-                                            <td>{set.weight}</td>
-                                        </tr>
-                                    ))}
+                                        {ex.sets.map((set, i) => (
+                                            <tr key={i} style={{ borderBottom: '1px solid #f0f0f0' }}>
+                                                <td style={{ padding: '0.8rem 0.5rem', fontWeight: 'bold', color: '#646cff' }}>{i + 1}</td>
+                                                <td style={{ padding: '0.8rem 0.5rem' }}>{set.reps}</td>
+                                                <td style={{ padding: '0.8rem 0.5rem' }}>{set.weight}</td>
+                                                <td style={{ padding: '0.8rem 0.5rem', textAlign: 'right' }}>
+                                                    <button
+                                                        onClick={() => removeSet(ex.tempId, i)}
+                                                        style={{
+                                                            background: '#ffebee', // Delikatne czerwone tło
+                                                            color: '#ff4444',
+                                                            border: 'none',
+                                                            borderRadius: '50%',
+                                                            width: '28px',
+                                                            height: '28px',
+                                                            cursor: 'pointer',
+                                                            display: 'flex',
+                                                            alignItems: 'center',
+                                                            justifyContent: 'center',
+                                                            fontSize: '1.2rem',
+                                                            transition: 'background 0.2s'
+                                                        }}
+                                                        // Efekt po najechaniu myszką (opcjonalnie)
+                                                        onMouseOver={(e) => e.target.style.background = '#ffcdd2'}
+                                                        onMouseOut={(e) => e.target.style.background = '#ffebee'}
+                                                    >
+                                                        ×
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))}
                                     </tbody>
                                 </table>
                             ) : (
-                                <p style={{ color: '#999', fontStyle: 'italic' }}>0 sets done</p>
+                                <p style={{ color: '#999', fontStyle: 'italic', padding: '1rem 0' }}>0 sets done</p>
                             )}
 
 
@@ -112,7 +138,6 @@ const CreateWorkoutPage = () => {
                                 <input
                                     type="number"
                                     min="0"
-                                    step="2.5"
                                     placeholder="weight"
                                     value={currentWeight[ex.tempId] || ''}
                                     onChange={(e) => setCurrentWeight(prev => ({ ...prev, [ex.tempId]: e.target.value }))}
@@ -132,7 +157,7 @@ const CreateWorkoutPage = () => {
                                         const weightRaw = currentWeight[ex.tempId] || ''
 
 
-                                        const reps = repsRaw === '' ? 10 : parseInt(repsRaw) || 10
+                                        const reps = repsRaw === '' ? 0 : parseInt(repsRaw) || 0
                                         const weight = weightRaw === '' ? 0 : parseFloat(weightRaw) || 0
 
 
@@ -186,14 +211,15 @@ const CreateWorkoutPage = () => {
                     >
                         Save workout
                     </button>
-                    <button
-                        onClick={() => confirm('Are you sure you want to abandon your workout?') && clearWorkout()}
-                        style={{ background: '#ff4444', color: 'white', padding: '1rem 2rem', border: 'none', borderRadius: '12px' }}
-                    >
-                        Cancel Workout
-                    </button>
+
                 </div>
             )}
+        <button
+                                onClick={() => confirm('Are you sure you want to abandon your workout?') && clearWorkout()}
+                                style={{ background: '#ff4444', color: 'white', padding: '1rem 2rem', border: 'none', borderRadius: '12px' }}
+                            >
+                                Cancel Workout
+                            </button>
         </div>
     )
 }

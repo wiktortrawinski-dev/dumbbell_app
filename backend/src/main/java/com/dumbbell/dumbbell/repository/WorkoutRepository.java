@@ -25,5 +25,7 @@ public interface WorkoutRepository extends JpaRepository<Workout, Long> {
     // 2. Znajduje jeden (Top) ostatni trening, sortując po dacie malejąco.
     // Metoda jest używana, aby pobrać datę ostatniego treningu.
     Optional<Workout> findTopByUserUserIdOrderByWorkoutDateDesc(Long userId);
+
+    List<Workout> findByUserUserIdOrderByWorkoutDateDesc(Long userId);
 }
 
