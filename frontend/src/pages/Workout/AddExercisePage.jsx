@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useWorkoutStore } from '../../store/workoutStore'
-
+import { useTemplateStore } from '../../store/templateStore'
 const AddExercisePage = () => {
     const [exercises, setExercises] = useState([])
     const [loading, setLoading] = useState(true)
+    const [searchParams] = useSearchParams()
     const navigate = useNavigate()
-    const addExercise = useWorkoutStore((s) => s.addExercise)
+
+
+    const addExerciseToWorkout = useWorkoutStore((s) => s.addExercise)
+    const addExerciseToTemplate = useTemplateStore((s) => s.addExerciseToTemplate)
 
     useEffect(() => {
         fetch('http://localhost:8080/api/exercise_definitions')
@@ -19,7 +23,14 @@ const AddExercisePage = () => {
     }, [])
 
     const handleAdd = (ex) => {
-        addExercise(ex)
+        const mode = searchParams.get('mode')
+
+        if (mode === 'template') {
+            addExerciseToTemplate(ex)
+        } else {
+            addExerciseToWorkout(ex)
+        }
+
         navigate(-1)
     }
 

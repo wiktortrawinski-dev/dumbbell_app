@@ -14,6 +14,8 @@ import MyProfilePage from "./pages/Profile/MyProfilePage.jsx"
 import PrivateRoute from './components/PrivateRoute.jsx';
 import SaveWorkoutPage from './pages/Workout/SaveWorkoutPage.jsx'
 import WorkoutDetailsPage from "./pages/Workout/WorkoutDetailsPage";
+import TemplatesPage from "./pages/Workout/TemplatesPage";
+import CreateTemplatePage from "./pages/Workout/CreateTemplatePage";
 
 axios.interceptors.request.use(
     config => {
@@ -61,6 +63,8 @@ function AppWrapper() {
                         <Route path="/stats" element={<StatsPage />} />
                         <Route path="/saveworkout" element={<SaveWorkoutPage />} />
                         <Route path="/workout/:id" element={<WorkoutDetailsPage />} />
+                        <Route path="/templates" element={<TemplatesPage />} />
+                        <Route path="/templates/create" element={<CreateTemplatePage />} />
                     </Route>
                 </Routes>
             </div>

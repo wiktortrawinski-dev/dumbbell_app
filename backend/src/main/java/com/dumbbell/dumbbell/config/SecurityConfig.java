@@ -104,6 +104,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/workouts").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/workouts/{id}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/workouts/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/templates/**").authenticated()
 
                         // inne wymaga uwierzytelnienia JWT
                         .anyRequest().authenticated()

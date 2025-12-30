@@ -18,15 +18,18 @@ export const useWorkoutStore = create(
                     exercises: [
                         ...state.exercises,
                         {
-
                             exerciseDefinitionId: exercise.exerciseDefinitionId,
                             name: exercise.name,
                             bodyPart: exercise.bodyPart || 'Full body',
-                            tempId: Date.now(),
+
+                            tempId: crypto.randomUUID(),
                             sets: [],
                         },
                     ],
                 })),
+            removeExercise: (tempId) => set((state) => ({
+                exercises: state.exercises.filter(ex => ex.tempId !== tempId)
+            })),
             addSet: (tempId, reps, weight) =>
                 set((state) => ({
                     exercises: state.exercises.map((ex) => {
@@ -75,7 +78,6 @@ export const useWorkoutStore = create(
                     secondsDuration: state.secondsElapsed || 0,
                     exercises: state.exercises.map(ex => ({
                                 exerciseDefinitionId: ex.exerciseDefinitionId,
-                                // Tutaj przesyłamy tablicę serii dla każdego ćwiczenia
                                 sets: ex.sets.map(s => ({
                                     reps: s.reps,
                                     weight: s.weight

@@ -2,7 +2,7 @@ package com.dumbbell.dumbbell.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-
+import java.util.*;
 @Entity
 @Getter
 @Setter
@@ -31,4 +31,10 @@ public class WorkoutTemplate {
 
     @Column(nullable = false)
     private String name;
+    @OneToMany(
+            mappedBy = "workoutTemplate",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<TemplateExercise> templateExercises;
 }

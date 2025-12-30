@@ -4,7 +4,7 @@ import { useWorkoutStore } from '../../store/workoutStore'
 
 const CreateWorkoutPage = () => {
     const navigate = useNavigate()
-    const { exercises, secondsElapsed, startTimer, tick, addSet, clearWorkout, removeSet } = useWorkoutStore()
+    const { exercises, secondsElapsed, startTimer, tick, addSet, clearWorkout, removeSet, removeExercise } = useWorkoutStore()
 
 
     const [currentReps, setCurrentReps] = useState({})
@@ -60,8 +60,28 @@ const CreateWorkoutPage = () => {
                                 margin: '1.5rem 0',
                                 borderRadius: '16px',
                                 boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                                position: 'relative',
                             }}
                         >
+                        <button
+                                    onClick={() => removeExercise(ex.tempId)}
+                                    style={{
+                                        position: 'absolute',
+                                        top: '10px',
+                                        right: '10px',
+                                        background: 'none',
+                                        border: 'none',
+                                        color: '#aaa',
+                                        cursor: 'pointer',
+                                        fontSize: '1.2rem',
+                                        padding: '5px',
+                                        lineHeight: '1'
+                                    }}
+                                    onMouseOver={(e) => e.target.style.color = '#ff4444'}
+                                    onMouseOut={(e) => e.target.style.color = '#aaa'}
+                                >
+                                    ×
+                                </button>
                             <h3 style={{ margin: '0 0 1rem 0', color: '#646cff' }}>
                                 {ex.name} <small style={{ opacity: 0.7 }}>({ex.bodyPart || 'Full body'})</small>
                             </h3>
@@ -74,7 +94,6 @@ const CreateWorkoutPage = () => {
                                             <th style={{ padding: '0.5rem', fontWeight: '500' }}>set</th>
                                             <th style={{ padding: '0.5rem', fontWeight: '500' }}>reps</th>
                                             <th style={{ padding: '0.5rem', fontWeight: '500' }}>weight (kg)</th>
-                                            {/* Pusty nagłówek zamiast "action" */}
                                             <th style={{ width: '40px' }}></th>
                                         </tr>
                                     </thead>
@@ -88,7 +107,7 @@ const CreateWorkoutPage = () => {
                                                     <button
                                                         onClick={() => removeSet(ex.tempId, i)}
                                                         style={{
-                                                            background: '#ffebee', // Delikatne czerwone tło
+                                                            background: '#ffebee',
                                                             color: '#ff4444',
                                                             border: 'none',
                                                             borderRadius: '50%',
@@ -101,7 +120,6 @@ const CreateWorkoutPage = () => {
                                                             fontSize: '1.2rem',
                                                             transition: 'background 0.2s'
                                                         }}
-                                                        // Efekt po najechaniu myszką (opcjonalnie)
                                                         onMouseOver={(e) => e.target.style.background = '#ffcdd2'}
                                                         onMouseOut={(e) => e.target.style.background = '#ffebee'}
                                                     >
@@ -219,7 +237,23 @@ const CreateWorkoutPage = () => {
                                 style={{ background: '#ff4444', color: 'white', padding: '1rem 2rem', border: 'none', borderRadius: '12px' }}
                             >
                                 Cancel Workout
-                            </button>
+        </button>
+        <button
+            onClick={() => navigate('/templates')}
+            style={{
+                background: '#4a4a4a',
+                color: 'white',
+                padding: '1rem 2rem',
+                border: 'none',
+                borderRadius: '12px',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                fontSize: '1rem',
+                marginTop: '1rem'
+            }}
+        >
+            Load workout from template
+        </button>
         </div>
     )
 }

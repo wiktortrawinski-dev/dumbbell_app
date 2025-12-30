@@ -39,11 +39,11 @@ public class TemplateExercise {
     )
     private ExerciseDefinition exerciseDefinition;
 
-    private int targetSets;
-
-    private int maxReps;
-
-    private int minReps;
+//    private int targetSets;
+//
+//    private int maxReps;
+//
+//    private int minReps;
 
     @Column(nullable = false)
     private int exerciseOrder;

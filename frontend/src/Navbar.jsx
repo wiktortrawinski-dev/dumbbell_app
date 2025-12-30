@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link,useNavigate } from 'react-router-dom';
 import { useWorkoutStore } from './store/workoutStore';
+import { useTemplateStore } from './store/templateStore';
 
 const Navbar = () => {
     const clearWorkout = useWorkoutStore((state) => state.clearWorkout);
+    const clearTemplate = useTemplateStore((state) => state.clearTemplate);
     const navStyle = {
         position: 'fixed',
         top: 0,
@@ -34,6 +36,7 @@ const Navbar = () => {
 
     const handleLogout = () => {
         clearWorkout();
+        clearTemplate();
         localStorage.removeItem('authToken'); //usun token
         navigate('/login')
         }
