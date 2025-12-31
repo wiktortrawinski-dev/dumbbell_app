@@ -28,6 +28,7 @@ public class ExerciseDefinitionLoader {
                     .name("Bench Press")
                     .description("A fundamental chest exercise using a barbell and a flat bench")
                     .bodyPart("Chest")
+                    .videoUrl("https://youtu.be/KVnYHgsz22I")
                     .build();
 
             ExerciseDefinition e3 = ExerciseDefinition.builder()
