@@ -25,7 +25,19 @@ const updateBio = async(newBioText) => {
 
     return response.data;
     };
+
+const changePassword = async (passwordData) => {
+    const token = localStorage.getItem('authToken');
+    return await axios.put(`${API_URL}/me/password`, passwordData, {
+        headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        }
+    });
+};
+
 export default {
         getMyProfile,
-        updateBio
+        updateBio,
+        changePassword
         }
