@@ -37,4 +37,18 @@ public class UserController {
 
         return ResponseEntity.ok().build();
     }
+
+    @PutMapping("/me/password")
+    public ResponseEntity<?> changePassword(Authentication authentication, @RequestBody Map<String, String> request){
+        String username = authentication.getName();
+        String currentPassword = request.get("currentPassword");
+        String newPassword = request.get("newPassword");
+
+        try {
+            userService.changeUserPassword(username, currentPassword, newPassword);
+            return ResponseEntity.ok().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
 }

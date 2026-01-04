@@ -6,6 +6,7 @@ import com.dumbbell.dumbbell.entity.User;
 import com.dumbbell.dumbbell.repository.RelationshipRepository;
 import com.dumbbell.dumbbell.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserService{
     private final UserRepository userRepository;
     private final RelationshipRepository relationshipRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public UserProfile getUserProfile(String username){
         User user = userRepository.findByUsername(username)
@@ -38,5 +40,20 @@ public class UserService{
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         user.setBio(newBio);
+    }
+
+
+    @Transactional
+    public void changeUserPassword(String username, String currentPassword, String newPassword) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("Użytkownik nie znaleziony"));
+
+
+        if (!passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
+            throw new RuntimeException("Obecne hasło jest nieprawidłowe");
+        }
+
+
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
     }
 }
