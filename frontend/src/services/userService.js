@@ -13,22 +13,19 @@ const getMyProfile = async() => {
     return response.data;
 }
 
-//const updateBio = async(newBioText) => {
-//    const token = localStorage.getItem('authToken');
-//
-//    const payload = {
-//    bio: newBioText
-//    };
-//    const response = await axios.put(`${API_URL}/me/bio`, payload, {
-//            headers: {
-//                'Authorization': `Bearer ${token}`,
-//                'Content-Type': 'application/json'
-//            }
-//        });
-//
-//    return response.data;
-//    }; error
+const updateBio = async(newBioText) => {
+    const token = localStorage.getItem('authToken');
+
+    const response = await axios.put(`${API_URL}/me/bio`, {bio: newBioText}, {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+    return response.data;
+    };
 export default {
-        getMyProfile
-        //updateBio
+        getMyProfile,
+        updateBio
         }
