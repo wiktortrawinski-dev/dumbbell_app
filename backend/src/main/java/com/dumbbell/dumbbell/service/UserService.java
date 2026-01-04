@@ -7,6 +7,7 @@ import com.dumbbell.dumbbell.repository.RelationshipRepository;
 import com.dumbbell.dumbbell.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -29,5 +30,13 @@ public class UserService{
                 followingCount
         );
 
+    }
+
+    @Transactional
+    public void updateUserBio(String username, String newBio){
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        user.setBio(newBio);
     }
 }
