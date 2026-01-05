@@ -16,6 +16,7 @@ const MyProfilePage = () => {
     const [isEditing, setIsEditing] = useState(false);
     const [tempBio, setTempBio] = useState('');
     const [isChangingPassword, setIsChangingPassword] = useState(false);
+    const [isUploading, setIsUploading] = useState(false);
 
     const [passwordData, setPasswordData] = useState({
         currentPassword: '',
@@ -74,6 +75,7 @@ const MyProfilePage = () => {
        const file = event.target.files[0];
        if (!file) return;
 
+        setIsUploading(true);
        const formData = new FormData();
        formData.append('file', file);
 
@@ -87,7 +89,9 @@ const MyProfilePage = () => {
        } catch (error) {
            alert("Błąd przesyłania zdjęcia");
            console.error(error);
-       }
+       }finally{
+           setIsUploading(false);
+           }
    };
 
     const getInitials = (name) => name ? name.substring(0, 2).toUpperCase() : '?';
@@ -100,24 +104,29 @@ const MyProfilePage = () => {
 
                 {/*  KARTA PROFILU */}
                 <div className="profile-card">
-                    {/* AWATAR - teraz bez onClick */}
-                    <div className="profile-avatar">
-                        {profile.profilePictureUrl ? (
-                            <img
-                                src={profile.profilePictureUrl}
-                                alt="Avatar"
-                                className="avatar-img"
-                            />
-                        ) : (
-                            getInitials(profile.username)
-                        )}
-                    </div>
+                    {/* AWATAR  */}
+                   <div className="profile-avatar">
+                       {isUploading ? (
+                           /* loader */
+                           <span className="loader"></span>
+                       ) : profile.profilePictureUrl ? (
+                           <img
+                               src={profile.profilePictureUrl}
+                               alt="Avatar"
+                               className="avatar-img"
+                           />
+                       ) : (
+                           getInitials(profile.username)
+                       )}
+                   </div>
 
-                    {/* PRZYCISK ZAMIAST TEKSTU/KLIKANIA W KOŁO */}
+
                     <button
-                        type="button"
+
                         className="btn-base btn-blue"
+                        disabled={isUploading}
                         onClick={() => document.getElementById('photoInput').click()}
+
                         style={{
                             fontSize: '0.8rem',
                             padding: '5px 15px',
