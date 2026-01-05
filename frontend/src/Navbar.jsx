@@ -74,7 +74,7 @@ const Navbar = () => {
                 className="nav-item"
                 style={{...zoneStyle, ...(location.pathname === '/workouthistory' ? activeStyle : {})}}
             >
-                History
+               Workout
             </Link>
             <Link
                 to="/stats"
