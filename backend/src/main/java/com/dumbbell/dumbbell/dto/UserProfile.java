@@ -13,4 +13,5 @@ public class UserProfile{
     private String bio;
     private long followersCount;
     private long followingCount;
+    private String profilePictureUrl;
 }

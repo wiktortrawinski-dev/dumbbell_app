@@ -32,6 +32,7 @@ public class User {
     )
     private String emailAddress;
     private String userRole;
+    private String profilePictureUrl;
 
     @Column(
             name = "bio",
