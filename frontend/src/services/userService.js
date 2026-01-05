@@ -36,8 +36,20 @@ const changePassword = async (passwordData) => {
     });
 };
 
+const uploadPhoto = async (formData) => {
+    const token = localStorage.getItem('authToken');
+    const response = await axios.post(`${API_URL}/me/photo`, formData, {
+        headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data'
+        }
+    });
+    return response.data;
+};
+
 export default {
         getMyProfile,
         updateBio,
-        changePassword
+        changePassword,
+        uploadPhoto
         }
