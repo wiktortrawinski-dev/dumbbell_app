@@ -37,3 +37,4 @@ build/
 ###############
 #### FRONTEND ####
 
+/backend/src/main/resources/application.properties
