@@ -4,7 +4,7 @@ import { useWorkoutStore } from '../../store/workoutStore'
 
 const SaveWorkoutPage = () => {
     const navigate = useNavigate()
-    const { setWorkoutDetails, saveWorkout } = useWorkoutStore()
+    const { setWorkoutDetails, saveWorkout, clearWorkout } = useWorkoutStore()
 
     const [localName, setLocalName] = useState('')
     const [localDesc, setLocalDesc] = useState('')
@@ -21,9 +21,10 @@ const SaveWorkoutPage = () => {
 
         if (success) {
             alert('workout saved!')
+            clearWorkout()
             navigate('/workouthistory')
         } else {
-            alert('error while savinf workout.')
+            alert('error while saving workout.')
         }
     }
 

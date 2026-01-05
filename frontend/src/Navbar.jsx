@@ -1,7 +1,11 @@
 import React from 'react';
 import { Link,useNavigate } from 'react-router-dom';
+import { useWorkoutStore } from './store/workoutStore';
+import { useTemplateStore } from './store/templateStore';
 
 const Navbar = () => {
+    const clearWorkout = useWorkoutStore((state) => state.clearWorkout);
+    const clearTemplate = useTemplateStore((state) => state.clearTemplate);
     const navStyle = {
         position: 'fixed',
         top: 0,
@@ -31,6 +35,8 @@ const Navbar = () => {
     const navigate = useNavigate();
 
     const handleLogout = () => {
+        clearWorkout();
+        clearTemplate();
         localStorage.removeItem('authToken'); //usun token
         navigate('/login')
         }
@@ -52,7 +58,7 @@ const Navbar = () => {
             <Link to="/home" style={linkStyle}>Home</Link>
             <Link to="/feed" style={linkStyle}>Friends</Link>
             <Link to="/workouthistory" style={linkStyle}>Workout History</Link>
-            <Link to="/home" style={linkStyle}>Statistics</Link>
+            <Link to="/stats" style={linkStyle}>Statistics</Link>
             <Link to="/profile" style={linkStyle}>My profile</Link>
             <button onClick={handleLogout} style={buttonStyle}>
                 Logout

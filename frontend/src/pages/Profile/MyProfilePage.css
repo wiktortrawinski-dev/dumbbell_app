@@ -4,3 +4,109 @@ h2{
     text-align:center;
 
 }
+/* Kontenery */
+.profile-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.profile-flex-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+    width: auto;
+    max-width: 2200px;
+}
+
+/* Karta */
+.profile-card {
+    background-color: #fff;
+    width: 100%;
+    max-width: 450px;
+    min-height: 700px;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-avatar {
+    width: 240px;
+    height: 240px;
+    background-color: #4a90e2;
+    overflow: hidden;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.4);
+}
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Teksty */
+.profile-username { margin: 0 0 5px 0; color: #333; font-size: 2rem; font-weight: 700; }
+.profile-email { margin: 0 0 30px 0; color: #888; font-size: 1rem; }
+.profile-divider { width: 100%; height: 3px; background-color: #eee; margin-bottom: 25px; }
+.profile-bio-text { color: #555; font-style: italic; padding: 0 20px; font-size: 1.1rem; word-break: break-word; margin-bottom: 10px; }
+
+/* Formularze */
+.profile-textarea {
+    width: 100%; height: 120px; padding: 15px; border-radius: 15px; border: 1px solid #ddd;
+    resize: none; font-family: inherit; box-sizing: border-box;
+}
+
+.small-input {
+    width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd;
+    font-size: 0.85rem; box-sizing: border-box; outline: none;
+}
+
+.password-panel {
+    background-color: #fff; padding: 30px; border-radius: 20px; width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; flexDirection: column; gap: 15px;
+}
+
+/* Przyciski */
+.btn-base {
+    padding: 10px 25px; border-radius: 25px; border: none; color: white;
+    cursor: pointer; font-weight: bold; transition: all 0.3s ease; outline: none;
+}
+.btn-base:hover { transform: scale(1.05); }
+
+.btn-blue { background-color: #4a90e2; }
+.btn-blue:hover { background-color: #357abd; }
+
+.btn-cyan { background-color: #99cccc; }
+.btn-cyan:hover { background-color: #357abd; }
+
+.btn-gray { background-color: #ccc; }
+.btn-gray:hover { background-color: #bbb; }
+
+.btn-dark-gray { background-color: #6c757d; }
+.btn-dark-gray:hover { background-color: #444; }
+
+.btn-success { background-color: #28a745; margin-top: 10px; }
+.btn-success:hover { background-color: #218838; }
+
+/* Statystyki */
+.stats-container { display: flex; justify-content: space-around; width: 100%; gap: 40px; }
+.stat-value { display: block; font-size: 1.8rem; font-weight: bold; color: #333; }
+.stat-label { font-size: 0.8rem; color: #999; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }

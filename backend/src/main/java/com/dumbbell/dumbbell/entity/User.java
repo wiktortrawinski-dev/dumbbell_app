@@ -32,6 +32,14 @@ public class User {
     )
     private String emailAddress;
     private String userRole;
+    private String profilePictureUrl;
+
+    @Column(
+            name = "bio",
+            length = 400,
+            columnDefinition = "TEXT"
+    )
+    private String bio;
 
     @CreationTimestamp
     private LocalDateTime createdAt;

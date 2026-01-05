@@ -1,0 +1,16 @@
+package com.dumbbell.dumbbell.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public class StatsResponse {
+
+    private final int totalWorkouts; // Całkowita liczba ukończonych treningów
+    private final int totalExercises; // Całkowita liczba wykonanych ćwiczeń
+    private final int maxSquatWeight; // Największy ciężar w przysiadzie
+    private final int maxBenchWeight; // Największy ciężar w wyciskaniu
+    private final String lastWorkoutDate; // Data ostatniego treningu
+
+}

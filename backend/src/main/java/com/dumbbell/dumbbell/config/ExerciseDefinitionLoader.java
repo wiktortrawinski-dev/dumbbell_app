@@ -16,35 +16,37 @@ public class ExerciseDefinitionLoader {
 
     @PostConstruct
     public void init() {
+//        exerciseRepo.deleteAll();
         if (exerciseRepo.count() == 0) {
             ExerciseDefinition e1 = ExerciseDefinition.builder()
-                    .name("Przysiad ze sztangą")
-                    .description("Klasyczne przysiady z obciążeniem, angażują nogi i pośladki")
-                    .bodyPart("Nogi")
+                    .name("Barbell Squat")
+                    .description("Classic weighted squats targeting the legs and glutes")
+                    .bodyPart("Legs")
                     .build();
 
             ExerciseDefinition e2 = ExerciseDefinition.builder()
-                    .name("Wyciskanie na ławce poziomej")
-                    .description("Ćwiczenie na klatkę piersiową z wykorzystaniem sztangi")
-                    .bodyPart("Klatka piersiowa")
+                    .name("Bench Press")
+                    .description("A fundamental chest exercise using a barbell and a flat bench")
+                    .bodyPart("Chest")
+                    .videoUrl("https://youtu.be/KVnYHgsz22I")
                     .build();
 
             ExerciseDefinition e3 = ExerciseDefinition.builder()
-                    .name("Martwy ciąg")
-                    .description("Podstawowe ćwiczenie na plecy, pośladki i nogi")
-                    .bodyPart("Plecy")
+                    .name("Deadlift")
+                    .description("A compound exercise that works the back, glutes, and legs")
+                    .bodyPart("Back")
                     .build();
 
             ExerciseDefinition e4 = ExerciseDefinition.builder()
-                    .name("Podciąganie na drążku")
-                    .description("Ćwiczenie na szerokie mięśnie grzbietu")
-                    .bodyPart("Plecy")
+                    .name("Pull-ups")
+                    .description("A bodyweight exercise focusing on the latissimus dorsi (back muscles)")
+                    .bodyPart("Back")
                     .build();
 
             ExerciseDefinition e5 = ExerciseDefinition.builder()
-                    .name("Pompki")
-                    .description("Ćwiczenie z masą własnego ciała, angażuje klatkę piersiową i tricepsy")
-                    .bodyPart("Klatka piersiowa")
+                    .name("Push-ups")
+                    .description("A classic bodyweight exercise that targets the chest and triceps")
+                    .bodyPart("Chest")
                     .build();
 
 

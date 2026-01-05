@@ -3,6 +3,9 @@ package com.dumbbell.dumbbell.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -39,4 +42,9 @@ public class LoggedExercise {
     private ExerciseDefinition exerciseDefinition;
 
     private int exerciseOrder;
+
+    @OneToMany(mappedBy = "loggedExercise", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    @OrderBy("setNumber ASC")
+    private List<LoggedSet> sets = new ArrayList<>();
 }
