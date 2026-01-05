@@ -25,7 +25,7 @@ public class UserDetailsServiceImplem implements UserDetailsService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Użytkownik nie został znaleziony: " + username));
 
-        // mapowanie Twojego obiektu User na UserDetails Springa
+
 
         return new org.springframework.security.core.userdetails.User(
                 user.getUsername(),

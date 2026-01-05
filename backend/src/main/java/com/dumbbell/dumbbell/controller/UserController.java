@@ -2,6 +2,7 @@ package com.dumbbell.dumbbell.controller;
 
 import com.dumbbell.dumbbell.dto.UserProfile;
 import com.dumbbell.dumbbell.service.UserService;
+import com.dumbbell.dumbbell.service.CloudinaryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -10,6 +11,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
 import java.util.Map;
 
 @RestController
@@ -18,6 +23,7 @@ import java.util.Map;
 public class UserController {
 
     private final UserService userService;
+    private final CloudinaryService cloudinaryService;
 
     @GetMapping("/me")
     public ResponseEntity<UserProfile> getCurrentUser(Authentication authentication) {
@@ -49,6 +55,28 @@ public class UserController {
             return ResponseEntity.ok().build();
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @PostMapping("/me/photo")
+    public ResponseEntity<?> uploadPhoto(
+            Authentication authentication,
+            @RequestParam("file") MultipartFile file) {
+
+        // walidacja
+        if (file.isEmpty() || !file.getContentType().startsWith("image/")) {
+            return ResponseEntity.badRequest().body("Proszę przesłać poprawny plik graficzny.");
+        }
+
+        try {
+
+            String photoUrl = cloudinaryService.uploadImage(file);
+
+            userService.updateUserPhoto(authentication.getName(), photoUrl);
+
+            return ResponseEntity.ok(Map.of("photoUrl", photoUrl));
+        } catch (IOException e) {
+            return ResponseEntity.status(500).body("Błąd podczas komunikacji z serwerem zdjęć.");
         }
     }
 }

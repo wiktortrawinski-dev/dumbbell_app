@@ -29,7 +29,8 @@ public class UserService{
                 user.getEmailAddress(),
                 user.getBio(),
                 followersCount,
-                followingCount
+                followingCount,
+                user.getProfilePictureUrl()
         );
 
     }
@@ -55,5 +56,13 @@ public class UserService{
 
 
         user.setPasswordHash(passwordEncoder.encode(newPassword));
+    }
+
+    @Transactional
+    public void updateUserPhoto(String username, String photoUrl) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("Użytkownik nie znaleziony"));
+        user.setProfilePictureUrl(photoUrl);
+
     }
 }
