@@ -38,19 +38,19 @@ const RegisterPage = () => {
         setIsError(false);
       })
       .catch(error => {
-        const unexpectedErrorMessage = 'Wystąpił nieoczekiwany błąd serwera. Spróbuj później.';
-        setIsError(true);
+              const unexpectedErrorMessage = 'Wystąpił błąd. Spróbuj ponownie.';
+              setIsError(true);
 
-        if (error.response) {
-          if (error.response.status === 409) {
-            setMessage(error.response.data.message);
-          } else {
-            setMessage(unexpectedErrorMessage);
-          }
-        } else {
-          setMessage(unexpectedErrorMessage);
-        }
-      });
+              if (error.response) {
+                if (error.response.status === 409) {
+                  setMessage(error.response.data.message);
+                } else {
+                  setMessage(unexpectedErrorMessage);
+                }
+              } else {
+                setMessage(unexpectedErrorMessage);
+              }
+            });
   };
 
   return (
@@ -61,7 +61,7 @@ const RegisterPage = () => {
 
         {message && (
           <div className={`message-box ${isError ? 'error' : 'success'}`}>
-            {isError && <span>UWAGA: </span>}
+            {isError && <span>Error: </span>}
             {message}
           </div>
         )}
@@ -73,6 +73,7 @@ const RegisterPage = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="np. @gmail.com @wp.pl @outlook.com @onet.pl"
               required
             />
           </div>
