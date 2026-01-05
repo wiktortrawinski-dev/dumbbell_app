@@ -1,66 +1,109 @@
 import React from 'react';
-import { Link,useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useWorkoutStore } from './store/workoutStore';
 import { useTemplateStore } from './store/templateStore';
+import './Navbar.css';
 
 const Navbar = () => {
     const clearWorkout = useWorkoutStore((state) => state.clearWorkout);
     const clearTemplate = useTemplateStore((state) => state.clearTemplate);
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const handleLogout = () => {
+        clearWorkout();
+        clearTemplate();
+        localStorage.removeItem('authToken');
+        navigate('/login');
+    };
+
     const navStyle = {
         position: 'fixed',
         top: 0,
         left: 0,
         width: '100%',
         height: '60px',
-        backgroundColor: '#333',
+        backgroundColor: '#1a1a1a',
         display: 'flex',
-        justifyContent: 'space-evenly', // rozstawienie przycisków równomiernie
-        alignItems: 'center',
+        alignItems: 'stretch',
         color: '#fff',
         zIndex: 1000,
-        boxSizing: 'border-box'
+        boxSizing: 'border-box',
+        boxShadow: '0 2px 10px rgba(0,0,0,0.3)'
     };
 
-    const linkStyle = {
+
+    const zoneStyle = {
+        flex: 1,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
         color: '#fff',
         textDecoration: 'none',
         fontWeight: 'bold',
-        fontSize: '16px'
+        fontSize: '14px',
+        transition: 'all 0.3s ease',
+        borderBottom: '3px solid transparent',
+        cursor: 'pointer'
     };
 
-    const linkHover = {
-        textDecoration: 'underline'
+
+    const activeStyle = {
+        backgroundColor: '#333',
+        borderBottom: '3px solid #4a90e2'
     };
-
-    const navigate = useNavigate();
-
-    const handleLogout = () => {
-        clearWorkout();
-        clearTemplate();
-        localStorage.removeItem('authToken'); //usun token
-        navigate('/login')
-        }
-    const buttonStyle = {
-            ...linkStyle, // dziedzicz style linków (kolor, font)
-            backgroundColor: 'transparent',
-            border: 'none',
-            cursor: 'pointer',
-            fontFamily: 'inherit',
-            width: 'auto',
-            height: 'auto',
-            display: 'inline-block',
-            padding: '5px 10px',
-            margin: 0
-        };
 
     return (
         <nav style={navStyle}>
-            <Link to="/home" style={linkStyle}>Home</Link>
-            <Link to="/feed" style={linkStyle}>Friends</Link>
-            <Link to="/workouthistory" style={linkStyle}>Workout History</Link>
-            <Link to="/stats" style={linkStyle}>Statistics</Link>
-            <Link to="/profile" style={linkStyle}>My profile</Link>
-            <button onClick={handleLogout} style={buttonStyle}>
+            <Link
+                to="/home"
+                className="nav-item"
+                style={{...zoneStyle, ...(location.pathname === '/home' ? activeStyle : {})}}
+            >
+                Home
+            </Link>
+            <Link
+                to="/feed"
+                className="nav-item"
+                style={{...zoneStyle, ...(location.pathname === '/feed' ? activeStyle : {})}}
+            >
+                Friends
+            </Link>
+            <Link
+                to="/workouthistory"
+                className="nav-item"
+                style={{...zoneStyle, ...(location.pathname === '/workouthistory' ? activeStyle : {})}}
+            >
+                History
+            </Link>
+            <Link
+                to="/stats"
+                className="nav-item"
+                style={{...zoneStyle, ...(location.pathname === '/stats' ? activeStyle : {})}}
+            >
+                Statistics
+            </Link>
+            <Link
+                to="/profile"
+                className="nav-item"
+                style={{...zoneStyle, ...(location.pathname === '/profile' ? activeStyle : {})}}
+            >
+                Profile
+            </Link>
+
+            <button
+                onClick={handleLogout}
+                className="nav-item logout-btn"
+                style={{
+                    ...zoneStyle,
+                    border: 'none',
+                    height: '100%',
+                    margin: 0,
+                    alignSelf: 'stretch',
+                    backgroundColor: 'transparent',
+                    fontFamily: 'inherit'
+                }}
+            >
                 Logout
             </button>
         </nav>
@@ -68,4 +111,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

@@ -1,0 +1,11 @@
+
+.nav-item:hover {
+    background-color: #333;
+    color: #4a90e2 !important;
+}
+
+
+.logout-btn:hover {
+    background-color: #c0392b !important;
+    color: white !important;
+}
