@@ -13,6 +13,8 @@ import java.util.List;
 @NoArgsConstructor
 public class CommunityPageResponse {
 
+    private List<RecommendedFriendDto> recommendedFriends;
+
     private List<WorkoutFeedResponse> workouts;
 
     private List<FriendDto> friends;

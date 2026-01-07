@@ -11,4 +11,6 @@ import java.util.List;
 public interface WorkoutCommentRepository extends JpaRepository<WorkoutComment,Long> {
 
     List<WorkoutComment> findByWorkoutOrderByCreatedAtAsc(Workout workout);
+
+    long countByWorkout(Workout workout);
 }

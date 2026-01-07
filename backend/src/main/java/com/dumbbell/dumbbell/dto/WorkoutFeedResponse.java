@@ -18,7 +18,7 @@ public class WorkoutFeedResponse {
     private String title;
     private LocalDateTime date;
 
-    // Optional:
-    // private int durationMinutes;
-    // private int likeCount;
+    private boolean liked;
+    private long likes;
+    private long comments;
 }
