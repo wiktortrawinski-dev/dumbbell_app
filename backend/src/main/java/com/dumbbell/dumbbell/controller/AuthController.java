@@ -1,6 +1,7 @@
 package com.dumbbell.dumbbell.controller;
 
 import com.dumbbell.dumbbell.service.AuthService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -10,7 +11,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import java.util.HashMap;
 import java.util.Map;
-//kontroler
+
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
@@ -22,7 +23,7 @@ public class AuthController {
 
 
     @PostMapping("/register")
-    public ResponseEntity<?> registerUser(@RequestBody RegisterRequest request) {
+    public ResponseEntity<?> registerUser(@Valid @RequestBody RegisterRequest request) {
         try {
             authService.registerUser(request);
             return new ResponseEntity<>("Udało się pomyślnie zarejestrować", HttpStatus.CREATED);
