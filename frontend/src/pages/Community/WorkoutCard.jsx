@@ -3,19 +3,15 @@ import HeartIcon from './HeartIcon';
 import CommentIcon from './CommentIcon';
 
 function WorkoutCard({ data }) {
-    // --- STANY ---
-    // Lajki
     const [likes, setLikes] = useState(data.likes);
     const [isLiked, setIsLiked] = useState(data.liked);
 
-    // Komentarze
-    const [comments, setComments] = useState([]);          // Lista pobranych komentarzy
-    const [showComments, setShowComments] = useState(false); // Czy sekcja jest rozwinięta
-    const [commentCount, setCommentCount] = useState(data.comments); // Licznik komentarzy
-    const [newCommentText, setNewCommentText] = useState(''); // Treść nowego komentarza
+    const [comments, setComments] = useState([]);
+    const [showComments, setShowComments] = useState(false);
+    const [commentCount, setCommentCount] = useState(data.comments);
+    const [newCommentText, setNewCommentText] = useState('');
     const [loadingComments, setLoadingComments] = useState(false);
 
-    // --- OBSŁUGA LAJKÓW (Bez zmian) ---
     const handleLikeClick = async () => {
         const previousLikedState = isLiked;
         const previousLikesCount = likes;
@@ -54,12 +50,8 @@ function WorkoutCard({ data }) {
         }
     };
 
-    // --- OBSŁUGA KOMENTARZY ---
-
-    // 1. Pobieranie komentarzy po kliknięciu w ikonę
     const toggleComments = () => {
         if (!showComments) {
-            // Jeśli otwieramy, to pobierz dane
             setLoadingComments(true);
             const token = localStorage.getItem('authToken');
 
@@ -76,13 +68,11 @@ function WorkoutCard({ data }) {
                 setLoadingComments(false);
             });
         }
-        // Przełącz widoczność
         setShowComments(!showComments);
     };
 
-    // 2. Dodawanie nowego komentarza
     const handleAddComment = async () => {
-        if (!newCommentText.trim()) return; // Nie wysyłaj pustych
+        if (!newCommentText.trim()) return;
 
         const token = localStorage.getItem('authToken');
 
@@ -99,10 +89,9 @@ function WorkoutCard({ data }) {
             if (response.ok) {
                 const newComment = await response.json();
 
-                // Aktualizuj stan: dodaj nowy komentarz na koniec listy + zwiększ licznik
                 setComments([...comments, newComment]);
                 setCommentCount(prev => prev + 1);
-                setNewCommentText(''); // Wyczyść pole
+                setNewCommentText('');
             } else {
                 alert("Nie udało się dodać komentarza.");
             }
@@ -114,7 +103,6 @@ function WorkoutCard({ data }) {
     return (
         <div>
             <article className={'workout-card'}>
-                {/* --- NAGŁÓWEK KARTY --- */}
                 <header>
                     <span style={{fontWeight: 'bold'}}>{data.username}</span>
                     <span style={{color: '#aaa', fontSize: '0.9rem'}}>
@@ -125,25 +113,21 @@ function WorkoutCard({ data }) {
                 <h3>{data.title}</h3>
                 <p>{data.notes}</p>
 
-                {/* --- STOPKA (Przyciski) --- */}
                 <footer className='card-footer'>
                     <div className='action-button' onClick={handleLikeClick}>
                         <HeartIcon filled={isLiked} />
                         <span className="count">{likes}</span>
                     </div>
 
-                    {/* Kliknięcie tutaj otwiera sekcję komentarzy */}
                     <div className='action-button' onClick={toggleComments}>
                         <CommentIcon />
                         <span className="count">{commentCount}</span>
                     </div>
                 </footer>
 
-                {/* --- SEKCJA KOMENTARZY (Rozwijana) --- */}
                 {showComments && (
                     <div style={{ marginTop: '16px', borderTop: '1px solid #3e4042', paddingTop: '12px' }}>
 
-                        {/* Lista komentarzy */}
                         <div style={{ maxHeight: '300px', overflowY: 'auto', marginBottom: '12px' }}>
                             {loadingComments && <p style={{fontSize: '0.9rem', color: '#aaa'}}>Ładowanie...</p>}
 
@@ -173,11 +157,11 @@ function WorkoutCard({ data }) {
                                 onChange={(e) => setNewCommentText(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && handleAddComment()}
                                 style={{
-                                    flex: 1,                  // TO JEST KLUCZ: Input zajmuje całe wolne miejsce
-                                    minWidth: 0,              // Zapobiega "wypychaniu" flexboxa
-                                    padding: '10px 14px',     // Trochę większy padding dla wygody
+                                    flex: 1,
+                                    minWidth: 0,
+                                    padding: '10px 14px',
                                     borderRadius: '20px',
-                                    border: '1px solid #555', // Lekka ramka, żeby było widać input
+                                    border: '1px solid #555',
                                     backgroundColor: '#3a3b3c',
                                     color: 'white',
                                     outline: 'none',
@@ -187,16 +171,16 @@ function WorkoutCard({ data }) {
                             <button
                                 onClick={handleAddComment}
                                 style={{
-                                    flexShrink: 0,            // Przycisk nie może się skurczyć
-                                    width: 'auto',            // Przycisk ma szerokość tekstu "Wyślij"
+                                    flexShrink: 0,
+                                    width: 'auto',
                                     backgroundColor: '#2D88FF',
                                     color: 'white',
                                     border: 'none',
-                                    borderRadius: '20px',     // Też zaokrąglony
+                                    borderRadius: '20px',
                                     padding: '8px 16px',
                                     cursor: 'pointer',
                                     fontWeight: '600',
-                                    whiteSpace: 'nowrap'      // Tekst w przycisku nie będzie się łamał
+                                    whiteSpace: 'nowrap'
                                 }}
                             >
                                 Wyślij

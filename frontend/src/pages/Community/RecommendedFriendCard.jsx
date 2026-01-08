@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom'; // 1. Import Linka
+import { Link } from 'react-router-dom';
 
 function RecommendedFriendCard({ data }) {
     const [isFollowed, setIsFollowed] = useState(false);
@@ -28,7 +28,6 @@ function RecommendedFriendCard({ data }) {
 
     return (
         <article className="friend-card">
-            {/* 2. Owijamy nazwę Linkiem do profilu */}
             <Link
                 to={`/profile/${data.userId}`}
                 style={{
@@ -36,7 +35,7 @@ function RecommendedFriendCard({ data }) {
                     color: 'inherit',
                     fontWeight: '500',
                     cursor: 'pointer',
-                    flex: 1 // Opcjonalnie: zajmuje dostępną przestrzeń, żeby łatwiej trafić
+                    flex: 1
                 }}
             >
                 {data.userName}

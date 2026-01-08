@@ -33,14 +33,13 @@ function FriendCard({ data }) {
     return (
         <div>
             <article className="friend-card">
-                {/* 2. Owijamy nazwę Linkiem do profilu */}
                 <Link
                     to={`/profile/${data.userId}`}
                     style={{
                         textDecoration: 'none',
                         color: 'inherit',
                         cursor: 'pointer',
-                        fontWeight: 'bold', // Zachowujemy pogrubienie jeśli było
+                        fontWeight: 'bold',
                         flex: 1
                     }}
                 >

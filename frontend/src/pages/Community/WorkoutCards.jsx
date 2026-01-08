@@ -1,9 +1,7 @@
 import WorkoutCard from './WorkoutCard.jsx'
 
-// Odbieramy { data } z propsów
 function WorkoutCards({ data }){
 
-    // USUNĘLIŚMY STARĄ LISTĘ const workouts = [...]
 
     return (
             <div className='workouts-list'>
@@ -17,7 +15,6 @@ function WorkoutCards({ data }){
                     Najnowsze treningi
                 </h3>
 
-                {/* Mapujemy po danych z backendu */}
                {data && data.map(workout => (
                     <WorkoutCard key={workout.workoutId} data={workout}/>
                ))}
