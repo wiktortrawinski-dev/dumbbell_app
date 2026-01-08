@@ -11,6 +11,7 @@ import HomePage from "./pages/HomePage.jsx"
 import CommunityPage from "./pages/Community/CommunityPage.jsx"
 import StatsPage from "./pages/Statistics/StatsPage.jsx";
 import MyProfilePage from "./pages/Profile/MyProfilePage.jsx"
+import FriendProfilePage from "./pages/Profile/FriendProfilePage.jsx";
 import PrivateRoute from './components/PrivateRoute.jsx';
 import SaveWorkoutPage from './pages/Workout/SaveWorkoutPage.jsx'
 import WorkoutDetailsPage from "./pages/Workout/WorkoutDetailsPage";
@@ -60,6 +61,7 @@ function AppWrapper() {
                         <Route path="/home" element={<HomePage />} />
                         <Route path="/feed" element={<CommunityPage />} />
                         <Route path="/profile" element={<MyProfilePage />} />
+                        <Route path="/profile/:userId" element={<FriendProfilePage />} />
                         <Route path="/stats" element={<StatsPage />} />
                         <Route path="/saveworkout" element={<SaveWorkoutPage />} />
                         <Route path="/workout/:id" element={<WorkoutDetailsPage />} />

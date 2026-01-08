@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom'; // 1. Import Linka
 
 function FriendCard({ data }) {
     const [isRemoved, setIsRemoved] = useState(false);
@@ -6,7 +7,6 @@ function FriendCard({ data }) {
     const handleUnfollow = () => {
         const token = localStorage.getItem('authToken');
 
-        // Pytamy dla pewności
         if (!window.confirm(`Czy na pewno chcesz przestać obserwować ${data.userName}?`)) {
             return;
         }
@@ -20,7 +20,6 @@ function FriendCard({ data }) {
         })
         .then(response => {
             if (response.ok) {
-                // Jeśli sukces, ukrywamy kartę
                 setIsRemoved(true);
             } else {
                 alert("Błąd podczas usuwania ze znajomych.");
@@ -29,15 +28,27 @@ function FriendCard({ data }) {
         .catch(err => console.error("Błąd sieci:", err));
     };
 
-    // Jeśli usunięto, nie renderuj nic (karta znika)
     if (isRemoved) return null;
 
     return (
         <div>
             <article className="friend-card">
-                <span>{data.userName}</span>
-                <button 
-                    className="unfollow-button card-button" // Dodana klasa card-button
+                {/* 2. Owijamy nazwę Linkiem do profilu */}
+                <Link
+                    to={`/profile/${data.userId}`}
+                    style={{
+                        textDecoration: 'none',
+                        color: 'inherit',
+                        cursor: 'pointer',
+                        fontWeight: 'bold', // Zachowujemy pogrubienie jeśli było
+                        flex: 1
+                    }}
+                >
+                    {data.userName}
+                </Link>
+
+                <button
+                    className="unfollow-button card-button"
                     onClick={handleUnfollow}
                 >
                     Unfollow

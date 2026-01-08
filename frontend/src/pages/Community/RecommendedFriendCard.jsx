@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom'; // 1. Import Linka
 
 function RecommendedFriendCard({ data }) {
     const [isFollowed, setIsFollowed] = useState(false);
@@ -15,7 +16,6 @@ function RecommendedFriendCard({ data }) {
         })
         .then(response => {
             if (response.ok) {
-                // Jeśli sukces, zmieniamy stan na zaobserwowany
                 setIsFollowed(true);
             } else {
                 alert("Błąd podczas obserwowania!");
@@ -24,16 +24,26 @@ function RecommendedFriendCard({ data }) {
         .catch(err => console.error("Błąd sieci:", err));
     };
 
-    // Jeśli już zaobserwowaliśmy, nie wyświetlamy karty (lub zmieniamy przycisk)
-    // Opcja A: Zniknięcie karty po kliknięciu:
     if (isFollowed) return null;
 
     return (
         <article className="friend-card">
-            <span style={{ fontWeight: '500' }}>{data.userName}</span>
+            {/* 2. Owijamy nazwę Linkiem do profilu */}
+            <Link
+                to={`/profile/${data.userId}`}
+                style={{
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    fontWeight: '500',
+                    cursor: 'pointer',
+                    flex: 1 // Opcjonalnie: zajmuje dostępną przestrzeń, żeby łatwiej trafić
+                }}
+            >
+                {data.userName}
+            </Link>
 
             <button
-                className="follow-button card-button" // Dodana klasa card-button dla wyglądu
+                className="follow-button card-button"
                 onClick={handleFollow}
             >
                 + Obserwuj
