@@ -110,6 +110,11 @@ export const useWorkoutStore = create(
         }),
         {
             name: 'workout-storage',
+            storage: {
+                getItem: (name) => sessionStorage.getItem(name),
+                setItem: (name, value) => sessionStorage.setItem(name, value),
+                removeItem: (name) => sessionStorage.removeItem(name),
+            },
         }
     )
 )

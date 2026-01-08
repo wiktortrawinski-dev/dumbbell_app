@@ -22,9 +22,9 @@ const WorkoutDetailsPage = () => {
     if (!workout) return <p>Loading details...</p>;
 
     return (
-        <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
+        <div style={{ maxWidth: '600px', margin: '2rem auto'}}>
             <button onClick={() => navigate(-1)}>Back</button>
-            <h2>{workout.title}</h2>
+            <h1>{workout.title}</h1>
             <p>{workout.notes}</p>
 
             <h3>Exercises:</h3>

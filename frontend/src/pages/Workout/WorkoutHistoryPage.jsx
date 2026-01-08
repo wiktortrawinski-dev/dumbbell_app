@@ -28,7 +28,23 @@ const WorkoutHistoryPage = () => {
         }, []);
     return (
         <div style={{ maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
-            <h2>Training history</h2>
+
+            <h1>Training history</h1>
+            <button
+                onClick={handleAddWorkout}
+                style={{
+                    padding: '0.8rem 1.5rem',
+                    fontSize: '1rem',
+                    cursor: 'pointer',
+                    borderRadius: '8px',
+                    backgroundColor: '#646cff',
+                    color: '#fff',
+                    border: 'none',
+                    marginTop: '1rem'
+                }}
+            >
+                Add Workout
+            </button>
             {loading ? (
                 <p>Loading workouts...</p>
             ) : workouts.length === 0 ? (
@@ -45,17 +61,16 @@ const WorkoutHistoryPage = () => {
                                     padding: '1rem',
                                     marginBottom: '1rem',
                                     textAlign: 'left',
-                                    cursor: 'pointer', // Dodaj to
+                                    cursor: 'pointer',
                                     transition: 'background 0.2s'
                                 }}
-                                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f9f9f9'}
-                                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#fff'}
+                            onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#222"}
+                            onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#111"}
                         >
                             <h3>{workout.title}</h3>
                             <p>{workout.notes}</p>
-{/*                             <p>Duration: {workout.secondsDuration} seconds</p> */}
+
                             <p>Duration: {formatWorkoutDuration(workout.secondsDuration)}</p>
-{/*                             <p>Duration: {workout.secondsDuration}:{workout.secondsDuration}:{workout.secondsDuration}</p> */}
                             <p>Date: {new Date(workout.workoutDate + "Z").toLocaleString('pl-PL')}</p>
                         </li>
                     ))}
