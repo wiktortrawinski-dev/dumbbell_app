@@ -14,4 +14,5 @@ public class UserProfile{
     private long followersCount;
     private long followingCount;
     private String profilePictureUrl;
+    boolean isFollowed;
 }

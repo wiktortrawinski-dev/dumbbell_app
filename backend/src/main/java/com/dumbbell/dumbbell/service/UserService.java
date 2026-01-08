@@ -30,7 +30,8 @@ public class UserService{
                 user.getBio(),
                 followersCount,
                 followingCount,
-                user.getProfilePictureUrl()
+                user.getProfilePictureUrl(),
+                false
         );
 
     }
@@ -64,5 +65,28 @@ public class UserService{
                 .orElseThrow(() -> new RuntimeException("Użytkownik nie znaleziony"));
         user.setProfilePictureUrl(photoUrl);
 
+    }
+
+    public UserProfile getUserProfileById(Long targetUserId, String currentUsername) {
+        User targetUser = userRepository.findById(targetUserId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        User currentUser = userRepository.findByUsername(currentUsername)
+                .orElseThrow(() -> new RuntimeException("Current user not found"));
+
+        long followersCount = relationshipRepository.countByFollowed(targetUser);
+        long followingCount = relationshipRepository.countByFollower(targetUser);
+
+        boolean isFollowed = relationshipRepository.existsByFollowerAndFollowed(currentUser, targetUser);
+
+        return new UserProfile(
+                targetUser.getUsername(),
+                targetUser.getEmailAddress(),
+                targetUser.getBio(),
+                followersCount,
+                followingCount,
+                targetUser.getProfilePictureUrl(),
+                isFollowed
+        );
     }
 }

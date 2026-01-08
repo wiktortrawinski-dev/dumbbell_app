@@ -79,4 +79,13 @@ public class UserController {
             return ResponseEntity.status(500).body("Błąd podczas komunikacji z serwerem zdjęć.");
         }
     }
+
+    @GetMapping("/{userId}")
+    public ResponseEntity<UserProfile> getUserById(
+            @org.springframework.web.bind.annotation.PathVariable Long userId,
+            Authentication authentication
+    ) {
+        UserProfile userProfile = userService.getUserProfileById(userId, authentication.getName());
+        return ResponseEntity.ok(userProfile);
+    }
 }

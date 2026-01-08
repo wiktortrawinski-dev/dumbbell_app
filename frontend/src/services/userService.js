@@ -13,6 +13,11 @@ const getMyProfile = async() => {
     return response.data;
 }
 
+const getUserById = async (userId) => {
+    const response = await axios.get(`${API_URL}/${userId}`);
+    return response.data;
+};
+
 const updateBio = async(newBioText) => {
     const token = localStorage.getItem('authToken');
 
@@ -49,6 +54,7 @@ const uploadPhoto = async (formData) => {
 
 export default {
         getMyProfile,
+        getUserById,
         updateBio,
         changePassword,
         uploadPhoto
