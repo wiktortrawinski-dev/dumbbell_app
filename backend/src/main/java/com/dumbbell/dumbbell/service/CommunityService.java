@@ -24,11 +24,8 @@ public class CommunityService {
     private final UserRepository userRepository;
 
     public CommunityPageResponse getCommunityPage(Long currentUserId) {
-
         List<RecommendedFriendDto> recommendedFriends = getRecommendedFriends(currentUserId);
-
         List<WorkoutFeedResponse> workouts = getFriendsWorkouts(currentUserId);
-
         List<FriendDto> friends = getFriends(currentUserId);
 
         return CommunityPageResponse.builder()
@@ -40,7 +37,6 @@ public class CommunityService {
 
     public List<RecommendedFriendDto> getRecommendedFriends(Long currentUserId) {
         List<User> potentialFriends = userRepository.findUsersToFollow(currentUserId);
-
         return potentialFriends.stream()
                 .limit(20)
                 .map(this::mapToRecommendedDto)
@@ -75,6 +71,7 @@ public class CommunityService {
                 .username(workout.getUser().getUsername())
                 .title(workout.getTitle())
                 .date(workout.getWorkoutDate())
+                .duration(workout.getSecondsDuration())
                 .likes(likeCount)
                 .comments(commentCount)
                 .liked(isLikedByMe)
@@ -83,7 +80,6 @@ public class CommunityService {
 
     public List<FriendDto> getFriends(Long currentUserId) {
         List<User> users = relationshipRepository.findFriends(currentUserId);
-
         return users.stream()
                 .map(this::mapToFriendDto)
                 .collect(Collectors.toList());

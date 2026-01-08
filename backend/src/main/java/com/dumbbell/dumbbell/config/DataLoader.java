@@ -9,6 +9,7 @@ import com.dumbbell.dumbbell.repository.WorkoutRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
@@ -68,65 +69,51 @@ public class DataLoader implements CommandLineRunner {
             robert = savedUsers.get(3);
             kuba = savedUsers.get(4);
 
-            Relationship r1 = Relationship.builder()
-                    .follower(janek)
-                    .followed(marek)
-                    .build();
-
-            Relationship r2 = Relationship.builder()
-                    .follower(marek)
-                    .followed(janek)
-                    .build();
-
-
-            Relationship r3 = Relationship.builder()
-                    .follower(janek)
-                    .followed(robert)
-                    .build();
-
-            Relationship r4 = Relationship.builder()
-                    .follower(kasia)
-                    .followed(marek)
-                    .build();
-
-            Relationship r5 = Relationship.builder()
-                    .follower(janek)
-                    .followed(kasia)
-                    .build();
-
-            Relationship r6 = Relationship.builder()
-                    .follower(janek)
-                    .followed(kuba)
-                    .build();
+            Relationship r1 = Relationship.builder().follower(janek).followed(marek).build();
+            Relationship r2 = Relationship.builder().follower(marek).followed(janek).build();
+            Relationship r3 = Relationship.builder().follower(janek).followed(robert).build();
+            Relationship r4 = Relationship.builder().follower(kasia).followed(marek).build();
+            Relationship r5 = Relationship.builder().follower(janek).followed(kasia).build();
+            Relationship r6 = Relationship.builder().follower(janek).followed(kuba).build();
 
             relationshipRepository.saveAll(List.of(r1, r2, r3, r4, r5, r6));
 
             Workout workout_marek = Workout.builder()
                     .user(marek)
                     .title("klata")
+                    .workoutDate(LocalDateTime.now().minusDays(1))
+                    .secondsDuration(5400)
                     .build();
 
             Workout workout_marek2 = Workout.builder()
                     .user(marek)
                     .title("nogi")
+                    .workoutDate(LocalDateTime.now().minusDays(3))
+                    .secondsDuration(4800)
                     .build();
 
             Workout workout_robert = Workout.builder()
                     .user(robert)
                     .title("plecy")
+                    .workoutDate(LocalDateTime.now().minusHours(5))
+                    .secondsDuration(7200)
                     .build();
 
             Workout workout_kasia = Workout.builder()
                     .user(kasia)
                     .title("mięśnie głębokie podbrzusza")
+                    .workoutDate(LocalDateTime.now().minusDays(2))
+                    .secondsDuration(2700)
                     .build();
 
             Workout workout_kuba = Workout.builder()
                     .user(kuba)
                     .title("klata biceps barki")
+                    .workoutDate(LocalDateTime.now().minusHours(2))
+                    .secondsDuration(6000)
                     .build();
 
-            workoutRepository.saveAll(List.of(workout_marek,workout_marek2, workout_robert, workout_kasia, workout_kuba));
+            workoutRepository.saveAll(List.of(workout_marek, workout_marek2, workout_robert, workout_kasia, workout_kuba));
         }
     }
 }

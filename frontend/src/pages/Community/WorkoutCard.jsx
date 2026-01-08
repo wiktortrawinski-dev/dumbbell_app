@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import HeartIcon from './HeartIcon';
 import CommentIcon from './CommentIcon';
 
@@ -11,6 +12,17 @@ function WorkoutCard({ data }) {
     const [commentCount, setCommentCount] = useState(data.comments);
     const [newCommentText, setNewCommentText] = useState('');
     const [loadingComments, setLoadingComments] = useState(false);
+
+    const formatDuration = (seconds) => {
+        if (!seconds) return null;
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+
+        if (h > 0) {
+            return `${h}h ${m}m`;
+        }
+        return `${m}m`;
+    };
 
     const handleLikeClick = async () => {
         const previousLikedState = isLiked;
@@ -104,9 +116,16 @@ function WorkoutCard({ data }) {
         <div>
             <article className={'workout-card'}>
                 <header>
-                    <span style={{fontWeight: 'bold'}}>{data.username}</span>
+                    <Link
+                        to={`/profile/${data.userId}`}
+                        style={{ textDecoration: 'none', color: 'inherit' }}
+                    >
+                        <span style={{fontWeight: 'bold', cursor: 'pointer'}}>{data.username}</span>
+                    </Link>
+
                     <span style={{color: '#aaa', fontSize: '0.9rem'}}>
                         {new Date(data.date).toLocaleDateString()}
+                        {data.duration > 0 && ` • ${formatDuration(data.duration)}`}
                     </span>
                 </header>
 
@@ -148,7 +167,6 @@ function WorkoutCard({ data }) {
                             ))}
                         </div>
 
-                        {/* Input do dodawania */}
                         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', width: '100%' }}>
                             <input
                                 type="text"
