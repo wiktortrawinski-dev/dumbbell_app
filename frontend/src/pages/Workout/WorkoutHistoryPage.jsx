@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import WorkoutService from "../../services/WorkoutService";
-import { formatWorkoutDuration } from '../../utils/fromsecondstoHMS';
+import WorkoutCard from "../Community/WorkoutCard";
 
 const WorkoutHistoryPage = () => {
     const [workouts, setWorkouts] = useState([]);
@@ -9,9 +9,9 @@ const WorkoutHistoryPage = () => {
     const navigate = useNavigate();
 
     const handleAddWorkout = () => {
-
         navigate('/createworkout');
     };
+
     useEffect(() => {
         const fetchWorkouts = async () => {
             try {
@@ -23,74 +23,43 @@ const WorkoutHistoryPage = () => {
                 setLoading(false);
             }
         };
-
         fetchWorkouts();
-        }, []);
+    }, []);
+
     return (
-        <div style={{ maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
+        <div style={{ maxWidth: '600px', margin: '2rem auto',backgroundColor: '#18191a', minHeight: '100vh' }}>
+            <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+                <h1 style={{ color: 'white' }}>Training history</h1>
+                <button
+                    onClick={handleAddWorkout}
+                    style={{
+                        padding: '0.8rem 1.5rem',
+                        fontSize: '1rem',
+                        cursor: 'pointer',
+                        borderRadius: '20px',
+                        backgroundColor: '#2D88FF',
+                        color: '#fff',
+                        border: 'none',
+                        fontWeight: 'bold'
+                    }}
+                >
+                    + Add Workout
+                </button>
+            </div>
 
-            <h1>Training history</h1>
-            <button
-                onClick={handleAddWorkout}
-                style={{
-                    padding: '0.8rem 1.5rem',
-                    fontSize: '1rem',
-                    cursor: 'pointer',
-                    borderRadius: '8px',
-                    backgroundColor: '#646cff',
-                    color: '#fff',
-                    border: 'none',
-                    marginTop: '1rem'
-                }}
-            >
-                Add Workout
-            </button>
             {loading ? (
-                <p>Loading workouts...</p>
+                <p style={{ textAlign: 'center', color: '#aaa' }}>Loading workouts...</p>
             ) : workouts.length === 0 ? (
-                <p>0 saved workouts</p>
+                <p style={{ textAlign: 'center', color: '#aaa' }}>0 saved workouts</p>
             ) : (
-                <ul style={{ listStyle: 'none', padding: 0 }}>
+                <div className="workouts-list">
                     {workouts.map(workout => (
-                        <li
-                            key={workout.workoutId}
-                            onClick={() => navigate(`/workout/${workout.workoutId}`)}
-                            style={{
-                                    border: '1px solid #ddd',
-                                    borderRadius: '8px',
-                                    padding: '1rem',
-                                    marginBottom: '1rem',
-                                    textAlign: 'left',
-                                    cursor: 'pointer',
-                                    transition: 'background 0.2s'
-                                }}
-                            onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#222"}
-                            onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#111"}
-                        >
-                            <h3>{workout.title}</h3>
-                            <p>{workout.notes}</p>
-
-                            <p>Duration: {formatWorkoutDuration(workout.secondsDuration)}</p>
-                            <p>Date: {new Date(workout.workoutDate + "Z").toLocaleString('pl-PL')}</p>
-                        </li>
+                        <div key={workout.workoutId} style={{ marginBottom: '16px' }}>
+                            <WorkoutCard data={workout} />
+                        </div>
                     ))}
-                </ul>
+                </div>
             )}
-            <button
-                onClick={handleAddWorkout}
-                style={{
-                    padding: '0.8rem 1.5rem',
-                    fontSize: '1rem',
-                    cursor: 'pointer',
-                    borderRadius: '8px',
-                    backgroundColor: '#646cff',
-                    color: '#fff',
-                    border: 'none',
-                    marginTop: '1rem'
-                }}
-            >
-                Add Workout
-            </button>
         </div>
     );
 };
