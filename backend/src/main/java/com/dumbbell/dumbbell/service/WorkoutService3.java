@@ -5,12 +5,10 @@ import com.dumbbell.dumbbell.dto.*;
 import com.dumbbell.dumbbell.entity.Workout;
 import com.dumbbell.dumbbell.entity.User;
 import com.dumbbell.dumbbell.entity.*;
-import com.dumbbell.dumbbell.repository.ExerciseDefinitionRepository;
-import com.dumbbell.dumbbell.repository.WorkoutRepository;
+import com.dumbbell.dumbbell.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.dumbbell.dumbbell.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -18,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.NoSuchElementException;
 import java.util.List;
 import java.util.*;
+import java.util.stream.Collectors;
+
 @Service
 @RequiredArgsConstructor
 public class WorkoutService3 {
@@ -25,6 +25,9 @@ public class WorkoutService3 {
     private final WorkoutRepository workoutRepository;
     private final UserRepository userRepository;
     private final ExerciseDefinitionRepository exerciseDefinitionRepository;
+    private final WorkoutLikeRepository workoutLikeRepository;
+    private final WorkoutCommentRepository workoutCommentRepository;
+
 
     @Transactional
     public void createWorkout(WorkoutUserRequest workoutUserRequest) {
@@ -77,24 +80,39 @@ public class WorkoutService3 {
         workoutRepository.save(workout);
     }
 
-    public List<WorkoutUserResponse> getUserWorkouts(){
+    public List<WorkoutFeedResponse> getUserWorkouts() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String currentUsername = authentication.getName();
+
         User currentUser = userRepository.findByUsername(currentUsername)
                 .orElseThrow(() -> new NoSuchElementException(
                         "Zalogowany użytkownik (" + currentUsername + ") nie został znaleziony w bazie danych."));
+
         List<Workout> workouts = workoutRepository.findByUserUserIdOrderByWorkoutDateDesc(currentUser.getUserId());
+
         return workouts.stream()
-                .map(workout -> WorkoutUserResponse.builder()
-                        .workoutId(workout.getWorkoutId())
-                        .title(workout.getTitle())
-                        .notes(workout.getNotes())
-                        .secondsDuration(workout.getSecondsDuration())
-                        .workoutDate(workout.getWorkoutDate())
-                        .build()
-                )
-                .toList();
+                .map(workout -> mapToFeedResponse(workout, currentUser))
+                .collect(Collectors.toList());
     }
+
+    private WorkoutFeedResponse mapToFeedResponse(Workout workout, User currentUser) {
+        long likeCount = workoutLikeRepository.countByWorkout(workout);
+        long commentCount = workoutCommentRepository.countByWorkout(workout);
+        boolean isLikedByMe = workoutLikeRepository.existsByWorkoutAndUser(workout, currentUser);
+
+
+        return WorkoutFeedResponse.builder()
+                .workoutId(workout.getWorkoutId())
+                .title(workout.getTitle())
+                .notes(workout.getNotes())
+                .date(workout.getWorkoutDate())
+                .duration(workout.getSecondsDuration())
+                .likes(likeCount)
+                .comments(commentCount)
+                .liked(isLikedByMe)
+                .build();
+    }
+
     public WorkoutDetailsDTO getWorkout(Long id) {
         Workout workout = workoutRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Workout not found"));

@@ -21,4 +21,5 @@ public class WorkoutFeedResponse {
     private boolean liked;
     private long likes;
     private long comments;
+    private String notes;
 }
