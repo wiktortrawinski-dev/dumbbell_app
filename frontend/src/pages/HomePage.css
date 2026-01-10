@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap');
+
+
+.home-page-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100vw;
+    background: #23252a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* stats */
+.stats-sidebar {
+    width: 320px;
+    min-width: 400px;
+    background: #1c1c1c;
+    padding: 2.5rem;
+    border-right: 2px solid #333;
+    display: flex;
+    flex-direction: column;
+
+    justify-content: flex-start;
+    gap: 2rem;
+}
+
+.date-label, .section-title {
+    color: #8f8f8f;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.last-workout-date {
+    color: #4ec7f3;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* sidebar */
+.stat-card {
+    background: #2a2a2a;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 8px solid #0882bc;
+    transition: all 0.3s ease;
+    width: 300px;
+    height: 100px;
+}
+
+.stat-card:hover {
+    transform: translateX(10px);
+    background: #333;
+}
+
+.stat-card span { color: #bbb; font-size: 0.9rem; }
+.stat-card strong { color: #fff; font-size: 1.1rem; }
+
+/* right side */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 8%;
+}
+
+.main-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+/* FLIP  */
+#flip-container {
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 42px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+#flip {
+    height: 60px;
+    overflow: hidden;
+}
+
+#flip > div > div {
+    color: #fff;
+    padding: 4px 15px;
+    height: 60px;
+    margin-bottom: 35px;
+    display: inline-block;
+}
+
+#flip div:first-child {
+    animation: show-flip 7s linear infinite;
+}
+
+
+#flip div div { background: #42c58a; } /* Everything */
+#flip div:first-child div { background: #4ec7f3; } /* Gym */
+#flip div:nth-child(2) div { background: #ff2770; } /* Lifestyle */
+
+@keyframes show-flip {
+    0% { margin-top: -180px; }
+    33% { margin-top: -90px; }
+    66% { margin-top: 0px; }
+    100% { margin-top: -180px; }
+}
+
+.subtitle {
+    color: #999;
+    font-size: 1.2rem;
+    max-width: 500px;
+}
+
+
+.add-workout-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1.2rem 2.5rem;
+    background: #45f3ff;
+    border: none;
+    border-radius: 8px;
+    color: #1c1c1c;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(69, 243, 255, 0.4);
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.add-workout-btn:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: #fff;
+}
