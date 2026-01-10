@@ -77,6 +77,30 @@ class WorkoutService {
                 return this.handleError(error);
             }
         }
+    async getLastWorkoutDate() {
+            try {
+                const response = await axios.get(`${API_URL}/last-date`, {
+                    headers: this.getAuthHeader()
+                });
+                return response.data;
+            } catch (error) {
+                console.error("Failed to fetch last date training");
+                return null;
+            }
+        }
+
+
+        async getPersonalRecords() {
+            try {
+
+                const response = await axios.get(`${API_URL}/records`, {
+                    headers: this.getAuthHeader()
+                });
+                return response.data;
+            } catch (error) {
+                return this.handleError(error);
+            }
+        }
 }
 
 export default new WorkoutService();
