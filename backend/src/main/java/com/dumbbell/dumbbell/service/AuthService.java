@@ -31,10 +31,12 @@ public class AuthService {
 
         //  unikalnośc
         if (userRepository.existsByUsername(request.username())) {
-            throw new IllegalStateException("Użytkownik o nazwie: " + request.username() + " już istnieje.");
+            throw new IllegalStateException("User with the username: " + request.username() + " already exists.");
+
         }
         if (userRepository.existsByEmailAddress(request.email())) {
-            throw new IllegalStateException("Adres e-mail '" + request.email() + "' jest już używany.");
+            throw new IllegalStateException("The email '" + request.email() + "' is already in use.");
+
         }
 
 
