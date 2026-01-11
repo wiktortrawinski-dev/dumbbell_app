@@ -8,7 +8,7 @@ public record RegisterRequest(
 
         @Email
         @Pattern(regexp = "^[A-Za-z0-9._%+-]+@(gmail\\.com|outlook\\.com|wp\\.pl|onet\\.pl)$",
-                message = "Nieobsługiwana domena e-mail")
+                message = "Unsupported email domain")
         String email,
 
         @NotBlank String password

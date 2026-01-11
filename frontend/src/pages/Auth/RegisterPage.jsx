@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './RegisterPage.css';
 import axios from 'axios';
 
@@ -8,6 +9,7 @@ const RegisterPage = () => {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
+  const navigate = useNavigate();
 
 
   useEffect(() => {
@@ -23,6 +25,12 @@ const RegisterPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          setIsError(true);
+          setMessage('Please enter a valid email address (e.g. name@gmail.com)');
+          return;
+        }
     setMessage('');
     setIsError(false);
 
@@ -34,11 +42,15 @@ const RegisterPage = () => {
 
     axios.post('/api/auth/register', registrationData)
       .then(response => {
-        setMessage('Rejestracja zakończona sukcesem!');
-        setIsError(false);
-      })
+            setIsError(false);
+            setMessage('Registration completed successfully! Redirecting to login..');
+            setTimeout(() => {
+                   navigate('/login');
+                 }, 2000);
+               })
       .catch(error => {
-              const unexpectedErrorMessage = 'Wystąpił błąd. Spróbuj ponownie.';
+              const unexpectedErrorMessage = 'An error occurred. Please try again.';
+
               setIsError(true);
 
               if (error.response) {
@@ -54,55 +66,64 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="register-page">
-      <div className="auth-container">
-        <h2>Rejestracja</h2>
+      <div className="register-page">
+        <div className="box">
+          <span className="borderLine"></span>
+          <form onSubmit={handleSubmit}>
+            <h2>Sign up</h2>
 
+            {message && (
+              <div className={`status-message ${isError ? 'error' : 'success'}`}>
+                {message}
+              </div>
+            )}
 
-        {message && (
-          <div className={`message-box ${isError ? 'error' : 'success'}`}>
-            {isError && <span>Error: </span>}
-            {message}
-          </div>
-        )}
+            <div className="inputBox">
+              <input
+                type="email"
+                required
+                placeholder=" "
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={isError && !email.includes('@') ? 'input-invalid' : ''}
+              />
+              <span>Email</span>
+              <i></i>
+            </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>Email:</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="np. @gmail.com @wp.pl @outlook.com @onet.pl"
-              required
-            />
-          </div>
-          <div className="form-group">
-            <label>Nazwa użytkownika:</label>
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-            />
-          </div>
-          <div className="form-group">
-            <label>Hasło:</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-          <button type="submit" className="btn-submit">Zarejestruj</button>
-        </form>
-        <p className="redirect-text">
-          Masz już konto? <a href="/login">Zaloguj się</a>
-        </p>
+            <div className="inputBox">
+              <input
+                type="text"
+                required
+                placeholder=" "
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+              />
+              <span>Username</span>
+              <i></i>
+            </div>
+
+            <div className="inputBox">
+              <input
+                type="password"
+                required
+                placeholder=" "
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <span>Password</span>
+              <i></i>
+            </div>
+
+            <div className="links">
+              <a href="/login">Already have an account? Login</a>
+            </div>
+
+            <input type="submit" id="submit" value="Register" />
+          </form>
+        </div>
       </div>
-    </div>
-  );
-};
+    );
+  };
 
-export default RegisterPage;
+  export default RegisterPage;

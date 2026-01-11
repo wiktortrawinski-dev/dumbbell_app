@@ -17,6 +17,7 @@ import java.util.NoSuchElementException;
 import java.util.List;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.time.format.DateTimeFormatter;
 
 @Service
 @RequiredArgsConstructor
@@ -135,5 +136,39 @@ public class WorkoutService3 {
                         .toList())
                 .build();
     }
+    public String getLastWorkoutDate() {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String currentUsername = authentication.getName();
+
+        User currentUser = userRepository.findByUsername(currentUsername)
+                .orElseThrow(() -> new NoSuchElementException("User not found"));
+
+        return workoutRepository.findTopByUserUserIdOrderByWorkoutDateDesc(currentUser.getUserId())
+                .map(workout -> {
+                    if (workout.getWorkoutDate() != null) {
+
+                        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+                        return workout.getWorkoutDate().format(formatter);
+                    }
+                    return "No date";
+                })
+                .orElse("No workouts yet");
+    }
+
+//    public WorkoutRecordsDTO getPersonalRecords() {
+//        User currentUser = SecurityUtils.getCurrentUser();
+//
+//
+//        Double bench = exerciseRepository.findMaxWeightByNameAndUser("Bench Press", currentUser);
+//        Double squat = exerciseRepository.findMaxWeightByNameAndUser("Squat", currentUser);
+//        Double deadlift = exerciseRepository.findMaxWeightByNameAndUser("Deadlift", currentUser);
+//
+//        return new WorkoutRecordsDTO(
+//                bench != null ? bench : 0.0,
+//                squat != null ? squat : 0.0,
+//                deadlift != null ? deadlift : 0.0
+//        );
+//    }
 
 }

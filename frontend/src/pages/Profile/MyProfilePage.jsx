@@ -17,6 +17,7 @@ const MyProfilePage = () => {
     const [tempBio, setTempBio] = useState('');
     const [isChangingPassword, setIsChangingPassword] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
+    const [passwordStatus, setPasswordStatus] = useState({ message: '', type: '' });
 
     const [passwordData, setPasswordData] = useState({
         currentPassword: '',
@@ -48,13 +49,14 @@ const MyProfilePage = () => {
             setProfile({ ...profile, bio: tempBio });
             setIsEditing(false);
         } catch (error) {
-            alert("Błąd podczas zapisywania bio");
+            alert("Error during saving bio");
         }
     };
 
     const handlePasswordChange = async () => {
+        setPasswordStatus({ message: '', type: '' });
         if (passwordData.newPassword !== passwordData.confirmPassword) {
-            alert("Hasła nie są identyczne!");
+            setPasswordStatus({ message: "Passwords are not identical!", type: 'error' });
             return;
         }
         try {
@@ -63,11 +65,16 @@ const MyProfilePage = () => {
                 currentPassword: passwordData.currentPassword,
                 newPassword: passwordData.newPassword
             });
-            alert("Hasło zmienione pomyślnie!");
-            setIsChangingPassword(false);
-            setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+            setPasswordStatus({ message: "Password successfully changed!", type: 'success' });
+
+            setTimeout(() => {
+                        setIsChangingPassword(false);
+                        setPasswordStatus({ message: '', type: '' });
+                        setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+                    }, 2000);
         } catch (error) {
-            alert(error.response?.data || "Błąd podczas zmiany hasła");
+            const errorMsg = error.response?.data?.message || "Error during changing password";
+            setPasswordStatus({ message: errorMsg, type: 'error' });
         }
     };
 
@@ -85,9 +92,9 @@ const MyProfilePage = () => {
 
 
            setProfile({ ...profile, profilePictureUrl: data.photoUrl });
-           alert("Zdjęcie zaktualizowane!");
+           alert("Photo updated!");
        } catch (error) {
-           alert("Błąd przesyłania zdjęcia");
+           alert("Error updating photo");
            console.error(error);
        }finally{
            setIsUploading(false);
@@ -135,7 +142,7 @@ const MyProfilePage = () => {
                             width: 'auto'
                         }}
                     >
-                        Zmień zdjęcie
+                        Change Photo
                     </button>
 
                     {/* Ukryty input */}
@@ -166,14 +173,14 @@ const MyProfilePage = () => {
                                     {tempBio.length} / {BIO_LIMIT}
                                 </div>
                                 <div className="profile-button-group">
-                                    <button onClick={handleSaveBio} className="btn-base btn-cyan" style={{ width: '120px' }}>Zapisz</button>
+                                    <button onClick={handleSaveBio} className="btn-base btn-cyan" style={{ width: '120px' }}>Save</button>
                                     <button onClick={() => setIsEditing(false)} className="btn-base btn-gray" style={{ width: '120px' }}>Anuluj</button>
                                 </div>
                             </>
                         ) : (
                             <>
                                 <p className="profile-bio-text">{profile.bio || "Brak opisu profilu."}</p>
-                                <button onClick={() => setIsEditing(true)} className="btn-base btn-blue" style={{ width: '160px', fontSize: '0.9rem' }}>Edytuj Bio</button>
+                                <button onClick={() => setIsEditing(true)} className="btn-base btn-blue" style={{ width: '160px', fontSize: '0.9rem' }}>Edit Bio</button>
                             </>
                         )}
                     </div>
@@ -193,7 +200,7 @@ const MyProfilePage = () => {
                     </div>
                 </div>
 
-                {/* PRAWA STRONA: PANEL ZMIANY HASŁA */}
+                {/* Right panel password */}
                 <div className="password-side-panel">
                     {!isChangingPassword ? (
                         <button
@@ -201,28 +208,33 @@ const MyProfilePage = () => {
                             className="btn-base btn-dark-gray"
                             style={{ width: '100%', boxShadow: '0 4px 10px rgba(0,0,0,0.2)' }}
                         >
-                            Zmień hasło
+                            Change password
                         </button>
                     ) : (
                         <div className="password-panel-card">
-                            <h3 className="password-panel-title">Zmień hasło</h3>
+                            <h3 className="password-panel-title">Change password</h3>
+                           {passwordStatus.message && (
+                                   <div className={`password-status-msg ${passwordStatus.type}`}>
+                                       {passwordStatus.message}
+                                   </div>
+                               )}
                             <input
                                 type="password"
-                                placeholder="Obecne hasło"
+                                placeholder="current password"
                                 className="small-input"
                                 value={passwordData.currentPassword}
                                 onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
                             />
                             <input
                                 type="password"
-                                placeholder="Nowe hasło"
+                                placeholder="new password"
                                 className="small-input"
                                 value={passwordData.newPassword}
                                 onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
                             />
                             <input
                                 type="password"
-                                placeholder="Powtórz nowe hasło"
+                                placeholder="Repeat new password"
                                 className="small-input"
                                 value={passwordData.confirmPassword}
                                 onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}

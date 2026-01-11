@@ -34,9 +34,9 @@ const LoginPage = () => {
     axios.post('/api/auth/login', loginData)
       .then(response => {
 
-        console.log("Odpowiedź z serwera po logowaniu:", response.data);
+        console.log("Response from server successful login:", response.data);
         const token = response.data.token;
-        console.log("Wartość tokena:", token);
+        console.log("Token value:", token);
         if (token && typeof token === 'string' && token.includes('.')) {
                      localStorage.setItem('authToken', token);
 
@@ -49,13 +49,13 @@ const LoginPage = () => {
 
                 } else {
                      // Jeśli token nie jest poprawny, zatrzymaj przekierowanie i pokaż błąd
-                     setMessage('Błąd autoryzacji: Serwer nie zwrócił poprawnego tokena.');
+                     setMessage('Authorization error: The server did not return a valid token.');
                      setIsError(true);
-                     return; // ZATRZYMAJ DALSZE DZIAŁANIE
+                     return;
                 }
 
 
-        setMessage('Logowanie udane! Przekierowanie...');
+        setMessage('Login successful! Redirecting...');
         setIsError(false);
 
 
@@ -69,52 +69,62 @@ const LoginPage = () => {
 
         if (error.response && error.response.status === 401) {
 
-            setMessage("Nieprawidłowa nazwa użytkownika lub hasło.");
+            setMessage("Incorrect username or password");
         } else {
 
-            setMessage('Wystąpił nieoczekiwany błąd logowania. Spróbuj później.');
+            setMessage('An unexpected login error occurred. Please try again later.');
+
         }
       });
   };
 
-  return (
-      <div className="login-page">
-        <div className="auth-container">
-          <h2>Logowanie</h2>
+ return (
+     <div className="login-page">
+       <div className="box">
+         <span className="borderLine"></span>
+         <form onSubmit={handleSubmit}>
+           <h2>Sign in</h2>
 
+           {message && (
+             <div className={`status-message ${isError ? 'error' : 'success'}`}>
+               {message}
+             </div>
+           )}
 
-          {message && (
-            <div className={`message-box ${isError ? 'error' : 'success'}`}>
-              {isError && <span>BŁĄD: </span>}
-              {message}
-            </div>
-          )}
+           <div className="inputBox">
+             <input
+               type="text"
+               required
+               placeholder=" "
+               value={username}
+               onChange={(e) => setUsername(e.target.value)}
+             />
+             <span>Username</span>
+             <i></i>
+           </div>
 
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label>Nazwa użytkownika:</label>
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-              />
-            </div>
-            <div className="form-group">
-              <label>Hasło:</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            <button type="submit">Zaloguj się</button>
-          </form>
-          <p className="redirect-text">Nie masz konta? <a href="/register">Zarejestruj się</a></p>
-        </div>
-      </div>
-  );
-};
+           <div className="inputBox">
+             <input
+               type="password"
+               required
+               placeholder=" "
+               value={password}
+               onChange={(e) => setPassword(e.target.value)}
+             />
+             <span>Password</span>
+             <i></i>
+           </div>
 
-export default LoginPage;
+           <div className="links">
+             <span></span>
+             <a href="/register">Sign up</a>
+           </div>
+
+           <input type="submit" id="submit" value="Login" />
+         </form>
+       </div>
+     </div>
+   );
+ };
+
+ export default LoginPage;

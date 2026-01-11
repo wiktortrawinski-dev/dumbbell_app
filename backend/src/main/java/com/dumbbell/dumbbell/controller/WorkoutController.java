@@ -7,6 +7,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import com.dumbbell.dumbbell.service.WorkoutService3;
 import java.util.List;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import com.dumbbell.dumbbell.entity.User;
+
 @RestController
 @RequestMapping("/api/workouts")
 @RequiredArgsConstructor
@@ -29,4 +32,15 @@ public class WorkoutController {
     public WorkoutDetailsDTO getWorkout(@PathVariable Long id) {
         return workoutService3.getWorkout(id);
     }
+
+    @GetMapping("/last-date")
+    public String getLastWorkoutDate() {
+
+        return workoutService3.getLastWorkoutDate();
+    }
+
+//    @GetMapping("/records")
+//    public WorkoutRecordsDTO getPersonalRecords() {
+//        return workoutService3.getPersonalRecords();
+//    }
 }

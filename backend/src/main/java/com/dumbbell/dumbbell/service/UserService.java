@@ -48,11 +48,12 @@ public class UserService{
     @Transactional
     public void changeUserPassword(String username, String currentPassword, String newPassword) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Użytkownik nie znaleziony"));
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
 
         if (!passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
-            throw new RuntimeException("Obecne hasło jest nieprawidłowe");
+            throw new RuntimeException("The current password is incorrect.");
+
         }
 
 
@@ -62,7 +63,7 @@ public class UserService{
     @Transactional
     public void updateUserPhoto(String username, String photoUrl) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Użytkownik nie znaleziony"));
+                .orElseThrow(() -> new RuntimeException("User not found"));
         user.setProfilePictureUrl(photoUrl);
 
     }
