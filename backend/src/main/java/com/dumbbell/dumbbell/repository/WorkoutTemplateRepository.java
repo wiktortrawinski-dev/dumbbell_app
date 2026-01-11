@@ -7,4 +7,5 @@ import java.util.List;
 @Repository
 public interface WorkoutTemplateRepository extends JpaRepository<WorkoutTemplate,Long> {
     List<WorkoutTemplate> findByUser_Username(String username);
+    List<WorkoutTemplate> findAllByUserUserId(Long userId);
 }

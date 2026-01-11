@@ -1,0 +1,35 @@
+/* Główne kontenery */
+.stats-page-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: white;
+}
+
+.page-title {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+/* Układ Dashboardu (2 Kolumny) */
+.dashboard-layout {
+    display: grid;
+    /* Lewa kolumna zajmuje 1.5x tyle miejsca co prawa (proporcja 60% / 40%) */
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start; /* Żeby kolumny nie rozciągały się na siłę w dół */
+}
+
+/* Siatka dla samych kafelków statystyk (2x2 w lewej kolumnie) */
+.stats-grid {
+    display: flex;
+    flex-direction: column; /* Dwa kafelki obok siebie */
+    gap: 20px;
+}
+
+/* RESPANSYWNOŚĆ: Na telefonach zrób jedną kolumnę */
+@media (max-width: 900px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+}

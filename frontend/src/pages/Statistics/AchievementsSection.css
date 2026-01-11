@@ -1,0 +1,97 @@
+/* --- AchievementsSection.css --- */
+
+.achievements-section {
+  /* Usuwamy margin-top, bo teraz jest w kolumnie obok */
+  background: #121212;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  height: 100%; /* Żeby ładnie wypełniało prawą stronę */
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+/* ZMIANA: Zamiast GRID, robimy Flex Column (Lista pionowa) */
+.achievements-grid {
+  display: flex;
+  flex-direction: column; /* To układa elementy jeden pod drugim */
+  gap: 15px;
+}
+
+/* Kafelki osiągnięć - dostosowane do listy */
+.achievement-card {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+/* Stany zablokowane/odblokowane (Twoje kolory) */
+.achievement-card.locked {
+  filter: grayscale(100%);
+  opacity: 0.5;
+}
+
+.achievement-card.unlocked {
+  border-color: #007bff; /* Twój niebieski kolor */
+  background: linear-gradient(90deg, #1e1e1e, #252525);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+}
+
+.achievement-icon-wrapper {
+  width: 40px; /* Mniejsze ikonki na liście wyglądają lepiej */
+  height: 40px;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.achievement-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.achievement-text h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.achievement-text p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* --- Wklej to na końcu pliku AchievementsSection.css --- */
+
+/* 1. Podstawa animacji (dodaj to do klasy .achievement-card, jeśli nie ma) */
+.achievement-card {
+  /* ... twoje poprzednie style ... */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s;
+  cursor: default; /* lub pointer, jeśli planujesz klikanie */
+}
+
+/* 2. EFEKT DLA ODBLOKOWANYCH (Niebieski Glow) */
+.achievement-card.unlocked:hover {
+  transform: translateX(5px); /* Przesunięcie lekko w prawo - fajny efekt na liście */
+  background-color: #252525;  /* Nieco jaśniejsze tło */
+  border-color: #4da3ff;      /* Jaśniejsza ramka */
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4); /* Mocna niebieska poświata */
+}
+
+/* 3. EFEKT DLA ZABLOKOWANYCH (Subtelny) */
+.achievement-card.locked:hover {
+  opacity: 0.8; /* Zwiększamy widoczność (z 0.5) */
+  background-color: #252525;
+  filter: grayscale(100%); /* Utrzymujemy szarość */
+}

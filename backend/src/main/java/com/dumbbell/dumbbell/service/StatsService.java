@@ -1,63 +1,136 @@
 package com.dumbbell.dumbbell.service;
 
+import com.dumbbell.dumbbell.dto.AchievementDTO;
+import com.dumbbell.dumbbell.dto.AchievementDefinition;
 import com.dumbbell.dumbbell.dto.StatsResponse;
-import com.dumbbell.dumbbell.repository.LoggedExerciseRepository;
-import com.dumbbell.dumbbell.repository.LoggedSetRepository;
-import com.dumbbell.dumbbell.repository.WorkoutRepository;
+import com.dumbbell.dumbbell.entity.WorkoutTemplate; // Upewnij się, że importujesz dobrą encję
+import com.dumbbell.dumbbell.repository.*;
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 
-import java.time.format.DateTimeFormatter;
-import java.util.Comparator;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.time.format.DateTimeFormatter;
 
 @Service
 @RequiredArgsConstructor
 public class StatsService {
 
-    // Wstrzykujemy Repozytoria, aby mieć dostęp do bazy danych
+    // --- Repozytoria (Wstrzykiwane przez Lomboka) ---
     private final WorkoutRepository workoutRepository;
     private final LoggedExerciseRepository loggedExerciseRepository;
     private final LoggedSetRepository loggedSetRepository;
+    // Nowe repozytoria potrzebne do osiągnięć:
+    private final RelationshipRepository relationshipRepository;
+    private final WorkoutTemplateRepository templateRepository;
 
-    // Uproszczony format daty
+    // Format daty
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
-    // Metoda obliczająca statystyki dla danego użytkownika (zakładamy, że działa na Long userId)
     public StatsResponse calculateUserStats(Long userId) {
 
-        // --- 1. Całkowita liczba treningów ---
+        // =================================================================================
+        // CZĘŚĆ 1: STARE STATYSTYKI (Twoja dotychczasowa logika)
+        // =================================================================================
+
+        // 1. Całkowita liczba treningów
         int totalWorkouts = workoutRepository.countByUserUserId(userId);
 
-        // --- 2. Całkowita liczba ćwiczeń ---
+        // 2. Całkowita liczba ćwiczeń
         int totalExercises = loggedExerciseRepository.countByWorkoutUserUserId(userId);
 
-        // --- 3. Maksymalne ciężary (Przysiad i Wyciskanie) ---
-        // Z uwagi na złożoność zapytań SQL dla MAX(waga*powtórzenia) na różnych tabelach,
-        // to są tylko MOCKOWE (udawane) wartości. W prawdziwym projekcie użyłbyś
-        // bardziej zaawansowanych zapytań SQL/JPQL.
+        // 3. Maksymalne ciężary (Przysiad)
         final String SQUAT_NAME = "Przysiad ze sztangą";
         Optional<Integer> maxSquatWeightOptional = loggedSetRepository
                 .findMaxWeightByUserIdAndExerciseDefinitionName(userId, SQUAT_NAME);
         Integer maxSquatWeight = maxSquatWeightOptional.orElse(0);
 
+        // 4. Maksymalne ciężary (Wyciskanie)
         final String BENCH_NAME = "Wyciskanie na ławce poziomej";
         Optional<Integer> maxBenchWeightOptional = loggedSetRepository
                 .findMaxWeightByUserIdAndExerciseDefinitionName(userId, BENCH_NAME);
         Integer maxBenchWeight = maxBenchWeightOptional.orElse(0);
 
-
-        // --- 4. Ostatnia data treningu ---
+        // 5. Ostatnia data treningu
         String lastWorkoutDate = workoutRepository.findTopByUserUserIdOrderByWorkoutDateDesc(userId)
                 .map(workout -> workout.getWorkoutDate().toLocalDate().format(DATE_FORMATTER))
-                .orElse("Brak danych"); // Zwróć "Brak danych", jeśli nie ma treningów
+                .orElse("Brak danych");
 
-        return new StatsResponse(
+
+        // =================================================================================
+        // CZĘŚĆ 2: DANE DO OSIĄGNIĘĆ (Nowa logika)
+        // =================================================================================
+
+        // A. Znajomi
+        long friendCount = relationshipRepository.countByFollowerUserId(userId);
+
+        // B. Szablony (Pobieramy listę, żeby sprawdzić czy user coś stworzył)
+        List<WorkoutTemplate> userTemplates = templateRepository.findAllByUserUserId(userId);
+        boolean hasCreatedTemplate = userTemplates != null && !userTemplates.isEmpty();
+
+        // C. Czasy treningów (dla Skowronka i Nocnego Marka)
+        // Upewnij się, że masz tę metodę w WorkoutRepository (zwraca List<LocalDateTime>)
+        List<LocalDateTime> workoutTimes = workoutRepository.findAllStartTimesByUserId(userId);
+
+        // D. Suma ciężarów (dla Bestii - opcjonalne, na razie 0 jeśli nie masz query)
+        // Long totalWeightLifted = workoutRepository.sumTotalWeightLifted(userId);
+        long totalWeightLifted = 0L; // Tymczasowo 0, dopóki nie dodasz SQL-a
+
+
+        // =================================================================================
+        // CZĘŚĆ 3: WYLICZANIE OSIĄGNIĘĆ (Pętla po Enumie)
+        // =================================================================================
+        List<AchievementDTO> achievements = new ArrayList<>();
+
+        for (AchievementDefinition def : AchievementDefinition.values()) {
+            boolean isUnlocked = false;
+
+            switch (def.getType()) {
+                case WORKOUT_COUNT:
+                    isUnlocked = totalWorkouts >= def.getTargetValue();
+                    break;
+                case FRIEND_COUNT:
+                    isUnlocked = friendCount >= def.getTargetValue();
+                    break;
+                case TEMPLATE_CREATED:
+                    isUnlocked = hasCreatedTemplate;
+                    break;
+                case TOTAL_WEIGHT:
+                    isUnlocked = totalWeightLifted >= def.getTargetValue();
+                    break;
+                case WORKOUT_BEFORE_HOUR:
+                    // Sprawdź czy jakikolwiek trening był przed godziną X
+                    isUnlocked = workoutTimes.stream()
+                            .anyMatch(time -> time.getHour() < def.getTargetValue());
+                    break;
+                case WORKOUT_AFTER_HOUR:
+                    // Sprawdź czy jakikolwiek trening był po godzinie Y
+                    isUnlocked = workoutTimes.stream()
+                            .anyMatch(time -> time.getHour() >= def.getTargetValue());
+                    break;
+            }
+
+            achievements.add(new AchievementDTO(
+                    def.name(),          // ID
+                    def.getName(),       // Nazwa wyświetlana
+                    def.getDescription(),
+                    def.getIcon(),
+                    isUnlocked
+            ));
+        }
+
+        // Tworzymy obiekt odpowiedzi (używając Twojego konstruktora)
+        StatsResponse response = new StatsResponse(
                 totalWorkouts,
                 totalExercises,
                 maxSquatWeight,
                 maxBenchWeight,
-                lastWorkoutDate
+                lastWorkoutDate,
+                achievements
         );
+
+        return response;
     }
 }

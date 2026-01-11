@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,4 +26,7 @@ public interface WorkoutRepository extends JpaRepository<Workout, Long> {
     Optional<Workout> findTopByUserUserIdOrderByWorkoutDateDesc(Long userId);
 
     List<Workout> findByUserUserIdOrderByWorkoutDateDesc(Long userId);
+
+    @Query("SELECT w.workoutDate FROM Workout w WHERE w.user.userId = :userId")
+    List<LocalDateTime> findAllStartTimesByUserId(Long userId);
 }

@@ -1,3 +1,5 @@
 package com.dumbbell.dumbbell.dto;
 
-public record AuthResponse(String message, String token) {}
+import com.dumbbell.dumbbell.entity.User;
+
+public record AuthResponse(String message, String token, User user) {}

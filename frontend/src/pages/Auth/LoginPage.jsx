@@ -39,6 +39,14 @@ const LoginPage = () => {
         console.log("Wartość tokena:", token);
         if (token && typeof token === 'string' && token.includes('.')) {
                      localStorage.setItem('authToken', token);
+
+                     if (response.data.user) {
+                                      localStorage.setItem('user', JSON.stringify(response.data.user));
+                                      console.log("✅ Zapisano dane użytkownika w LocalStorage:", response.data.user);
+                                  } else {
+                                      console.warn("⚠️ Backend nie zwrócił pola 'user'. Sprawdź AuthController!");
+                                  }
+
                 } else {
                      // Jeśli token nie jest poprawny, zatrzymaj przekierowanie i pokaż błąd
                      setMessage('Błąd autoryzacji: Serwer nie zwrócił poprawnego tokena.');

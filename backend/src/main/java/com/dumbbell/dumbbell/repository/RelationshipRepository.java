@@ -22,6 +22,7 @@ public interface RelationshipRepository extends JpaRepository<Relationship, Rela
 
     long countByFollower(User follower);
     long countByFollowed(User followed);
+    long countByFollowerUserId(Long followerId);
 
     @Query("SELECT r.followed FROM Relationship r WHERE r.follower.userId = :currentUserId")
     List<User> findFriends(Long currentUserId);

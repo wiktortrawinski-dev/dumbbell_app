@@ -2,6 +2,7 @@ package com.dumbbell.dumbbell.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import java.util.List;
 
 @Getter
 @AllArgsConstructor
@@ -12,5 +13,5 @@ public class StatsResponse {
     private final int maxSquatWeight; // Największy ciężar w przysiadzie
     private final int maxBenchWeight; // Największy ciężar w wyciskaniu
     private final String lastWorkoutDate; // Data ostatniego treningu
-
+    private final List<AchievementDTO> achievements;
 }
