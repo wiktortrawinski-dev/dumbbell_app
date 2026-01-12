@@ -98,6 +98,17 @@ function WorkoutCard({ data }) {
         }
     };
 
+    const renderAvatar = () => {
+        if (data.profilePictureUrl) {
+            return <img src={data.profilePictureUrl} alt="Avatar" className="avatar-small" />;
+        }
+        return (
+            <div className="avatar-small" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#fff', fontSize: '1rem', fontWeight: 'bold' }}>
+                {data.username ? data.username.charAt(0).toUpperCase() : '?'}
+            </div>
+        );
+    };
+
     return (
         <div style={{ marginBottom: '16px' }}>
             <article
@@ -118,22 +129,32 @@ function WorkoutCard({ data }) {
                     alignItems: 'flex-start',
                     marginBottom: '8px'
                 }}>
-                    <div style={{ flex: 1 }}>
+                    <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
                         {!data.notes && (
-                            <Link
-                                to={`/profile/${data.userId}`}
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                }}
-                                style={{
-                                    textDecoration: 'none',
-                                    color: 'inherit',
-                                    position: 'relative',
-                                    zIndex: 2
-                                }}
-                            >
-                                <span style={{ fontWeight: 'bold', fontSize: '1rem' }}>{data.username}</span>
-                            </Link>
+                            <>
+                                <Link
+                                    to={`/profile/${data.userId}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    style={{ textDecoration: 'none', display: 'block' }}
+                                >
+                                    {renderAvatar()}
+                                </Link>
+
+                                <Link
+                                    to={`/profile/${data.userId}`}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                    }}
+                                    style={{
+                                        textDecoration: 'none',
+                                        color: 'inherit',
+                                        position: 'relative',
+                                        zIndex: 2
+                                    }}
+                                >
+                                    <span style={{ fontWeight: 'bold', fontSize: '1rem' }}>{data.username}</span>
+                                </Link>
+                            </>
                         )}
                     </div>
 

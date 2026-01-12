@@ -15,11 +15,14 @@ public class WorkoutFeedResponse {
 
     private Long workoutId;
     private String username;
+    private String profilePictureUrl;
+
     private String title;
     private LocalDateTime date;
     private int duration;
+    private String notes;
+
     private boolean liked;
     private long likes;
     private long comments;
-    private String notes;
 }

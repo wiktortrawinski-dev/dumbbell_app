@@ -12,4 +12,5 @@ import lombok.NoArgsConstructor;
 public class RecommendedFriendDto {
     private Long userId;
     private String userName;
+    private String profilePictureUrl;
 }

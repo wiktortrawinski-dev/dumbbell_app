@@ -1,48 +1,43 @@
-/* 1. IMPORT CZCIONKI (Nowoczesna czcionka Roboto) */
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #18191a; /* Bardziej nowoczesny, "facebookowy" ciemny */
-  font-family: 'Roboto', sans-serif; /* Ustawienie nowej czcionki */
-  color: #e4e6eb; /* Jasny tekst dla czytelności na ciemnym tle */
+  background-color: #18191a;
+  font-family: 'Roboto', sans-serif;
+  color: #e4e6eb;
 }
 
-/* 2. GŁÓWNY UKŁAD STRONY (3 Kolumny) */
 .feed {
   display: grid;
   width: 100%;
-  max-width: 1600px; /* Ograniczenie, żeby na wielkich ekranach nie było za szeroko */
-  margin: 0 auto;    /* Wyśrodkowanie całości */
+  max-width: 1600px;
+  margin: 0 auto;
 
-  /* Kolumna 1: 300px, Kolumna 2: Reszta (Treningi), Kolumna 3: 300px */
   grid-template-columns: 300px 1fr 300px;
 
-  gap: 24px;         /* Odstępy między kolumnami */
+  gap: 24px;
   padding: 20px;
   box-sizing: border-box;
-  align-items: start; /* Ważne: boczne paski nie rozciągają się w dół */
+  align-items: start;
 }
 
-/* Responsywność (Telefony) */
 @media (max-width: 1000px) {
   .feed {
-    grid-template-columns: 1fr; /* Wszystko jedno pod drugim */
+    grid-template-columns: 1fr;
   }
 }
 
-/* 3. KARTA TRENINGU (Środkowa kolumna) */
 .workout-card {
-  background-color: #242526; /* Ciemnoszary (nowoczesny standard dark mode) */
-  border: 1px solid #3e4042; /* Subtelna ramka */
+  background-color: #242526;
+  border: 1px solid #3e4042;
   border-radius: 8px;
-  padding: 20px;             /* Więcej oddechu w środku */
-  box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Głębszy cień */
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
   width: 100%;
   max-width: 600px;
   margin: 0 auto;
-  color: #e4e6eb;            /* Jasny tekst */
+  color: #e4e6eb;
 }
 
 .workout-card header {
@@ -52,19 +47,17 @@ body {
   margin-bottom: 12px;
 }
 
-/* Tytuł treningu */
 .workout-card h3 {
   margin-top: 8px;
   font-size: 1.2rem;
 }
 
-/* Stopka karty (Like/Comment) */
 .card-footer {
   display: flex;
-  gap: 24px;                 /* Większy odstęp między guzikami */
+  gap: 24px;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px solid #3e4042; /* Cienka linia */
+  border-top: 1px solid #3e4042;
 }
 
 .action-button {
@@ -72,19 +65,18 @@ body {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  color: #b0b3b8;            /* Szary tekst przycisków */
+  color: #b0b3b8;
   transition: color 0.2s;
   background: none;
   border: none;
-  font-family: inherit;      /* Dziedzicz czcionkę */
+  font-family: inherit;
   font-size: 0.95rem;
 }
 
 .action-button:hover {
-  color: #e4e6eb;            /* Jaśniejszy po najechaniu */
+  color: #e4e6eb;
 }
 
-/* Lista treningów - kontener */
 .workouts-list {
   display: flex;
   flex-direction: column;
@@ -93,9 +85,7 @@ body {
   padding: 20px 0;
 }
 
-
-/* 4. KARTY ZNAJOMYCH (Boczne paski) */
-.friend-list, .friends-list { /* Obsługa obu nazw klas, których używałeś */
+.friend-list, .friends-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -107,26 +97,21 @@ body {
   justify-content: space-between;
   align-items: center;
 
-  background-color: #242526; /* To samo tło co treningi */
+  background-color: #242526;
   border: 1px solid #3e4042;
-  padding: 12px 16px;        /* Większy padding */
+  padding: 12px 16px;
   border-radius: 8px;
   color: #e4e6eb;
   transition: background-color 0.2s;
 }
 
-/* Efekt najechania na znajomego (opcjonalny bajer) */
 .friend-card:hover {
   background-color: #303031;
 }
 
-
-/* 5. PRZYCISKI (Follow / Unfollow) */
-
-/* Dodatkowa klasa ogólna (z poprzedniej rady) */
 .card-button {
-  width: fit-content;       /* NAPRAWA ROZCIĄGANIA */
-  align-self: center;       /* Wyśrodkowanie w pionie */
+  width: fit-content;
+  align-self: center;
   margin-top: 10px;
   padding: 8px 16px;
   background-color: #0095f6;
@@ -139,17 +124,16 @@ body {
 }
 
 .follow-button {
-  background-color: #2D88FF; /* Nowoczesny niebieski */
+  background-color: #2D88FF;
   color: white;
   border: none;
-  padding: 8px 16px;         /* Większy przycisk */
+  padding: 8px 16px;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.9rem;
   transition: background-color 0.2s;
 
-  /* NAPRAWA ROZCIĄGANIA DLA TEJ KLASY */
   width: fit-content;
   align-self: center;
 }
@@ -159,7 +143,7 @@ body {
 }
 
 .unfollow-button {
-  background-color: #3a3b3c; /* Ciemnoszary przycisk (dyskretny) */
+  background-color: #3a3b3c;
   color: #e4e6eb;
   border: none;
   padding: 8px 16px;
@@ -169,37 +153,61 @@ body {
   font-size: 0.9rem;
   transition: background-color 0.2s;
 
-  /* NAPRAWA ROZCIĄGANIA DLA TEJ KLASY */
   width: fit-content;
   align-self: center;
 }
 
 .unfollow-button:hover {
-  background-color: #4e4f50; /* Jaśniejszy szary po najechaniu */
+  background-color: #4e4f50;
 }
 
-/* Styl dla paska wyszukiwania */
 .search-input {
-  width: 100%;             /* Rozciągnij na całą szerokość kolumny */
-  padding: 10px 16px;      /* Trochę luzu w środku */
-  margin-bottom: 16px;     /* Odstęp od listy osób */
+  width: 100%;
+  padding: 10px 16px;
+  margin-bottom: 16px;
 
-  background-color: #3a3b3c; /* Ciemniejszy szary (wyróżnia się od tła) */
-  border: none;            /* Bez obramowania */
-  border-radius: 20px;     /* Zaokrąglone rogi (pill shape) */
+  background-color: #3a3b3c;
+  border: none;
+  border-radius: 20px;
 
-  color: #e4e6eb;          /* Biały tekst wpisywania */
+  color: #e4e6eb;
   font-size: 0.95rem;
-  outline: none;           /* Usuwa niebieską ramkę po kliknięciu */
-  box-sizing: border-box;  /* Żeby padding nie rozpychał elementu */
+  outline: none;
+  box-sizing: border-box;
 }
 
-/* Zmiana koloru placeholdera (tekst "Szukaj...") na jaśniejszy szary */
 .search-input::placeholder {
   color: #b0b3b8;
 }
 
-/* Efekt po kliknięciu w wyszukiwarkę */
 .search-input:focus {
-  background-color: #4e4f50; /* Lekkie rozjaśnienie tła */
+  background-color: #4e4f50;
+}
+
+.avatar-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+  background-color: #3a3b3c;
+  flex-shrink: 0;
+  border: 1px solid #3e4042;
+}
+
+.avatar-sidebar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  background-color: #3a3b3c;
+  flex-shrink: 0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
 }

@@ -47,6 +47,7 @@ public class CommunityService {
         return RecommendedFriendDto.builder()
                 .userId(user.getUserId())
                 .userName(user.getUsername())
+                .profilePictureUrl(user.getProfilePictureUrl())
                 .build();
     }
 
@@ -69,6 +70,7 @@ public class CommunityService {
         return WorkoutFeedResponse.builder()
                 .workoutId(workout.getWorkoutId())
                 .username(workout.getUser().getUsername())
+                .profilePictureUrl(workout.getUser().getProfilePictureUrl())
                 .title(workout.getTitle())
                 .date(workout.getWorkoutDate())
                 .duration(workout.getSecondsDuration())
@@ -89,6 +91,7 @@ public class CommunityService {
         return FriendDto.builder()
                 .userId(user.getUserId())
                 .userName(user.getUsername())
+                .profilePictureUrl(user.getProfilePictureUrl())
                 .build();
     }
 }

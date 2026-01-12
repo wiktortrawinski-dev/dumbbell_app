@@ -14,4 +14,6 @@ public class FriendDto {
     private long userId;
 
     private String userName;
+
+    private String profilePictureUrl;
 }
