@@ -48,7 +48,7 @@ const LoginPage = () => {
                                   }
 
                 } else {
-                     // Jeśli token nie jest poprawny, zatrzymaj przekierowanie i pokaż błąd
+
                      setMessage('Authorization error: The server did not return a valid token.');
                      setIsError(true);
                      return;
@@ -67,14 +67,25 @@ const LoginPage = () => {
       .catch(error => {
         setIsError(true);
 
-        if (error.response && error.response.status === 401) {
+        console.error("Login Error Details:", error.response);
 
-            setMessage("Incorrect username or password");
-        } else {
+          if (error.response) {
+            const status = error.response.status;
+            const serverMessage = error.response.data.message;
 
-            setMessage('An unexpected login error occurred. Please try again later.');
+            if (status === 401 || status === 404) {
+              setMessage("Incorrect username or password");
+            } else if (serverMessage) {
+              setMessage(serverMessage);
+            } else {
+              setMessage(`Server error: ${status}. Please try again.`);
+            }
+          } else if (error.request) {
 
-        }
+            setMessage("No response from server. Check your connection.");
+          } else {
+            setMessage("An error occurred during login.");
+          }
       });
   };
 
