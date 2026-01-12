@@ -155,7 +155,7 @@ const MyProfilePage = () => {
                     />
 
                     <h1 className="profile-username">{profile.username || "User"}</h1>
-                    <p className="profile-email">{profile.email || "brak@email.com"}</p>
+                    <p className="profile-email">{profile.email || "no@email.com"}</p>
 
                     <div className="profile-divider"></div>
 
@@ -179,7 +179,7 @@ const MyProfilePage = () => {
                             </>
                         ) : (
                             <>
-                                <p className="profile-bio-text">{profile.bio || "Brak opisu profilu."}</p>
+                                <p className="profile-bio-text">{profile.bio || "No profile bio"}</p>
                                 <button onClick={() => setIsEditing(true)} className="btn-base btn-blue" style={{ width: '160px', fontSize: '0.9rem' }}>Edit Bio</button>
                             </>
                         )}
@@ -239,8 +239,8 @@ const MyProfilePage = () => {
                                 value={passwordData.confirmPassword}
                                 onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
                             />
-                            <button onClick={handlePasswordChange} className="btn-base btn-success" style={{ width: '100%', marginTop: '10px' }}>Zapisz</button>
-                            <button onClick={() => setIsChangingPassword(false)} className="btn-base btn-gray" style={{ width: '100%', marginTop: '10px' }}>Anuluj</button>
+                            <button onClick={handlePasswordChange} className="btn-base btn-success" style={{ width: '100%', marginTop: '10px' }}>Save</button>
+                            <button onClick={() => setIsChangingPassword(false)} className="btn-base btn-gray" style={{ width: '100%', marginTop: '10px' }}>Cancel</button>
                         </div>
                     )}
                 </div>
