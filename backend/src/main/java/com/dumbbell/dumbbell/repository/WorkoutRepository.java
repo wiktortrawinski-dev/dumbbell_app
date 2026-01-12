@@ -29,4 +29,7 @@ public interface WorkoutRepository extends JpaRepository<Workout, Long> {
 
     @Query("SELECT w.workoutDate FROM Workout w WHERE w.user.userId = :userId")
     List<LocalDateTime> findAllStartTimesByUserId(Long userId);
+
+    @Query("SELECT sum(w.secondsDuration) FROM Workout w WHERE w.user.userId = :userId")
+    long sumAllSecondsDurationByUserId(Long userId);
 }

@@ -19,7 +19,8 @@ const StatsPage = () => {
                     totalWorkouts: response.data.totalWorkouts,
                     bestSquat: response.data.maxSquatWeight,
                     bestBench: response.data.maxBenchWeight,
-                    currentStreak: 7,
+                    totalWorkoutTime: response.data.totalWorkoutTime,
+                    averageWorkoutTime: response.data.averageWorkoutTime,
                     lastTrainingDate: response.data.lastWorkoutDate,
                     achievements: response.data.achievements
                 });
@@ -31,6 +32,30 @@ const StatsPage = () => {
             });
     }, []);
 
+// Funkcja formatująca: Tylko godziny i minuty (bez sekund)
+    const formatDuration = (totalSeconds) => {
+        if (!totalSeconds) return "0 min";
+
+        // Zamieniamy sekundy na pełne minuty
+        const totalMinutes = Math.floor(totalSeconds / 60);
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+
+        // 1. Jeśli ponad godzina (np. 1h 20m)
+        if (hours > 0) {
+            // Jeśli minuty to 0 (np. równe 2h), pokaż samo "2h"
+            return minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
+        }
+
+        // 2. Jeśli mniej niż godzina, ale więcej niż 0 minut (np. 45 min)
+        if (minutes > 0) {
+            return `${minutes} min`;
+        }
+
+        // 3. Jeśli trening trwał np. 30 sekund (mniej niż minutę)
+        return "< 1 min";
+    };
+
     if (loading) {
         return <h2 style={{ padding: '20px', color: 'white' }}>Ładowanie statystyk... 📈</h2>;
     }
@@ -41,29 +66,50 @@ const StatsPage = () => {
 
             {statsData && (
                 <div className="dashboard-layout">
-
                     {/* KOLUMNA LEWA: Kafelki ze statystykami */}
                     <div className="left-column">
-                        <div className="stats-grid">
-                            <div style={cardStyle}>
+                        <div className="stats-grid" style={{
+                            display: 'grid',
+                            gridTemplateColumns: '1fr 1fr', // Tworzymy dwie kolumny
+                            gap: '20px'
+                        }}>
+
+                            {/* 1. Łącznie treningów (SZEROKI - span 2) */}
+                            <div style={{ ...cardStyle, gridColumn: 'span 2' }}>
                                 <h2 style={labelStyle}>Łącznie treningów</h2>
                                 <p style={dataStyle}>{statsData.totalWorkouts}</p>
-                                <small style={{ color: '#888' }}>Od początku</small>
+                                <small style={{ color: '#888' }}>Tyle treningów wykonałeś</small>
                             </div>
 
-                            <div style={cardStyle}>
+                            {/* 2. Rekordy (SZEROKI - span 2) */}
+                            <div style={{ ...cardStyle, gridColumn: 'span 2' }}>
                                 <h2 style={labelStyle}>Rekordy (1 Rep Max)</h2>
                                 <p style={{ color: '#fff', margin: '5px 0' }}>Przysiad: <strong>{statsData.bestSquat} kg</strong></p>
                                 <p style={{ color: '#fff', margin: '5px 0' }}>Wyciskanie: <strong>{statsData.bestBench} kg</strong></p>
                             </div>
 
+                            {/* 3. Czas (WĄSKI - domyślnie 1 kolumna) */}
                             <div style={cardStyle}>
-                                <h2 style={labelStyle}>Aktualna Passa</h2>
-                                <p style={dataStyle}>{statsData.currentStreak} dni</p>
-                                <small style={{ color: '#888' }}>Trenujesz regularnie!</small>
+                                <h2 style={labelStyle}>Czas spędzony na siłowni</h2>
+                                <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                                    <p style={dataStyle}>{formatDuration(statsData.totalWorkoutTime)}</p>
+                                    <span style={{ color: '#888', fontSize: '1.1em' }}></span>
+                                </div>
+                                <small style={{ color: '#888' }}>Łączny czas treningów</small>
                             </div>
 
+                            {/* 4. Średnia (WĄSKI - domyślnie 1 kolumna) */}
                             <div style={cardStyle}>
+                                <h2 style={labelStyle}>Średni czas treningu</h2>
+                                <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                                    <p style={dataStyle}>{formatDuration(statsData.averageWorkoutTime)}</p>
+                                    <span style={{ color: '#888', fontSize: '1.1em' }}></span>
+                                </div>
+                                <small style={{ color: '#888' }}>Tyle średnio trwał Twój trening</small>
+                            </div>
+
+                            {/* 5. Ostatni trening (SZEROKI - span 2) */}
+                            <div style={{ ...cardStyle, gridColumn: 'span 2' }}>
                                 <h2 style={labelStyle}>Ostatni trening</h2>
                                 <p style={dataStyle}>{statsData.lastTrainingDate}</p>
                                 <small style={{ color: '#888' }}>Data ostatniego treningu</small>

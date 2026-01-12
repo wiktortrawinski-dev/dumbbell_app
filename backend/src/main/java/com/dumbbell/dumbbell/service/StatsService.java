@@ -74,6 +74,10 @@ public class StatsService {
         // Upewnij się, że masz tę metodę w WorkoutRepository (zwraca List<LocalDateTime>)
         List<LocalDateTime> workoutTimes = workoutRepository.findAllStartTimesByUserId(userId);
 
+        long totalWorkoutTime = workoutRepository.sumAllSecondsDurationByUserId(userId);
+
+        long averageWorkoutTime = totalWorkoutTime / totalWorkouts;
+
         // D. Suma ciężarów (dla Bestii - opcjonalne, na razie 0 jeśli nie masz query)
         // Long totalWeightLifted = workoutRepository.sumTotalWeightLifted(userId);
         long totalWeightLifted = 0L; // Tymczasowo 0, dopóki nie dodasz SQL-a
@@ -127,6 +131,8 @@ public class StatsService {
                 totalExercises,
                 maxSquatWeight,
                 maxBenchWeight,
+                totalWorkoutTime,
+                averageWorkoutTime,
                 lastWorkoutDate,
                 achievements
         );
