@@ -1,20 +1,30 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-function RecommendedFriendCard({ data }) {
-    const [isFollowed, setIsFollowed] = useState(false);
+function RecommendedFriendCard({ data, onFollow }) {
+    const [isLoading, setIsLoading] = useState(false);
 
     const handleFollow = () => {
         const token = localStorage.getItem('authToken');
+        setIsLoading(true);
+
         fetch(`http://localhost:8080/api/relationships/follow/${data.userId}`, {
             method: 'POST',
-            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
         })
-        .then(response => { if (response.ok) setIsFollowed(true); else alert("Błąd obserwowania!"); })
-        .catch(err => console.error("Błąd sieci:", err));
+        .then(response => {
+            if (response.ok) {
+                if (onFollow) onFollow();
+            } else {
+                alert("Błąd podczas obserwowania!");
+            }
+        })
+        .catch(err => console.error("Błąd sieci:", err))
+        .finally(() => setIsLoading(false));
     };
-
-    if (isFollowed) return null;
 
     const renderAvatar = () => {
         if (data.profilePictureUrl) {
@@ -36,8 +46,13 @@ function RecommendedFriendCard({ data }) {
                 </span>
             </Link>
 
-            <button className="follow-button card-button" onClick={handleFollow} style={{ marginLeft: '10px' }}>
-                + Follow
+            <button
+                className="follow-button card-button"
+                onClick={handleFollow}
+                disabled={isLoading}
+                style={{ marginLeft: '10px' }}
+            >
+                {isLoading ? '...' : '+ Follow'}
             </button>
         </article>
     );

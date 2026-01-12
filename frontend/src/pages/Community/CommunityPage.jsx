@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import RecommendedFriends from './RecommendedFriends';
+import RecommendedFriendCard from './RecommendedFriendCard';
+import FriendCard from './FriendCard';
 import WorkoutCards from './WorkoutCards';
-import FriendCards from './FriendCards';
 import './index.css';
 
 function CommunityPage() {
@@ -14,16 +14,11 @@ function CommunityPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
+    const loadFeed = () => {
         const token = localStorage.getItem('authToken');
+        if (!token) return Promise.reject("Brak tokena");
 
-        if (!token) {
-            setError("Brak tokena logowania");
-            setLoading(false);
-            return;
-        }
-
-        fetch('http://localhost:8080/api/community/feed', {
+        return fetch('http://localhost:8080/api/community/feed', {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -38,26 +33,81 @@ function CommunityPage() {
                 throw new Error('Błąd pobierania danych: ' + response.status);
             }
             return response.json();
-        })
-        .then(data => {
-            setCommunityData(data);
-            setLoading(false);
-        })
-        .catch(err => {
-            console.error(err);
-            setError(err.message);
-            setLoading(false);
         });
+    };
+
+    useEffect(() => {
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+            setError("Brak tokena logowania");
+            setLoading(false);
+            return;
+        }
+
+        loadFeed()
+            .then(data => {
+                setCommunityData(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error(err);
+                setError(err.message);
+                setLoading(false);
+            });
     }, []);
+
+    const handleFollowUser = (user) => {
+        setCommunityData(prevData => ({
+            ...prevData,
+            recommendedFriends: prevData.recommendedFriends.filter(u => u.userId !== user.userId),
+            friends: [user, ...prevData.friends]
+        }));
+
+        loadFeed()
+            .then(data => {
+                setCommunityData(prevData => ({
+                    ...prevData,
+                    workouts: data.workouts
+                }));
+            })
+            .catch(err => console.error("Błąd odświeżania feedu po follow:", err));
+    };
+
+    const handleUnfollowUser = (user) => {
+        setCommunityData(prevData => ({
+            ...prevData,
+            friends: prevData.friends.filter(u => u.userId !== user.userId),
+            recommendedFriends: [user, ...prevData.recommendedFriends],
+            workouts: prevData.workouts.filter(w => w.username !== user.userName)
+        }));
+    };
 
     if (loading) return <div style={{color: 'white', padding: '20px'}}>Ładowanie...</div>;
     if (error) return <div style={{color: 'red', padding: '20px'}}>Błąd: {error}</div>;
 
     return (
         <div className="feed">
-            <RecommendedFriends data={communityData.recommendedFriends} />
+            <div className="friend-list">
+                {communityData.recommendedFriends.map(user => (
+                    <RecommendedFriendCard
+                        key={user.userId}
+                        data={user}
+                        onFollow={() => handleFollowUser(user)}
+                    />
+                ))}
+            </div>
+
             <WorkoutCards data={communityData.workouts} />
-            <FriendCards data={communityData.friends} />
+
+            <div className="friend-list">
+                {communityData.friends.map(user => (
+                    <FriendCard
+                        key={user.userId}
+                        data={user}
+                        onUnfollow={() => handleUnfollowUser(user)}
+                    />
+                ))}
+            </div>
         </div>
     );
 }

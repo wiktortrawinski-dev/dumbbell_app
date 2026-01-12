@@ -1,22 +1,29 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-function FriendCard({ data }) {
-    const [isRemoved, setIsRemoved] = useState(false);
+function FriendCard({ data, onUnfollow }) {
+    const [isLoading, setIsLoading] = useState(false);
 
     const handleUnfollow = () => {
         const token = localStorage.getItem('authToken');
         if (!window.confirm(`Czy na pewno chcesz przestać obserwować ${data.userName}?`)) return;
 
+        setIsLoading(true);
+
         fetch(`http://localhost:8080/api/relationships/unfollow/${data.userId}`, {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
         })
-        .then(response => { if (response.ok) setIsRemoved(true); else alert("Błąd usuwania."); })
-        .catch(err => console.error("Błąd sieci:", err));
+        .then(response => {
+            if (response.ok) {
+                if (onUnfollow) onUnfollow();
+            } else {
+                alert("Błąd usuwania.");
+            }
+        })
+        .catch(err => console.error("Błąd sieci:", err))
+        .finally(() => setIsLoading(false));
     };
-
-    if (isRemoved) return null;
 
     const renderAvatar = () => {
         if (data.profilePictureUrl) {
@@ -39,7 +46,12 @@ function FriendCard({ data }) {
                     </span>
                 </Link>
 
-                <button className="unfollow-button card-button" onClick={handleUnfollow} style={{ marginLeft: '10px' }}>
+                <button
+                    className="unfollow-button card-button"
+                    onClick={handleUnfollow}
+                    disabled={isLoading}
+                    style={{ marginLeft: '10px' }}
+                >
                     Unfollow
                 </button>
             </article>
