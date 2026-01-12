@@ -6,17 +6,17 @@ const EntryPage = () => {
   return (
     <div className="entry-page">
       <div className="content-wrapper">
-        <h1 className="title">Witaj w DUMBbell!</h1>
-        <p className="subtitle">Wybierz jedną z opcji, aby kontynuować.</p>
+        <h1 className="title">Welcome in DUMBbell!</h1>
+        <p className="subtitle">Choose one option to continue</p>
 
         <div className="button-group">
 
           <Link to="/login" className="btn btn-primary">
-            Logowanie
+            Sign in
           </Link>
 
           <Link to="/register" className="btn btn-secondary">
-            Rejestracja
+            Sign up
           </Link>
         </div>
       </div>
