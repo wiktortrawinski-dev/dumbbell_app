@@ -122,7 +122,7 @@ const FriendProfilePage = () => {
                                 boxShadow: isFollowed ? 'none' : '0 4px 14px rgba(74, 144, 226, 0.4)'
                             }}
                         >
-                            {isFollowed ? 'Przestań obserwować' : '+ Obserwuj'}
+                            {isFollowed ? 'Unfollow' : '+ Follow'}
                         </button>
                     </div>
 
