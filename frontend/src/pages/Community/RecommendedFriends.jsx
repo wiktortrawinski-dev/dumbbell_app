@@ -16,7 +16,7 @@ function RecommendedFriends({ data }) {
 
             <input
                 type="text"
-                placeholder="Szukaj osób..."
+                placeholder="Search..."
                 className="search-input"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}

@@ -22,7 +22,7 @@ function FriendCards({ data }) {
 
             <input
                 type="text"
-                placeholder="Szukaj znajomych..."
+                placeholder="Search..."
                 className="search-input"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
