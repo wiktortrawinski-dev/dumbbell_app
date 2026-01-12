@@ -17,7 +17,7 @@ function FriendCards({ data }) {
                 fontWeight: 'bold',
                 textAlign: 'center'
             }}>
-                Twoi znajomi
+                Your Friends
             </h3>
 
             <input

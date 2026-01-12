@@ -12,7 +12,7 @@ function WorkoutCards({ data }){
                     fontWeight: 'bold',
                     textAlign: 'center'
                 }}>
-                    Najnowsze treningi
+                    Latest Workouts
                 </h3>
 
                {data && data.map(workout => (

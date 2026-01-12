@@ -11,7 +11,7 @@ function RecommendedFriends({ data }) {
     return (
         <div className="friends-list">
             <h3 style={{ fontSize: '24px', color: 'white', marginBottom: '16px', fontWeight: 'bold' }}>
-                Proponowani dla Ciebie
+                Recommended For You
             </h3>
 
             <input
