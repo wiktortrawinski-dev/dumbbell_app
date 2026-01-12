@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import UserService from '../../services/userService';
-import './MyProfilePage.css'; // Używamy tych samych stylów
+import './MyProfilePage.css';
 
 const FriendProfilePage = () => {
     const { userId } = useParams();
 
-    // Stan profilu
     const [profile, setProfile] = useState(null);
-    // Stan przycisku (czy obserwuję)
     const [isFollowed, setIsFollowed] = useState(false);
 
     const [loading, setLoading] = useState(true);
@@ -18,7 +16,6 @@ const FriendProfilePage = () => {
             try {
                 const data = await UserService.getUserById(userId);
                 setProfile(data);
-                // Ustawiamy stan przycisku na podstawie danych z backendu
                 setIsFollowed(data.isFollowed);
             } catch (error) {
                 console.error("Błąd pobierania profilu znajomego:", error);
@@ -34,12 +31,10 @@ const FriendProfilePage = () => {
 
     const handleFollowToggle = async () => {
         const token = localStorage.getItem('authToken');
-        const previousState = isFollowed; // Zapamiętujemy stan w razie błędu
+        const previousState = isFollowed;
 
-        // 1. Optimistic UI - zmieniamy od razu
         setIsFollowed(!previousState);
 
-        // Opcjonalnie: Aktualizujemy licznik followersów w locie
         setProfile(prev => ({
             ...prev,
             followersCount: previousState ? prev.followersCount - 1 : prev.followersCount + 1
@@ -61,7 +56,6 @@ const FriendProfilePage = () => {
             }
         } catch (error) {
             console.error("Błąd follow/unfollow:", error);
-            // Cofamy zmiany w razie błędu
             setIsFollowed(previousState);
             setProfile(prev => ({
                 ...prev,
@@ -108,7 +102,6 @@ const FriendProfilePage = () => {
 
                     <div className="stats-container">
                         <div className="stat-item">
-                            {/* Animacja zmiany licznika */}
                             <span className="stat-value" key={profile.followersCount}>{profile.followersCount}</span>
                             <span className="stat-label">Followers</span>
                         </div>
@@ -118,7 +111,6 @@ const FriendProfilePage = () => {
                         </div>
                     </div>
 
-                    {/* PRZYCISK FOLLOW / UNFOLLOW */}
                     <div style={{ marginTop: '30px', width: '100%' }}>
                         <button
                             onClick={handleFollowToggle}

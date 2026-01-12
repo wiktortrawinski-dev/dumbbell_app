@@ -1,5 +1,6 @@
 package com.dumbbell.dumbbell.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,5 +15,7 @@ public class UserProfile{
     private long followersCount;
     private long followingCount;
     private String profilePictureUrl;
-    boolean isFollowed;
+
+    @JsonProperty("isFollowed")
+    private boolean isFollowed;
 }
