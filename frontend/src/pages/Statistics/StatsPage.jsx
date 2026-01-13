@@ -64,8 +64,7 @@ const StatsPage = () => {
 
     return (
         <div style={{ padding: '20px', color: 'white' }}>
-            <h1>📈 Your stats</h1>
-
+        <h1 style={{ textAlign: 'center', marginBottom: '20px' }}>📈 Your stats</h1>
             {statsData && (
                 <div className="dashboard-layout">
                     {/* KOLUMNA LEWA: Kafelki ze statystykami */}

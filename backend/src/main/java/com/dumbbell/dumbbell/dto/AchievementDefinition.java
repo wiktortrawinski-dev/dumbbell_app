@@ -15,7 +15,7 @@ public enum AchievementDefinition {
     SOCIAL_LEADER("Social Leader", "Add 10 friends", "friend-10.svg", 10, AchievementType.FRIEND_COUNT),
 
     // --- KATEGORIA: INNE (WAGA, PASSA, SZABLONY) ---
-    BEAST("Beast", "Lift 100 000kg in total", "trophy.svg", 1000000, AchievementType.TOTAL_WEIGHT),
+    BEAST("Beast", "Lift 100 000kg in total", "trophy.svg", 100000, AchievementType.TOTAL_WEIGHT),
     ARCHITECT("Architect", "Create your first template", "layout.svg", 1, AchievementType.TEMPLATE_CREATED),
     EARLY_BIRD("Early Bird", "Start workout before 8:00 am", "sun.svg", 8, AchievementType.WORKOUT_BEFORE_HOUR),
     NIGHT_OWL("Night Owl", "Start workout after 10:00 pm", "moon.svg", 22, AchievementType.WORKOUT_AFTER_HOUR);

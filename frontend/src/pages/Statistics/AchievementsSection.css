@@ -86,7 +86,7 @@
   transform: translateX(5px); /* Przesunięcie lekko w prawo - fajny efekt na liście */
   background-color: #252525;  /* Nieco jaśniejsze tło */
   border-color: #4da3ff;      /* Jaśniejsza ramka */
-  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4); /* Mocna niebieska poświata */
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.7); /* Mocna niebieska poświata */
 }
 
 /* 3. EFEKT DLA ZABLOKOWANYCH (Subtelny) */
