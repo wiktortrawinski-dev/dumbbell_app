@@ -20,6 +20,7 @@ const StatsPage = () => {
                     bestSquat: response.data.maxSquatWeight,
                     bestBench: response.data.maxBenchWeight,
                     bestDeadlift: response.data.maxDeadliftWeight,
+                    totalWeight: response.data.totalWeight,
                     totalWorkoutTime: response.data.totalWorkoutTime,
                     averageWorkoutTime: response.data.averageWorkoutTime,
                     lastTrainingDate: response.data.lastWorkoutDate,
@@ -83,11 +84,20 @@ const StatsPage = () => {
                             </div>
 
                             {/* 2. Rekordy (SZEROKI - span 2) */}
-                            <div style={{ ...cardStyle, gridColumn: 'span 2' }}>
+                            <div style={cardStyle}>
                                 <h2 style={labelStyle}>Records (1 Rep Max)</h2>
                                 <p style={{ color: '#fff', margin: '5px 0' }}>Squat: <strong>{statsData.bestSquat} kg</strong></p>
                                 <p style={{ color: '#fff', margin: '5px 0' }}>Bench: <strong>{statsData.bestBench} kg</strong></p>
                                 <p style={{ color: '#fff', margin: '5px 0' }}>Deadlift: <strong>{statsData.bestDeadlift} kg</strong></p>
+                            </div>
+
+                            <div style={cardStyle}>
+                                <h2 style={labelStyle}>Total weight</h2>
+                                <div style={{ display: 'flex', alignItems:'baseline', gap: '8px'}}>
+                                    <p style={dataStyle}>{statsData.totalWeight}kg</p>
+                                    <span style={{ color: '#888', fontSize: '1.1em' }}></span>
+                                </div>
+                                <small style={{ color: '#888' }}>Total weight you lifted</small>
                             </div>
 
                             {/* 3. Czas (WĄSKI - domyślnie 1 kolumna) */}
