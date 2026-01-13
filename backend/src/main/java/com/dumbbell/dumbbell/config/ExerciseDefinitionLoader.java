@@ -49,8 +49,50 @@ public class ExerciseDefinitionLoader {
                     .bodyPart("Chest")
                     .build();
 
+            ExerciseDefinition e6 = ExerciseDefinition.builder()
+                    .name("Squat")
+                    .description("A fundamental lower-body exercise that strengthens the quadriceps, hamstrings, and glutes")
+                    .bodyPart("Legs")
+                    .videoUrl("https://www.youtube.com/watch?v=pOqfEyhx22s")
+                    .build();
 
-            exerciseRepo.saveAll(java.util.List.of(e1, e2, e3, e4, e5));
+            ExerciseDefinition e7 = ExerciseDefinition.builder()
+                    .name("Dips")
+                    .description("")
+                    .bodyPart("Chest")
+                    .videoUrl("https://youtu.be/VTFqnbgaIDk")
+                    .build();
+
+            ExerciseDefinition e8 = ExerciseDefinition.builder()
+                    .name("Barbell row")
+                    .description("")
+                    .bodyPart("Back")
+                    .videoUrl("https://youtu.be/B3S29TnLll0")
+                    .build();
+
+            ExerciseDefinition e9 = ExerciseDefinition.builder()
+                    .name("Bicep curls")
+                    .description("")
+                    .bodyPart("Biceps")
+                    .videoUrl("https://youtu.be/6hUlaI0NtD4")
+                    .build();
+
+            ExerciseDefinition e10 = ExerciseDefinition.builder()
+                    .name("L sit")
+                    .description("")
+                    .bodyPart("Abs")
+                    .videoUrl("https://youtu.be/KZJpy8z_lnI")
+                    .build();
+
+            ExerciseDefinition e11 = ExerciseDefinition.builder()
+                    .name("Cable crunch")
+                    .description("")
+                    .bodyPart("Abs")
+                    .videoUrl("https://youtu.be/q9ZM3dhu7_o")
+                    .build();
+
+
+            exerciseRepo.saveAll(java.util.List.of(e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11));
         }
     }
 }
