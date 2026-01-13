@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { jwtDecode } from "jwt-decode";
 import './HomePage.css'
 import WorkoutService from '../services/WorkoutService';
+import StatsService from '../services/StatsService';
 
 const HomePage = () => {
     const navigate = useNavigate();
@@ -36,12 +37,31 @@ const HomePage = () => {
 
     const fetchUserData = async () => {
         try {
-            const [dateData] = await Promise.all([
+
+            const userString = localStorage.getItem("user");
+            const userId = userString ? JSON.parse(userString).userId : null;
+
+            if (!userId) {
+                console.error("Nie znaleziono ID użytkownika");
+                return;
+            }
+
+            const [dateData, statsResponse] = await Promise.all([
                 WorkoutService.getLastWorkoutDate(),
+                StatsService.getUserStats(userId)
             ]);
             console.log("Otrzymana data z serwisu:", dateData);
 
             if (dateData) setLastWorkoutDate(dateData);
+
+            if (statsResponse && statsResponse.data) {
+                setRecords({
+                    benchPress: statsResponse.data.maxBenchWeight || 0,
+                    squat: statsResponse.data.maxSquatWeight || 0,
+                    deadlift: statsResponse.data.maxDeadliftWeight || 0
+                });
+            }
+
         } catch (error) {
             console.error("Error fetching user data via service:", error);
         }

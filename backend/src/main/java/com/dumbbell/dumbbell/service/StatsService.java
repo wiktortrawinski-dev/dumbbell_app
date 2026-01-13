@@ -53,10 +53,15 @@ public class StatsService {
                 .findMaxWeightByUserIdAndExerciseDefinitionName(userId, BENCH_NAME);
         Integer maxBenchWeight = maxBenchWeightOptional.orElse(0);
 
+        final String DEADLIFT_NAME = "Martwy ciąg";
+        Optional<Integer> maxDeadliftWeightOptional = loggedSetRepository
+                .findMaxWeightByUserIdAndExerciseDefinitionName(userId, DEADLIFT_NAME);
+        Integer maxDeadliftWeight = maxDeadliftWeightOptional.orElse(0);
+
         // 5. Ostatnia data treningu
         String lastWorkoutDate = workoutRepository.findTopByUserUserIdOrderByWorkoutDateDesc(userId)
                 .map(workout -> workout.getWorkoutDate().toLocalDate().format(DATE_FORMATTER))
-                .orElse("Brak danych");
+                .orElse("No workouts");
 
 
         // =================================================================================
@@ -76,7 +81,7 @@ public class StatsService {
 
         long totalWorkoutTime = workoutRepository.sumAllSecondsDurationByUserId(userId);
 
-        long averageWorkoutTime = totalWorkoutTime / totalWorkouts;
+        long averageWorkoutTime = (totalWorkouts > 0) ? (totalWorkoutTime / totalWorkouts) : 0;
 
         // D. Suma ciężarów (dla Bestii - opcjonalne, na razie 0 jeśli nie masz query)
         // Long totalWeightLifted = workoutRepository.sumTotalWeightLifted(userId);
@@ -131,6 +136,7 @@ public class StatsService {
                 totalExercises,
                 maxSquatWeight,
                 maxBenchWeight,
+                maxDeadliftWeight,
                 totalWorkoutTime,
                 averageWorkoutTime,
                 lastWorkoutDate,

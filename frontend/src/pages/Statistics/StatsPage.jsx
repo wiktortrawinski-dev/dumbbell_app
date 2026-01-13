@@ -19,6 +19,7 @@ const StatsPage = () => {
                     totalWorkouts: response.data.totalWorkouts,
                     bestSquat: response.data.maxSquatWeight,
                     bestBench: response.data.maxBenchWeight,
+                    bestDeadlift: response.data.maxDeadliftWeight,
                     totalWorkoutTime: response.data.totalWorkoutTime,
                     averageWorkoutTime: response.data.averageWorkoutTime,
                     lastTrainingDate: response.data.lastWorkoutDate,
@@ -86,6 +87,7 @@ const StatsPage = () => {
                                 <h2 style={labelStyle}>Records (1 Rep Max)</h2>
                                 <p style={{ color: '#fff', margin: '5px 0' }}>Squat: <strong>{statsData.bestSquat} kg</strong></p>
                                 <p style={{ color: '#fff', margin: '5px 0' }}>Bench: <strong>{statsData.bestBench} kg</strong></p>
+                                <p style={{ color: '#fff', margin: '5px 0' }}>Deadlift: <strong>{statsData.bestDeadlift} kg</strong></p>
                             </div>
 
                             {/* 3. Czas (WĄSKI - domyślnie 1 kolumna) */}

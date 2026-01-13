@@ -12,6 +12,7 @@ public class StatsResponse {
     private final int totalExercises; // Całkowita liczba wykonanych ćwiczeń
     private final int maxSquatWeight; // Największy ciężar w przysiadzie
     private final int maxBenchWeight; // Największy ciężar w wyciskaniu
+    private final int maxDeadliftWeight;
     private final long totalWorkoutTime;
     private final long averageWorkoutTime;
     private final String lastWorkoutDate; // Data ostatniego treningu
