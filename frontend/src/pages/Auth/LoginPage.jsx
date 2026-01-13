@@ -38,21 +38,18 @@ const LoginPage = () => {
         const token = response.data.token;
         console.log("Token value:", token);
         if (token && typeof token === 'string' && token.includes('.')) {
-                     localStorage.setItem('authToken', token);
+             localStorage.setItem('authToken', token);
 
-                     if (response.data.user) {
-                                      localStorage.setItem('user', JSON.stringify(response.data.user));
-                                      console.log("✅ Zapisano dane użytkownika w LocalStorage:", response.data.user);
-                                  } else {
-                                      console.warn("⚠️ Backend nie zwrócił pola 'user'. Sprawdź AuthController!");
-                                  }
+             if (response.data.user) {
+                 localStorage.setItem('user', JSON.stringify(response.data.user));
+             }
 
-                } else {
+        } else {
 
-                     setMessage('Authorization error: The server did not return a valid token.');
-                     setIsError(true);
-                     return;
-                }
+             setMessage('Authorization error: The server did not return a valid token.');
+             setIsError(true);
+             return;
+        }
 
 
         setMessage('Login successful! Redirecting...');

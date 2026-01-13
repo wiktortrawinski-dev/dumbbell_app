@@ -42,18 +42,18 @@ public class StatsService {
         int totalExercises = loggedExerciseRepository.countByWorkoutUserUserId(userId);
 
         // 3. Maksymalne ciężary (Przysiad)
-        final String SQUAT_NAME = "Przysiad ze sztangą";
+        final String SQUAT_NAME = "Barbell Squat";
         Optional<Integer> maxSquatWeightOptional = loggedSetRepository
                 .findMaxWeightByUserIdAndExerciseDefinitionName(userId, SQUAT_NAME);
         Integer maxSquatWeight = maxSquatWeightOptional.orElse(0);
 
         // 4. Maksymalne ciężary (Wyciskanie)
-        final String BENCH_NAME = "Wyciskanie na ławce poziomej";
+        final String BENCH_NAME = "Bench Press";
         Optional<Integer> maxBenchWeightOptional = loggedSetRepository
                 .findMaxWeightByUserIdAndExerciseDefinitionName(userId, BENCH_NAME);
         Integer maxBenchWeight = maxBenchWeightOptional.orElse(0);
 
-        final String DEADLIFT_NAME = "Martwy ciąg";
+        final String DEADLIFT_NAME = "Deadlift";
         Optional<Integer> maxDeadliftWeightOptional = loggedSetRepository
                 .findMaxWeightByUserIdAndExerciseDefinitionName(userId, DEADLIFT_NAME);
         Integer maxDeadliftWeight = maxDeadliftWeightOptional.orElse(0);

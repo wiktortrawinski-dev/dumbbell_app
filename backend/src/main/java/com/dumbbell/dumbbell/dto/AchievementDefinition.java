@@ -5,7 +5,7 @@ public enum AchievementDefinition {
     // --- KATEGORIA: LICZBA TRENINGÓW ---
     FIRST_STEPS("First Steps", "Complete 1 workout", "workout-1.svg", 1, AchievementType.WORKOUT_COUNT),
     HIGH_FIVE("Hight Five", "Complete 5 workouts", "workout-5.svg", 5, AchievementType.WORKOUT_COUNT),
-    FLOW("Flow", "Complete 10 s", "workout-10.svg", 10, AchievementType.WORKOUT_COUNT),
+    FLOW("Flow", "Complete 10 workoutss", "workout-10.svg", 10, AchievementType.WORKOUT_COUNT),
     GYM_KING("Gym King", "Complete 50 workouts", "workout-50.svg", 50, AchievementType.WORKOUT_COUNT),
     LEGEND("Legend", "Complete 100 workouts", "workout-100.svg", 100, AchievementType.WORKOUT_COUNT),
 
