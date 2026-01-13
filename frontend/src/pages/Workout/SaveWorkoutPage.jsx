@@ -10,21 +10,14 @@ const SaveWorkoutPage = () => {
     const [localDesc, setLocalDesc] = useState('')
 
     const handleSave = async () => {
-        if (!localName.trim()) {
-            alert('Type workout name!')
-            return
-        }
 
         setWorkoutDetails(localName.trim(), localDesc.trim())
 
         const success = await saveWorkout()
 
         if (success) {
-            alert('workout saved!')
             clearWorkout()
             navigate('/workouthistory')
-        } else {
-            alert('error while saving workout.')
         }
     }
 

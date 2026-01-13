@@ -17,18 +17,11 @@ const CreateTemplatePage = () => {
     const [showNameModal, setShowNameModal] = useState(false);
 
     const handleSaveTemplate = async () => {
-        if (!templateName.trim()) {
-            alert("Please enter a template name!");
-            return;
-        }
 
         const success = await saveTemplate(templateName);
 
         if (success) {
-            alert(`Template "${templateName}" saved!`);
             navigate('/templates');
-        } else {
-            alert("Failed to save template. Please try again.");
         }
     };
 

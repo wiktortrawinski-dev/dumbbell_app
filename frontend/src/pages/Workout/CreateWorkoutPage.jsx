@@ -217,7 +217,7 @@ const CreateWorkoutPage = () => {
 
             <div style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <button
-                    onClick={() => confirm('Are you sure you want to abandon your workout?') && clearWorkout()}
+                    onClick={() => clearWorkout()}
                     style={{ background: '#ff4444', color: 'white', padding: '1rem 2rem', border: 'none', borderRadius: '12px', cursor: 'pointer' }}
                 >
                     Cancel Workout
