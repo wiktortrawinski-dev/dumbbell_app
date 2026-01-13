@@ -57,12 +57,12 @@ const StatsPage = () => {
     };
 
     if (loading) {
-        return <h2 style={{ padding: '20px', color: 'white' }}>Ładowanie statystyk... 📈</h2>;
+        return <h2 style={{ padding: '20px', color: 'white' }}>Loading stats... 📈</h2>;
     }
 
     return (
         <div style={{ padding: '20px', color: 'white' }}>
-            <h1>📈 Twoje Statystyki Postępu</h1>
+            <h1>📈 Your stats</h1>
 
             {statsData && (
                 <div className="dashboard-layout">
@@ -76,43 +76,43 @@ const StatsPage = () => {
 
                             {/* 1. Łącznie treningów (SZEROKI - span 2) */}
                             <div style={{ ...cardStyle, gridColumn: 'span 2' }}>
-                                <h2 style={labelStyle}>Łącznie treningów</h2>
+                                <h2 style={labelStyle}>Training sessions</h2>
                                 <p style={dataStyle}>{statsData.totalWorkouts}</p>
-                                <small style={{ color: '#888' }}>Tyle treningów wykonałeś</small>
+                                <small style={{ color: '#888' }}>Total workouts completed</small>
                             </div>
 
                             {/* 2. Rekordy (SZEROKI - span 2) */}
                             <div style={{ ...cardStyle, gridColumn: 'span 2' }}>
-                                <h2 style={labelStyle}>Rekordy (1 Rep Max)</h2>
-                                <p style={{ color: '#fff', margin: '5px 0' }}>Przysiad: <strong>{statsData.bestSquat} kg</strong></p>
-                                <p style={{ color: '#fff', margin: '5px 0' }}>Wyciskanie: <strong>{statsData.bestBench} kg</strong></p>
+                                <h2 style={labelStyle}>Records (1 Rep Max)</h2>
+                                <p style={{ color: '#fff', margin: '5px 0' }}>Squat: <strong>{statsData.bestSquat} kg</strong></p>
+                                <p style={{ color: '#fff', margin: '5px 0' }}>Bench: <strong>{statsData.bestBench} kg</strong></p>
                             </div>
 
                             {/* 3. Czas (WĄSKI - domyślnie 1 kolumna) */}
                             <div style={cardStyle}>
-                                <h2 style={labelStyle}>Czas spędzony na siłowni</h2>
+                                <h2 style={labelStyle}>Gym time</h2>
                                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
                                     <p style={dataStyle}>{formatDuration(statsData.totalWorkoutTime)}</p>
                                     <span style={{ color: '#888', fontSize: '1.1em' }}></span>
                                 </div>
-                                <small style={{ color: '#888' }}>Łączny czas treningów</small>
+                                <small style={{ color: '#888' }}>Total workout time</small>
                             </div>
 
                             {/* 4. Średnia (WĄSKI - domyślnie 1 kolumna) */}
                             <div style={cardStyle}>
-                                <h2 style={labelStyle}>Średni czas treningu</h2>
+                                <h2 style={labelStyle}>Session time</h2>
                                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
                                     <p style={dataStyle}>{formatDuration(statsData.averageWorkoutTime)}</p>
                                     <span style={{ color: '#888', fontSize: '1.1em' }}></span>
                                 </div>
-                                <small style={{ color: '#888' }}>Tyle średnio trwał Twój trening</small>
+                                <small style={{ color: '#888' }}>Average workout time</small>
                             </div>
 
                             {/* 5. Ostatni trening (SZEROKI - span 2) */}
                             <div style={{ ...cardStyle, gridColumn: 'span 2' }}>
-                                <h2 style={labelStyle}>Ostatni trening</h2>
+                                <h2 style={labelStyle}>Last session</h2>
                                 <p style={dataStyle}>{statsData.lastTrainingDate}</p>
-                                <small style={{ color: '#888' }}>Data ostatniego treningu</small>
+                                <small style={{ color: '#888' }}>Date of last workout</small>
                             </div>
                         </div>
                     </div>

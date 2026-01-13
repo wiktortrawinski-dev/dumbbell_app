@@ -3,22 +3,22 @@ package com.dumbbell.dumbbell.dto;
 public enum AchievementDefinition {
 
     // --- KATEGORIA: LICZBA TRENINGÓW ---
-    FIRST_STEPS("Pierwsze kroki", "Wykonaj 1 trening", "workout-1.svg", 1, AchievementType.WORKOUT_COUNT),
-    HIGH_FIVE("Przybij Piątkę", "Ukończ 5 treningów", "workout-5.svg", 5, AchievementType.WORKOUT_COUNT),
-    STRENGTH_10("Siłacz", "Ukończ 10 treningów", "workout-10.svg", 10, AchievementType.WORKOUT_COUNT),
-    GYM_KING("Król Siłowni", "Ukończ 50 treningów", "workout-50.svg", 50, AchievementType.WORKOUT_COUNT),
-    LEGEND("Legenda", "Ukończ 100 treningów", "workout-100.svg", 100, AchievementType.WORKOUT_COUNT),
+    FIRST_STEPS("First Steps", "Complete 1 workout", "workout-1.svg", 1, AchievementType.WORKOUT_COUNT),
+    HIGH_FIVE("Hight Five", "Complete 5 workouts", "workout-5.svg", 5, AchievementType.WORKOUT_COUNT),
+    FLOW("Flow", "Complete 10 s", "workout-10.svg", 10, AchievementType.WORKOUT_COUNT),
+    GYM_KING("Gym King", "Complete 50 workouts", "workout-50.svg", 50, AchievementType.WORKOUT_COUNT),
+    LEGEND("Legend", "Complete 100 workouts", "workout-100.svg", 100, AchievementType.WORKOUT_COUNT),
 
     // --- KATEGORIA: ZNAJOMI (SOCIAL) ---
-    FIRST_CONTACT("Pierwszy kontakt", "Dodaj 1 znajomego", "friend-1.svg", 1, AchievementType.FRIEND_COUNT),
-    FRIENDLY("Towarzyski", "Dodaj 3 znajomych", "friend-3.svg", 3, AchievementType.FRIEND_COUNT),
-    SOCIAL_LEADER("Lider Grupy", "Zdobądź 10 znajomych", "friend-10.svg", 10, AchievementType.FRIEND_COUNT),
+    FIRST_FRIEND("First Friend", "Add first friend", "friend-1.svg", 1, AchievementType.FRIEND_COUNT),
+    FRIENDLY("Friendly", "Add 3 friends", "friend-3.svg", 3, AchievementType.FRIEND_COUNT),
+    SOCIAL_LEADER("Social Leader", "Add 10 friends", "friend-10.svg", 10, AchievementType.FRIEND_COUNT),
 
     // --- KATEGORIA: INNE (WAGA, PASSA, SZABLONY) ---
-    BEAST("Bestia", "Podnieś łącznie 1000kg", "trophy.svg", 1000, AchievementType.TOTAL_WEIGHT),
-    ARCHITECT("Architekt", "Stwórz własny szablon", "layout.svg", 1, AchievementType.TEMPLATE_CREATED),
-    EARLY_BIRD("Skowronek", "Zrób trening przed 8:00", "sun.svg", 8, AchievementType.WORKOUT_BEFORE_HOUR),
-    NIGHT_OWL("Nocny marek", "Zrób trening po 22:00", "moon.svg", 22, AchievementType.WORKOUT_AFTER_HOUR);
+    BEAST("Beast", "Lift 1000kg in total", "trophy.svg", 1000, AchievementType.TOTAL_WEIGHT),
+    ARCHITECT("Architect", "Create your first template", "layout.svg", 1, AchievementType.TEMPLATE_CREATED),
+    EARLY_BIRD("Early Bird", "Start workout before 8:00 am", "sun.svg", 8, AchievementType.WORKOUT_BEFORE_HOUR),
+    NIGHT_OWL("Night Owl", "Start workout after 10:00 pm", "moon.svg", 22, AchievementType.WORKOUT_AFTER_HOUR);
 
 
     // --- POLA ENUMA ---
