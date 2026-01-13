@@ -10,19 +10,18 @@ const TemplatesPage = () => {
     const addExerciseToWorkout = useWorkoutStore((s) => s.addExercise)
 
     const handleUseTemplate = (template) => {
-
-            useWorkoutStore.getState().clearWorkout();
-
-            template.exercises.forEach(ex => {
-                addExerciseToWorkout({
-                    exerciseDefinitionId: ex.exerciseId,
-                    name: ex.exerciseName,
-                    bodyPart: ex.bodyPart,
-                    sets: []
-                });
+        useWorkoutStore.getState().clearWorkout();
+        template.exercises.forEach(ex => {
+            addExerciseToWorkout({
+                exerciseDefinitionId: ex.exerciseId,
+                name: ex.exerciseName,
+                bodyPart: ex.bodyPart,
+                sets: []
             });
-            navigate('/createworkout');
-        };
+        });
+        navigate('/createworkout');
+    };
+
     useEffect(() => {
         const fetchTemplates = async () => {
             try {
@@ -37,23 +36,39 @@ const TemplatesPage = () => {
         fetchTemplates();
     }, []);
 
-    if (loading) return <div style={{ textAlign: 'center', marginTop: '50px' }}>Loading...</div>;
+    if (loading) return (
+        <div style={{ textAlign: 'center', marginTop: '50px', color: '#fff' }}>
+            Loading...
+        </div>
+    );
 
     return (
-        <div style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem', fontFamily: 'system-ui' }}>
-            <button
-                onClick={() => navigate(-1)}
-                style={{ background: 'none', border: 'none', color: '#646cff', cursor: 'pointer', marginBottom: '1rem', fontSize: '1rem' }}
-            >
-                ← Back
-            </button>
+        <div style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <h1 style={{ color: '#333', margin: 0 }}>Workout Templates</h1>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
+                <h1 style={{
+                    color: '#ffffff',
+                    margin: 0,
+                    fontSize: '2.2rem',
+                    fontWeight: '800',
+                    letterSpacing: '-0.5px'
+                }}>
+                    Workout Templates
+                </h1>
                 {templates.length > 0 && (
                     <button
                         onClick={() => navigate('/templates/create')}
-                        style={{ padding: '0.5rem 1rem', backgroundColor: '#646cff', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer' }}
+                        style={{
+                            padding: '0.7rem 1.2rem',
+                            backgroundColor: '#646cff',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '10px',
+                            cursor: 'pointer',
+                            fontWeight: 'bold',
+                            boxShadow: '0 4px 10px rgba(100, 108, 255, 0.3)'
+                        }}
                     >
                         + Add New
                     </button>
@@ -61,45 +76,73 @@ const TemplatesPage = () => {
             </div>
 
             {templates.length === 0 ? (
-                <div style={{ background: '#f8f9ff', padding: '3rem', borderRadius: '16px', border: '2px dashed #ccd0ff', textAlign: 'center' }}>
-                    <p style={{ color: '#666', marginBottom: '1.5rem' }}>You don't have any templates yet.</p>
+                <div style={{
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    padding: '4rem 2rem',
+                    borderRadius: '24px',
+                    border: '2px dashed rgba(255, 255, 255, 0.2)',
+                    textAlign: 'center'
+                }}>
+                    <p style={{ color: '#b3b3b3', marginBottom: '2rem', fontSize: '1.1rem' }}>
+                        You don't have any templates yet.
+                    </p>
                     <button
                         onClick={() => navigate('/templates/create')}
-                        style={{ padding: '1rem 2rem', backgroundColor: '#646cff', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold' }}
+                        style={{
+                            padding: '1rem 2.5rem',
+                            backgroundColor: '#646cff',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '14px',
+                            cursor: 'pointer',
+                            fontWeight: 'bold',
+                            fontSize: '1rem'
+                        }}
                     >
-                        + Create New Template
+                        + Create Your First Template
                     </button>
                 </div>
             ) : (
-                <div style={{ display: 'grid', gap: '1rem' }}>
+                <div style={{ display: 'grid', gap: '1.2rem' }}>
                     {templates.map((template) => (
                         <div
                             key={template.id}
                             style={{
                                 padding: '1.5rem',
                                 background: 'white',
-                                borderRadius: '12px',
-                                boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
-                                border: '1px solid #eee',
+                                borderRadius: '16px',
+                                boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
+                                border: '1px solid #f0f0f0',
                                 display: 'flex',
                                 justifyContent: 'space-between',
                                 alignItems: 'center'
                             }}
                         >
-                            <div style={{ flex: 1, paddingRight: '1rem' }}>
-                                <h3 style={{ margin: '0 0 0.5rem 0', color: '#333' }}>{template.name}</h3>
+                            <div style={{ flex: 1, paddingRight: '1.5rem' }}>
+                                <h3 style={{ margin: '0 0 0.6rem 0', color: '#1a1a1a', fontSize: '1.2rem' }}>
+                                    {template.name}
+                                </h3>
 
-                                <div style={{ fontSize: '0.85rem', color: '#666', lineHeight: '1.4' }}>
+                                <div style={{ fontSize: '0.9rem', color: '#666', lineHeight: '1.5' }}>
                                     {template.exercises && template.exercises.length > 0 ? (
-                                        <span>
-                                            <strong>Exercises: </strong>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                             {template.exercises
                                                 .sort((a, b) => a.order - b.order)
-                                                .map(ex => ex.exerciseName)
-                                                .join(', ')}
-                                        </span>
+                                                .map((ex, i) => (
+                                                    <span key={i} style={{
+                                                        background: '#f0f2ff',
+                                                        color: '#646cff',
+                                                        padding: '2px 8px',
+                                                        borderRadius: '6px',
+                                                        fontSize: '0.8rem',
+                                                        fontWeight: '500'
+                                                    }}>
+                                                        {ex.exerciseName}
+                                                    </span>
+                                                ))}
+                                        </div>
                                     ) : (
-                                        <span>No exercises added</span>
+                                        <span style={{ fontStyle: 'italic' }}>No exercises added</span>
                                     )}
                                 </div>
                             </div>
@@ -107,14 +150,23 @@ const TemplatesPage = () => {
                             <button
                                 onClick={() => handleUseTemplate(template)}
                                 style={{
-                                    padding: '0.6rem 1.2rem',
-                                    border: '1px solid #646cff',
+                                    padding: '0.7rem 1.4rem',
+                                    border: '2px solid #646cff',
                                     color: '#646cff',
-                                    background: 'white',
-                                    borderRadius: '8px',
+                                    background: 'transparent',
+                                    borderRadius: '10px',
                                     cursor: 'pointer',
-                                    fontWeight: '600',
-                                    whiteSpace: 'nowrap'
+                                    fontWeight: 'bold',
+                                    whiteSpace: 'nowrap',
+                                    transition: 'all 0.2s'
+                                }}
+                                onMouseOver={(e) => {
+                                    e.target.style.background = '#646cff';
+                                    e.target.style.color = '#fff';
+                                }}
+                                onMouseOut={(e) => {
+                                    e.target.style.background = 'transparent';
+                                    e.target.style.color = '#646cff';
                                 }}
                             >
                                 Use Template

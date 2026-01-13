@@ -33,6 +33,7 @@ const WorkoutHistoryPage = () => {
                 <button
                     onClick={handleAddWorkout}
                     style={{
+                        marginTop: '10px',
                         padding: '0.8rem 1.5rem',
                         fontSize: '1rem',
                         cursor: 'pointer',

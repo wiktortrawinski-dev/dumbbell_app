@@ -23,7 +23,7 @@ const CreateWorkoutPage = () => {
 
     return (
         <div style={{ maxWidth: '700px', margin: '0 auto', padding: '2rem', fontFamily: 'system-ui' }}>
-            <h1 style={{ textAlign: 'center', color: '#646cff' }}>YOUR WOKOUT</h1>
+            <h1 style={{ textAlign: 'center', color: '#646cff' }}>YOUR WORKOUT</h1>
 
             <div style={{ textAlign: 'center', fontSize: '3.8rem', fontWeight: 'bold', color: '#646cff' }}>
                 {formatTime(secondsElapsed)}
@@ -194,50 +194,72 @@ const CreateWorkoutPage = () => {
                 ))}
             </div>
 
-            {exercises.length > 0 && (
-                <div style={{ textAlign: 'center', marginTop: '3rem' }}>
+            <div style={{
+                marginTop: '4rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1rem',
+                borderTop: '1px solid #eee',
+                paddingTop: '2rem'
+            }}>
+                {exercises.length > 0 && (
                     <button
                         onClick={() => navigate('/saveworkout')}
                         style={{
                             background: '#4caf50',
                             color: 'white',
-                            padding: '1rem 2.5rem',
+                            padding: '1.2rem',
                             border: 'none',
                             borderRadius: '12px',
-                            fontSize: '1.1rem',
+                            fontSize: '1.2rem',
                             fontWeight: 'bold',
                             cursor: 'pointer',
-                            boxShadow: '0 4px 12px rgba(76,175,80,0.3)'
+                            boxShadow: '0 4px 12px rgba(76,175,80,0.3)',
+                            width: '100%'
                         }}
                     >
                         Save workout
                     </button>
+                )}
+
+                <div style={{ display: 'flex', gap: '1rem' }}>
+                    <button
+                        onClick={() => navigate('/templates')}
+                        style={{
+                            flex: 2,
+                            background: '#4a4a4a',
+                            color: 'white',
+                            padding: '1rem',
+                            border: 'none',
+                            borderRadius: '12px',
+                            cursor: 'pointer',
+                            fontWeight: 'bold',
+                            fontSize: '0.9rem'
+                        }}
+                    >
+                        Load workout from template
+                    </button>
+
+                    <button
+                        onClick={() => {
+                                clearWorkout();
+                                navigate(-1);
+                            }}
+                        style={{
+                            flex: 1,
+                            background: '#ff4444',
+                            color: 'white',
+                            padding: '1rem',
+                            border: 'none',
+                            borderRadius: '12px',
+                            cursor: 'pointer',
+                            fontWeight: 'bold',
+                            fontSize: '0.9rem'
+                        }}
+                    >
+                        Cancel
+                    </button>
                 </div>
-            )}
-
-            <div style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <button
-                    onClick={() => clearWorkout()}
-                    style={{ background: '#ff4444', color: 'white', padding: '1rem 2rem', border: 'none', borderRadius: '12px', cursor: 'pointer' }}
-                >
-                    Cancel Workout
-                </button>
-
-                <button
-                    onClick={() => navigate('/templates')}
-                    style={{
-                        background: '#4a4a4a',
-                        color: 'white',
-                        padding: '1rem 2rem',
-                        border: 'none',
-                        borderRadius: '12px',
-                        cursor: 'pointer',
-                        fontWeight: 'bold',
-                        fontSize: '1rem'
-                    }}
-                >
-                    Load workout from template
-                </button>
             </div>
         </div>
     )
