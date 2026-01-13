@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -32,4 +33,11 @@ public interface WorkoutRepository extends JpaRepository<Workout, Long> {
 
     @Query("SELECT sum(w.secondsDuration) FROM Workout w WHERE w.user.userId = :userId")
     long sumAllSecondsDurationByUserId(Long userId);
+
+    @Query("SELECT SUM(ls.weight * ls.reps) " +
+            "FROM LoggedSet ls " +
+            "JOIN ls.loggedExercise le " +
+            "JOIN le.workout w " +
+            "WHERE w.user.id = :userId")
+    BigDecimal getTotalVolumeByUserId(Long userId);
 }

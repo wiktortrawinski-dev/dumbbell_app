@@ -13,7 +13,7 @@ const AchievementsSection = ({ achievements = [] }) => {
     { id: 7, name: "Friendly", description: "Add 3 friends", icon: "friend-3.svg", isUnlocked: false },
     { id: 8, name: "Social Leader", description: "Add 10 friends", icon: "friend-10.svg", isUnlocked: false },
     { id: 9, name: "Architect", description: "Create your first template", icon: "layout.svg", isUnlocked: false },
-    { id: 10, name: "Beast", description: "Lift 1000kg in total", icon: "trophy.svg", isUnlocked: false },
+    { id: 10, name: "Beast", description: "Lift 100 000kg in total", icon: "trophy.svg", isUnlocked: false },
     { id: 11, name: "Early Bird", description: "Start workout before 8:00 am", icon: "sun.svg", isUnlocked: false },
     { id: 12, name: "Night Owl", description: "Start workout after 10:00 pm", icon: "moon.svg", isUnlocked: false },
   ];

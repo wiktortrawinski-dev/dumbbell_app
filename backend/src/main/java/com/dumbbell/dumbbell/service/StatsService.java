@@ -8,6 +8,7 @@ import com.dumbbell.dumbbell.repository.*;
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,7 +86,8 @@ public class StatsService {
 
         // D. Suma ciężarów (dla Bestii - opcjonalne, na razie 0 jeśli nie masz query)
         // Long totalWeightLifted = workoutRepository.sumTotalWeightLifted(userId);
-        long totalWeightLifted = 0L; // Tymczasowo 0, dopóki nie dodasz SQL-a
+        BigDecimal volume = workoutRepository.getTotalVolumeByUserId(userId);
+        BigDecimal totalWeight = (volume != null) ? volume : BigDecimal.ZERO;
 
 
         // =================================================================================
@@ -107,7 +109,11 @@ public class StatsService {
                     isUnlocked = hasCreatedTemplate;
                     break;
                 case TOTAL_WEIGHT:
-                    isUnlocked = totalWeightLifted >= def.getTargetValue();
+                    long target_int = def.getTargetValue();
+                    BigDecimal target_volume = BigDecimal.valueOf(target_int);
+                    if (totalWeight.compareTo(target_volume) >= 0) {
+                        isUnlocked = true;
+                    }
                     break;
                 case WORKOUT_BEFORE_HOUR:
                     // Sprawdź czy jakikolwiek trening był przed godziną X
@@ -137,6 +143,7 @@ public class StatsService {
                 maxSquatWeight,
                 maxBenchWeight,
                 maxDeadliftWeight,
+                totalWeight,
                 totalWorkoutTime,
                 averageWorkoutTime,
                 lastWorkoutDate,
