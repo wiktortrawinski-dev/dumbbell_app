@@ -90,8 +90,89 @@ public class ExerciseDefinitionLoader {
                     .bodyPart("Abs")
                     .videoUrl("https://youtu.be/q9ZM3dhu7_o")
                     .build();
+            ExerciseDefinition e12 = ExerciseDefinition.builder()
+                    .name("Overhead Press")
+                    .description("A fundamental barbell exercise targeting the shoulders and upper triceps")
+                    .bodyPart("Shoulders")
+                    .videoUrl("https://youtu.be/2yjwxtZQD6U")
+                    .build();
 
-            exerciseRepo.saveAll(java.util.List.of(e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11));
+            ExerciseDefinition e13 = ExerciseDefinition.builder()
+                    .name("Lateral Raises")
+                    .description("Isolation movement to build the lateral deltoid for broader shoulders")
+                    .bodyPart("Shoulders")
+                    .build();
+
+            // LEGS (Continued)
+            ExerciseDefinition e14 = ExerciseDefinition.builder()
+                    .name("Bulgarian Split Squat")
+                    .description("Unilateral leg exercise focusing on quads, glutes, and balance")
+                    .bodyPart("Legs")
+                    .build();
+
+            ExerciseDefinition e15 = ExerciseDefinition.builder()
+                    .name("Romanian Deadlift")
+                    .description("A deadlift variation specifically targeting hamstrings and glutes")
+                    .bodyPart("Legs")
+                    .build();
+
+            ExerciseDefinition e16 = ExerciseDefinition.builder()
+                    .name("Leg Press")
+                    .description("Machine-based exercise for heavy compound leg training")
+                    .bodyPart("Legs")
+                    .build();
+
+            ExerciseDefinition e17 = ExerciseDefinition.builder()
+                    .name("Triceps Pushdown")
+                    .description("Cable exercise to isolate and pump the triceps muscles")
+                    .bodyPart("Triceps")
+                    .build();
+
+            ExerciseDefinition e18 = ExerciseDefinition.builder()
+                    .name("Skull Crushers")
+                    .description("Lying triceps extensions using an EZ-bar or dumbbells")
+                    .bodyPart("Triceps")
+                    .build();
+
+            ExerciseDefinition e19 = ExerciseDefinition.builder()
+                    .name("Lat Pulldown")
+                    .description("Machine alternative to pull-ups for targeting the lats")
+                    .bodyPart("Back")
+                    .build();
+
+            ExerciseDefinition e20 = ExerciseDefinition.builder()
+                    .name("Seated Cable Row")
+                    .description("Targets the middle back and improves posture")
+                    .bodyPart("Back")
+                    .build();
+
+            ExerciseDefinition e21 = ExerciseDefinition.builder()
+                    .name("Incline Dumbbell Press")
+                    .description("Focuses on the upper portion of the pectoral muscles")
+                    .bodyPart("Chest")
+                    .build();
+
+            ExerciseDefinition e22 = ExerciseDefinition.builder()
+                    .name("Plank")
+                    .description("Isometric core exercise that builds stability and endurance")
+                    .bodyPart("Abs")
+                    .build();
+
+            ExerciseDefinition e23 = ExerciseDefinition.builder()
+                    .name("Hanging Leg Raise")
+                    .description("Advanced core movement targeting lower abdominals")
+                    .bodyPart("Abs")
+                    .build();
+
+            ExerciseDefinition e24 = ExerciseDefinition.builder()
+                    .name("Standing Calf Raise")
+                    .description("Isolation exercise for the gastrocnemius muscle")
+                    .bodyPart("Calves")
+                    .build();
+            exerciseRepo.saveAll(java.util.List.of(
+                    e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11,
+                    e12, e13, e14, e15, e16, e17, e18, e19, e20, e21, e22, e23, e24
+            ));
         }
     }
 }
