@@ -25,12 +25,17 @@ const RegisterPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[A-Za-z0-9._%+-]+@(gmail\.com|outlook\.com|wp\.pl|onet\.pl)$/;
         if (!emailRegex.test(email)) {
-          setIsError(true);
-          setMessage('Please enter a valid email address (e.g. name@gmail.com)');
-          return;
-        }
+            setIsError(true);
+
+            if (!email.includes('@') || email.startsWith('@')) {
+              setMessage('Please enter a valid email (e.g. user@gmail.com)');
+            } else {
+              setMessage('Unsupported domain use: gmail.com, outlook.com, wp.pl or onet.pl');
+            }
+            return;
+          }
     setMessage('');
     setIsError(false);
 
