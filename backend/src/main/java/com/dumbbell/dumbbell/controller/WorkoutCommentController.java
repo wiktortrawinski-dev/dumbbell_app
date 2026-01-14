@@ -30,7 +30,7 @@ public class WorkoutCommentController {
         return currentUser.getUserId();
     }
 
-    // GET: Pobierz wszystkie komentarze dla treningu
+    // GET:komentarze dla treningu
     @GetMapping("/workout/{workoutId}")
     public ResponseEntity<List<CommentResponse>> getComments(@PathVariable Long workoutId) {
         return ResponseEntity.ok(commentService.getCommentsForWorkout(workoutId));
