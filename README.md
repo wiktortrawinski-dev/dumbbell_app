@@ -60,12 +60,12 @@ Zależności backendowe pobierane są automatycznie przez Apache Maven na podsta
 Zależności frontendowe instalowane są automatycznie przy użyciu menedżera pakietów npm na podstawie pliku `package.json`.
 
 
-## Główne funkcjonalności:
+## Główne funkcjonalności na danych podstronach:
 
 ### HOME
 - wiadomość powitalna
 - data ostatniego treningu
-- ciekawostka wygenerowana przez ai
+- codzienna ciekawostka generowana przez OpenAI API
 - przycisk dodawania nowego treningu
 - rekordy w wyciskaniu, martwym ciągu i przysiadzie
 
