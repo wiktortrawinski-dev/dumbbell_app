@@ -32,7 +32,7 @@ class AuthControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private ObjectMapper objectMapper; // Służy do zamiany obiektów Java na JSON
+    private ObjectMapper objectMapper; // zamiana obiektów Java na JSON
 
     @MockBean
     private AuthService authService;
@@ -48,7 +48,7 @@ class AuthControllerTest {
 
     @Test
     void registerUser_ShouldReturnCreated() throws Exception {
-        // GIVEN - używamy konstruktora rekordu
+        // GIVEN
         RegisterRequest request = new RegisterRequest(
                 "testuser",
                 "test@gmail.com",

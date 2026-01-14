@@ -27,8 +27,7 @@ class AiControllerTest {
     @MockBean
     private JwtService jwtService;
 
-    // Tutaj kluczowa zmiana: używamy ogólnego interfejsu UserDetailsService
-    // Spring zastąpi oba znalezione beany tym jednym mockiem
+
     @MockBean
     private org.springframework.security.core.userdetails.UserDetailsService userDetailsService;
 

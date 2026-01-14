@@ -14,15 +14,13 @@ import org.springframework.http.MediaType;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.util.Optional;
-
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(CommunityController.class)
-@AutoConfigureMockMvc(addFilters = false) // Wyłączamy filtry, by uniknąć problemów z JWT w teście
+@AutoConfigureMockMvc(addFilters = false) // wyłączamy filtry JWT w teście
 class CommunityControllerTest {
 
     @Autowired
@@ -35,13 +33,13 @@ class CommunityControllerTest {
     private UserRepository userRepository;
 
     @MockBean
-    private JwtService jwtService; // Wymagane do startu kontekstu
+    private JwtService jwtService;
 
     @MockBean
-    private UserDetailsService userDetailsService; // Wymagane do startu kontekstu
+    private UserDetailsService userDetailsService;
 
     @Test
-    @WithMockUser(username = "testowyUzytkownik") // Symulujemy zalogowanego usera
+    @WithMockUser(username = "testowyUzytkownik")
     void getCommunityPage_ShouldReturnPageResponse() throws Exception {
         // GIVEN
         Long userId = 1L;
@@ -49,9 +47,7 @@ class CommunityControllerTest {
         fakeUser.setUserId(userId);
         fakeUser.setUsername("testowyUzytkownik");
 
-        // Przygotowujemy sztuczną odpowiedź DTO (załóżmy, że ma pusty konstruktor lub używamy mocka)
         CommunityPageResponse fakeResponse = new CommunityPageResponse();
-        // Ustaw pola w fakeResponse jeśli Twoje DTO na to pozwala
 
         when(userRepository.findByUsername("testowyUzytkownik")).thenReturn(Optional.of(fakeUser));
         when(communityService.getCommunityPage(userId)).thenReturn(fakeResponse);
