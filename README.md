@@ -12,5 +12,52 @@ Nasza aplikacja DUMBbell, to  narzędzie polepszające oraz ułatwiające trenow
 
 ## Technologie wybrane do pracy nad projektem:
 - Backend: Spring Boot
-- Frontend: JavaFx
-- Baza danych: PostgreSQL
+- Frontend: JavaScript (React), CSS
+- Baza danych: MySQL
+
+## Instrukcja instalacji
+Pierwszym krokiem, który należy wykonać, jest sklonowanie repozytorium
+projektu oraz utworzenie pliku o nazwie `.env` w głównym katalogu aplikacji.
+Plik ten odpowiada za konfigurację klucza szyfrującego tokeny JWT oraz innych
+niezbędnych zmiennych środowiskowych, takich jak dane logowania do bazy danych, 
+dane konfiguracyjne chmury w serwisie Cloudinary, a także klucz dostępu do usługi OpenAI.
+
+```bash
+git clone https://gitlab-stud.elka.pw.edu.pl/ptwarows/pap-project.git
+cd pap-project
+```
+
+```#.env
+# Database
+DB_URL=jdbc:mysql://localhost:3306/dumbbell
+DB_USERNAME=
+DB_PASSWORD=
+
+# Security & JWT
+JWT_SECRET=
+JWT_EXPIRATION=
+
+# Cloudinary
+CLOUDINARY_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+# OpenAI
+OPENAI_API_KEY=
+```
+
+## Wymagania systemowe
+
+- Java JDK 17+
+- Apache Maven
+- Node.js (npm)
+- MySQL
+
+## Instalacja zależności
+
+Zależności backendowe pobierane są automatycznie przez Apache Maven na podstawie pliku `pom.xml`.
+
+Zależności frontendowe instalowane są automatycznie przy użyciu menedżera pakietów npm na podstawie pliku `package.json`.
+
+
+### Główne funkcjonalności:
