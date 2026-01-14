@@ -60,4 +60,55 @@ Zależności backendowe pobierane są automatycznie przez Apache Maven na podsta
 Zależności frontendowe instalowane są automatycznie przy użyciu menedżera pakietów npm na podstawie pliku `package.json`.
 
 
-### Główne funkcjonalności:
+## Główne funkcjonalności:
+
+### HOME
+- wiadomość powitalna
+- data ostatniego treningu
+- ciekawostka wygenerowana przez ai
+- przycisk dodawania nowego treningu
+- rekordy w wyciskaniu, martwym ciągu i przysiadzie
+
+### FRIENDS
+- propozycje ludzi do obserwowania
+- treningi obserwowanych użytkowników
+- obserwowani użytkownicy
+- podgląd profilów użytkowników
+
+### WORKOUT
+- historia treningów
+- szablony oraz tworzenie szablonów
+- zbiór ćwiczeń oraz filmów instruktażowych do nich
+
+### STATISTICS
+- Ilość wykonanych treningów
+- rekordy
+- łącznie podniesiony ciężar
+- łączny czas treningów
+- średni czas treningu
+- data ostatniego treningu
+- wiele możliwych osiągnięć(np. ukończenie 50 treningów, podniesienie łącznie 100 000 kg)
+
+### PROFILE
+- profilowe oraz możliwość zmiany profilowego
+- zmiana hasła
+- licznik obserwujących i obserwowanych
+- bio i możliwość modyfikacji bio
+
+### Cechy użytkownika
+- nazwa
+- mail
+- hasło
+- bio
+- zdjęcie profilowe
+- ilość obserwowanych i obserwujących
+
+### Cechy treningu
+- tytuł
+- opis/notatka(niewidoczne dla innych)
+- czas rozpoczęcia treningu
+- długośc trwania treningu
+- wykonane ćwiczenia
+- wykonane serie ciężar x powtórzenia
+- polubienia
+- komentarze
