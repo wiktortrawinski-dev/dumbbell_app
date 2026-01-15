@@ -63,15 +63,15 @@ class StatsServiceTest {
         when(workoutRepository.getTotalVolumeByUserId(userId)).thenReturn(hugeVolume);
         when(workoutRepository.findTopByUserUserIdOrderByWorkoutDateDesc(userId)).thenReturn(Optional.empty());
 
-
+        
         org.mockito.Mockito.lenient().when(loggedSetRepository.findMaxWeightByUserIdAndExerciseDefinitionName(eq(userId), anyString()))
                 .thenReturn(Optional.of(0));
-
+        
         StatsResponse response = statsService.calculateUserStats(userId);
-
+        
         System.out.println("Dostępne osiągnięcia w teście: ");
         response.getAchievements().forEach(a -> System.out.println("ID: " + a.getId() + ", Name: " + a.getName()));
-
+        
         AchievementDTO beastBadge = response.getAchievements().stream()
                 .filter(a -> a.getId().contains("BEAST") || a.getName().contains("Beast"))
                 .findFirst()
@@ -89,9 +89,9 @@ class StatsServiceTest {
 
         org.mockito.Mockito.lenient().when(loggedSetRepository.findMaxWeightByUserIdAndExerciseDefinitionName(eq(userId), anyString()))
                 .thenReturn(Optional.of(0));
-
+        
         StatsResponse response = statsService.calculateUserStats(userId);
-
+        
         Optional<AchievementDTO> friendBadge = response.getAchievements().stream()
                 .filter(a -> a.getId().contains("SOCIAL") || a.getId().contains("FRIEND") || a.getDescription().contains("znajomych"))
                 .findFirst();
@@ -112,9 +112,9 @@ class StatsServiceTest {
 
         org.mockito.Mockito.lenient().when(loggedSetRepository.findMaxWeightByUserIdAndExerciseDefinitionName(eq(userId), anyString()))
                 .thenReturn(Optional.of(0));
-
+        
         StatsResponse response = statsService.calculateUserStats(userId);
-
+        
         boolean hasTemplateBadge = response.getAchievements().stream()
                 .anyMatch(a -> a.isUnlocked() && (a.getId().contains("TEMPLATE") || a.getDescription().contains("szablon")));
     }
@@ -128,9 +128,9 @@ class StatsServiceTest {
 
         org.mockito.Mockito.lenient().when(loggedSetRepository.findMaxWeightByUserIdAndExerciseDefinitionName(eq(userId), anyString()))
                 .thenReturn(Optional.of(0));
-
-        StatsResponse response = statsService.calculateUserStats(userId);
         
+        StatsResponse response = statsService.calculateUserStats(userId);
+
         assertEquals(BigDecimal.ZERO, response.getTotalWeight());
     }
 }

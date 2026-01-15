@@ -80,7 +80,8 @@ public class StatsService {
         // Upewnij się, że masz tę metodę w WorkoutRepository (zwraca List<LocalDateTime>)
         List<LocalDateTime> workoutTimes = workoutRepository.findAllStartTimesByUserId(userId);
 
-        long totalWorkoutTime = workoutRepository.sumAllSecondsDurationByUserId(userId);
+        Long totalTime = workoutRepository.sumAllSecondsDurationByUserId(userId);
+        long totalWorkoutTime = (totalTime != null) ? totalTime : 0L;
 
         long averageWorkoutTime = (totalWorkouts > 0) ? (totalWorkoutTime / totalWorkouts) : 0;
 
