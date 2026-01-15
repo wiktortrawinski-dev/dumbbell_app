@@ -67,8 +67,8 @@ public class WorkoutService3 {
                     for (LoggedSetDTO setReq : exReq.getSets()) {
                         LoggedSet loggedSet = LoggedSet.builder()
                                 .reps(setReq.getReps())
-                                .weight(setReq.getWeight()) // Konwersja z double/float na BigDecimal
-                                .setNumber(setCounter++) // Używamy Twojej nazwy pola: setNumber
+                                .weight(setReq.getWeight())
+                                .setNumber(setCounter++)
                                 .loggedExercise(loggedExercise)
                                 .build();
 
@@ -118,7 +118,6 @@ public class WorkoutService3 {
         Workout workout = workoutRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Workout not found"));
 
-        // Mapowanie encji na DTO
         return WorkoutDetailsDTO.builder()
                 .workoutId(workout.getWorkoutId())
                 .title(workout.getTitle())
