@@ -69,6 +69,7 @@ public class CommunityService {
 
         return WorkoutFeedResponse.builder()
                 .workoutId(workout.getWorkoutId())
+                .userId(workout.getUser().getUserId())
                 .username(workout.getUser().getUsername())
                 .profilePictureUrl(workout.getUser().getProfilePictureUrl())
                 .title(workout.getTitle())

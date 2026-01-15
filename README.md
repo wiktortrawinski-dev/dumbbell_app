@@ -80,19 +80,55 @@ npm run dev
 
 
 
-### Główne funkcjonalności:
-- Zapisywanie treningu, szczegóły każdego wykonywanego ćwiczenia(ilość serii, ciężar)
-- rejestracja i logowanie użytkowników
-- Historia treningów użytkownika
-- Statystyki treningów(podniesiony ciężar, średnia długość treningu, itd.)
-- Achievementy
-- codzienne tipy/ciekawostki
-- funkcja znajomości(obserwowanie/ zaprzestanie obserwowania użytkowników)
-- przeglądanie treningów osób obserwowanych jak i ich profile
-- Reakcje i komentowanie treningów
-- tworzenie i używanie szablonów treningowych
-- filmy instruktażowe do ćwiczeń
+## Główne funkcjonalności na danych podstronach:
+
+### HOME
+- wiadomość powitalna
+- data ostatniego treningu
+- codzienna ciekawostka generowana przez OpenAI API
+- przycisk dodawania nowego treningu
+- rekordy w wyciskaniu, martwym ciągu i przysiadzie
+
+### FRIENDS
+- propozycje ludzi do obserwowania
+- treningi obserwowanych użytkowników
+- obserwowani użytkownicy
+- podgląd profilów użytkowników
+
+### WORKOUT
+- historia treningów
+- szablony oraz tworzenie szablonów
+- zbiór ćwiczeń oraz filmów instruktażowych do nich
+
+### STATISTICS
+- Ilość wykonanych treningów
+- rekordy
+- łącznie podniesiony ciężar
+- łączny czas treningów
+- średni czas treningu
+- data ostatniego treningu
+- wiele możliwych osiągnięć(np. ukończenie 50 treningów, podniesienie łącznie 100 000 kg)
+
+### PROFILE
+- profilowe oraz możliwość zmiany profilowego
 - zmiana hasła
-- ustawianie profilowego
+- licznik obserwujących i obserwowanych
+- bio i możliwość modyfikacji bio
 
+### Cechy użytkownika
+- nazwa
+- mail
+- hasło
+- bio
+- zdjęcie profilowe
+- ilość obserwowanych i obserwujących
 
+### Cechy treningu
+- tytuł
+- opis/notatka(niewidoczne dla innych)
+- czas rozpoczęcia treningu
+- długośc trwania treningu
+- wykonane ćwiczenia
+- wykonane serie ciężar x powtórzenia
+- polubienia
+- komentarze

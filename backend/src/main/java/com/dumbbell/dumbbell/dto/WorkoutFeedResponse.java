@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 public class WorkoutFeedResponse {
 
     private Long workoutId;
+    private Long userId;
     private String username;
     private String profilePictureUrl;
 
