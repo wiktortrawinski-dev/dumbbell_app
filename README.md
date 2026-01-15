@@ -62,12 +62,14 @@ Zależności frontendowe instalowane są automatycznie przy użyciu menedżera p
 ## Uruchomienie aplikacji
 Backend oraz frontend powinny być uruchomione równocześnie w oddzielnych terminalach.
 
+# Backend
 ```bash
-Backend
 
 cd backend
 mvn spring-boot:run
 ```
+
+# Frontend
 ```bash
 Frontend
 
