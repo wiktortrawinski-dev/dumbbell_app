@@ -63,20 +63,15 @@ class StatsServiceTest {
         when(workoutRepository.getTotalVolumeByUserId(userId)).thenReturn(hugeVolume);
         when(workoutRepository.findTopByUserUserIdOrderByWorkoutDateDesc(userId)).thenReturn(Optional.empty());
 
-        // Dodajemy stub dla maxów, żeby Mockito nie krzyczało o strict stubbing (nawet jeśli tu nie sprawdzamy maxów)
-        // Używamy lenient(), żeby test nie wybuchł, jeśli metoda nie zostanie wywołana
+
         org.mockito.Mockito.lenient().when(loggedSetRepository.findMaxWeightByUserIdAndExerciseDefinitionName(eq(userId), anyString()))
                 .thenReturn(Optional.of(0));
 
-        // ACT
         StatsResponse response = statsService.calculateUserStats(userId);
 
-        // DEBUG: Wypiszmy co mamy, jeśli test nie działa
         System.out.println("Dostępne osiągnięcia w teście: ");
         response.getAchievements().forEach(a -> System.out.println("ID: " + a.getId() + ", Name: " + a.getName()));
 
-        // ASSERT
-        // Szukamy osiągnięcia, które w nazwie lub ID ma "Beast" (jest bezpieczniej)
         AchievementDTO beastBadge = response.getAchievements().stream()
                 .filter(a -> a.getId().contains("BEAST") || a.getName().contains("Beast"))
                 .findFirst()
@@ -95,11 +90,8 @@ class StatsServiceTest {
         org.mockito.Mockito.lenient().when(loggedSetRepository.findMaxWeightByUserIdAndExerciseDefinitionName(eq(userId), anyString()))
                 .thenReturn(Optional.of(0));
 
-        // ACT
         StatsResponse response = statsService.calculateUserStats(userId);
 
-        // ASSERT
-        // Szukamy czegokolwiek co wygląda na osiągnięcie społeczne
         Optional<AchievementDTO> friendBadge = response.getAchievements().stream()
                 .filter(a -> a.getId().contains("SOCIAL") || a.getId().contains("FRIEND") || a.getDescription().contains("znajomych"))
                 .findFirst();
@@ -121,10 +113,8 @@ class StatsServiceTest {
         org.mockito.Mockito.lenient().when(loggedSetRepository.findMaxWeightByUserIdAndExerciseDefinitionName(eq(userId), anyString()))
                 .thenReturn(Optional.of(0));
 
-        // ACT
         StatsResponse response = statsService.calculateUserStats(userId);
 
-        // ASSERT
         boolean hasTemplateBadge = response.getAchievements().stream()
                 .anyMatch(a -> a.isUnlocked() && (a.getId().contains("TEMPLATE") || a.getDescription().contains("szablon")));
     }
@@ -139,10 +129,8 @@ class StatsServiceTest {
         org.mockito.Mockito.lenient().when(loggedSetRepository.findMaxWeightByUserIdAndExerciseDefinitionName(eq(userId), anyString()))
                 .thenReturn(Optional.of(0));
 
-        // ACT
         StatsResponse response = statsService.calculateUserStats(userId);
-
-        // ASSERT
+        
         assertEquals(BigDecimal.ZERO, response.getTotalWeight());
     }
 }
