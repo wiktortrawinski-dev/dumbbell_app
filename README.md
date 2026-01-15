@@ -17,10 +17,10 @@ Nasza aplikacja DUMBbell, to  narzędzie polepszające oraz ułatwiające trenow
 
 ## Instrukcja instalacji
 Pierwszym krokiem, który należy wykonać, jest sklonowanie repozytorium
-projektu oraz utworzenie pliku o nazwie `.env` w głównym katalogu aplikacji.
+projektu oraz utworzenie pliku o nazwie `.env` w głównym katalogu aplikacji. W katalogu backend jest przykładowy plik `.env.example`.
 Plik ten odpowiada za konfigurację klucza szyfrującego tokeny JWT oraz innych
 niezbędnych zmiennych środowiskowych, takich jak dane logowania do bazy danych, 
-dane konfiguracyjne chmury w serwisie Cloudinary, a także klucz dostępu do usługi OpenAI.
+dane konfiguracyjne chmury w serwisie Cloudinary, a także klucz dostępu do API OpenAI.
 
 ```bash
 git clone https://gitlab-stud.elka.pw.edu.pl/ptwarows/pap-project.git
@@ -59,5 +59,38 @@ Zależności backendowe pobierane są automatycznie przez Apache Maven na podsta
 
 Zależności frontendowe instalowane są automatycznie przy użyciu menedżera pakietów npm na podstawie pliku `package.json`.
 
+## Uruchomienie aplikacji
+Backend oraz frontend powinny być uruchomione równocześnie w oddzielnych terminalach.
+
+```bash
+Backend
+
+cd backend
+mvn spring-boot:run
+```
+```bash
+Frontend
+
+cd frontend
+npm install  # zainstalowanie zależności
+npm run dev
+```
+
+
 
 ### Główne funkcjonalności:
+- Zapisywanie treningu, szczegóły każdego wykonywanego ćwiczenia(ilość serii, ciężar)
+- rejestracja i logowanie użytkowników
+- Historia treningów użytkownika
+- Statystyki treningów(podniesiony ciężar, średnia długość treningu, itd.)
+- Achievementy
+- codzienne tipy/ciekawostki
+- funkcja znajomości(obserwowanie/ zaprzestanie obserwowania użytkowników)
+- przeglądanie treningów osób obserwowanych jak i ich profile
+- Reakcje i komentowanie treningów
+- tworzenie i używanie szablonów treningowych
+- filmy instruktażowe do ćwiczeń
+- zmiana hasła
+- ustawianie profilowego
+
+
