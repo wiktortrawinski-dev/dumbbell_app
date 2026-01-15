@@ -132,3 +132,6 @@ npm run dev
 - wykonane serie ciężar x powtórzenia
 - polubienia
 - komentarze
+
+### Daily Tip - ciekawostka od ai
+Dzięki połączeniu z OpenAI API, na stronie głównej wyświetlana jest sekcja Daily Tip, która każdego dnia serwuje nową, motywującą ciekawostkę treningową. Funkcja ta pozwala użytkownikom poszerzać swoją wiedzę o fitnessie przy każdym logowaniu.
