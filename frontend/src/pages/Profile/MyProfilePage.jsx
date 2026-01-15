@@ -92,9 +92,9 @@ const MyProfilePage = () => {
 
 
            setProfile({ ...profile, profilePictureUrl: data.photoUrl });
-           alert("Photo updated!");
+           // alert("Photo updated!");
        } catch (error) {
-           alert("Error updating photo");
+           // alert("Error updating photo");
            console.error(error);
        }finally{
            setIsUploading(false);
