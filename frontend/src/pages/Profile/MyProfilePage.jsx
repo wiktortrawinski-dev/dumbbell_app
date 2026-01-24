@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import UserService from '../../services/userService';
 import './MyProfilePage.css';
+import {validatePassword} from '../../utils/validatepassword';
 
 const MyProfilePage = () => {
     const [profile, setProfile] = useState({
@@ -27,6 +28,8 @@ const MyProfilePage = () => {
 
     const navigate = useNavigate();
     const BIO_LIMIT = 200;
+
+    const { score } = validatePassword(passwordData.newPassword);
 
     useEffect(() => {
         const fetchProfile = async () => {
@@ -59,6 +62,13 @@ const MyProfilePage = () => {
             setPasswordStatus({ message: "Passwords are not identical!", type: 'error' });
             return;
         }
+        if (score < 4) {
+                    setPasswordStatus({
+                        message: "Password too weak! Need 8+ chars, upper case, number & special char.",
+                        type: 'error'
+                    });
+                    return;
+                }
         try {
 
             await UserService.changePassword({

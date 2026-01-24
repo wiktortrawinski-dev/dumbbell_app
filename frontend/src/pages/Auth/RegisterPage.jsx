@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './RegisterPage.css';
 import axios from 'axios';
+import {validatePassword} from '../../utils/validatepassword';
 
 const RegisterPage = () => {
   const [username, setUsername] = useState('');
@@ -10,6 +11,7 @@ const RegisterPage = () => {
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const navigate = useNavigate();
+  const [passwordStrength, setPasswordStrength] = useState('');
 
 
   useEffect(() => {
@@ -23,19 +25,26 @@ const RegisterPage = () => {
     }
   }, [message]);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const emailRegex = /^[A-Za-z0-9._%+-]+@(gmail\.com|outlook\.com|wp\.pl|onet\.pl)$/;
-        if (!emailRegex.test(email)) {
-            setIsError(true);
+const handleSubmit = (e) => {
+  e.preventDefault();
 
-            if (!email.includes('@') || email.startsWith('@')) {
-              setMessage('Please enter a valid email (e.g. user@gmail.com)');
-            } else {
-              setMessage('Unsupported domain use: gmail.com, outlook.com, wp.pl or onet.pl');
-            }
-            return;
-          }
+  const emailRegex = /^[A-Za-z0-9._%+-]+@(gmail\.com|outlook\.com|wp\.pl|onet\.pl)$/;
+  if (!emailRegex.test(email)) {
+    setIsError(true);
+    if (!email.includes('@') || email.startsWith('@')) {
+      setMessage('Please enter a valid email (e.g. user@gmail.com)');
+    } else {
+      setMessage('Unsupported domain: use gmail.com, outlook.com, wp.pl or onet.pl');
+    }
+    return;
+  }
+
+    const { score } = validatePassword(password);
+        if (score < 4) {
+        setIsError(true);
+        setMessage('Password is too weak! Use: 8+ chars, uppercase, number, and special char.');
+        return;
+    }
     setMessage('');
     setIsError(false);
 
