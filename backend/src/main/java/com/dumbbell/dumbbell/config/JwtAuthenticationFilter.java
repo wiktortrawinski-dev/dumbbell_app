@@ -38,20 +38,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         final String jwt;
         final String username;
 
-        // 1. Walidacja nagłówka: Musi istnieć i zaczynać się od "Bearer "
+        // walidacja nagłówka: Musi istnieć i zaczynać się od "Bearer "
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
         }
 
         try {
-            // 2. Wyciągnięcie tokena
+            //wyciągnięcie tokena
             jwt = authHeader.substring(7);
 
 
             username = jwtService.extractUsername(jwt);
 
-            // 4. Standardowa weryfikacja (jak w poprzednim kodzie)
+            // standardowa weryfikacja
             if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = this.userDetailsService.loadUserByUsername(username);
 
@@ -67,7 +67,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         } catch (Exception e) {
 
-            System.out.println("Błąd weryfikacji JWT: " + e.getMessage());
+            System.out.println("Error verification JWT: " + e.getMessage());
         }
 
         filterChain.doFilter(request, response);
