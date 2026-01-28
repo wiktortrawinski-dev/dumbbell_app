@@ -134,13 +134,15 @@
     margin-top: 90px;
     padding: 0 10px;
     min-width: 100%;
+    text-align: left;
 
 }
 
-.links a {
+.links a:first-child {
     font-size: 0.75em;
     color: #8f8f8f;
     text-decoration: none;
+    margin-right: auto;
 }
 
 .links a:hover { color: #fff; }
