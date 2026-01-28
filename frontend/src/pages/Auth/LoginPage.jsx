@@ -6,11 +6,20 @@ import './LoginPage.css';
 const LoginPage = () => {
   const navigate = useNavigate();
 
+  // 1. Podstawowe stany
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
 
+  // 2. Sterowanie widokiem: 'login', 'forgot', 'reset'
+  const [view, setView] = useState('login');
+
+  // 3. Dane do resetu
+  const [email, setEmail] = useState('');
+  const [token, setToken] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   useEffect(() => {
     if (message) {
@@ -18,121 +27,148 @@ const LoginPage = () => {
         setMessage('');
         setIsError(false);
       }, 3000);
-
-
       return () => clearTimeout(timer);
     }
   }, [message]);
 
+  // FUNKCJA 1: Logowanie
   const handleSubmit = (e) => {
     e.preventDefault();
     setMessage('');
     setIsError(false);
-
-    const loginData = { username, password };
-
-    axios.post('/api/auth/login', loginData)
+    axios.post('/api/auth/login', { username, password })
       .then(response => {
-
-        console.log("Response from server successful login:", response.data);
         const token = response.data.token;
-        console.log("Token value:", token);
-        if (token && typeof token === 'string' && token.includes('.')) {
+        if (token) {
              localStorage.setItem('authToken', token);
-
-             if (response.data.user) {
-                 localStorage.setItem('user', JSON.stringify(response.data.user));
-             }
-
-        } else {
-
-             setMessage('Authorization error: The server did not return a valid token.');
-             setIsError(true);
-             return;
+             if (response.data.user) localStorage.setItem('user', JSON.stringify(response.data.user));
+             setMessage('Login successful!');
+             setTimeout(() => navigate('/home'), 1500);
         }
-
-
-        setMessage('Login successful! Redirecting...');
-        setIsError(false);
-
-
-        setTimeout(() => {
-             navigate('/home');
-        }, 1500);
-
       })
       .catch(error => {
         setIsError(true);
-
-        console.error("Login Error Details:", error.response);
-
-          if (error.response) {
-            const status = error.response.status;
-            const serverMessage = error.response.data.message;
-
-            if (status === 401 || status === 404) {
-              setMessage("Incorrect username or password");
-            } else if (serverMessage) {
-              setMessage(serverMessage);
-            } else {
-              setMessage(`Server error: ${status}. Please try again.`);
-            }
-          } else if (error.request) {
-
-            setMessage("No response from server. Check your connection.");
-          } else {
-            setMessage("An error occurred during login.");
-          }
+        setMessage(error.response?.data?.message || "Login failed");
       });
   };
 
- return (
-     <div className="login-page">
-       <div className="box">
-         <span className="borderLine"></span>
-         <form onSubmit={handleSubmit}>
-           <h2>Sign in</h2>
+  // FUNKCJA 2: Prośba o kod (Forgot Password)
+  const handleForgotPassword = (e) => {
+    e.preventDefault();
+    axios.post('/api/auth/forgot-password', { email })
+      .then(() => {
+        setMessage('Code sent! Check your email.');
+        setIsError(false);
+        setView('reset'); // Przejdź do pola wpisywania kodu
+      })
+      .catch(() => {
+        setMessage('Error occurred. Try again.');
+        setIsError(true);
+      });
+  };
 
-           {message && (
-             <div className={`status-message ${isError ? 'error' : 'success'}`}>
-               {message}
-             </div>
-           )}
+  // FUNKCJA 3: Ustawienie nowego hasła
+  const handleResetPassword = (e) => {
+    e.preventDefault();
+    if (newPassword !== confirmPassword) {
+      setMessage("Passwords do not match!");
+      setIsError(true);
+      return;
+    }
+    axios.post('/api/auth/reset-password', { token, newPassword })
+      .then(() => {
+        setMessage('Password changed! You can login now.');
+        setIsError(false);
+        setView('login');
+      })
+      .catch(() => {
+        setMessage('Invalid token or error.');
+        setIsError(true);
+      });
+  };
 
-           <div className="inputBox">
-             <input
-               type="text"
-               required
-               placeholder=" "
-               value={username}
-               onChange={(e) => setUsername(e.target.value)}
-             />
-             <span>Username</span>
-             <i></i>
-           </div>
+  return (
+    <div className="login-page">
+      <div className="box">
+        <span className="borderLine"></span>
 
-           <div className="inputBox">
-             <input
-               type="password"
-               required
-               placeholder=" "
-               value={password}
-               onChange={(e) => setPassword(e.target.value)}
-             />
-             <span>Password</span>
-             <i></i>
-           </div>
+        <form onSubmit={
+          view === 'login' ? handleSubmit :
+          view === 'forgot' ? handleForgotPassword :
+          handleResetPassword
+        }>
+          <h2>
+            {view === 'login' && 'Sign in'}
+            {view === 'forgot' && 'Reset Request'}
+            {view === 'reset' && 'New Password'}
+          </h2>
 
-           <div className="links">
-             <span></span>
-             <a href="/register">Sign up</a>
-           </div>
+          {message && (
+            <div className={`status-message ${isError ? 'error' : 'success'}`}>
+              {message}
+            </div>
+          )}
 
-           <input type="submit" id="submit" value="Login" />
-         </form>
-       </div>
-     </div>
-   );
- };
+          {/* WIDOK: LOGOWANIE */}
+          {view === 'login' && (
+            <>
+              <div className="inputBox">
+                <input type="text" required value={username} onChange={(e) => setUsername(e.target.value)} />
+                <span>Username</span><i></i>
+              </div>
+              <div className="inputBox">
+                <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+                <span>Password</span><i></i>
+              </div>
+              <div className="links">
+                <a href="#" onClick={(e) => { e.preventDefault(); setView('forgot'); }}>Forgot Password?</a>
+                <a href="/register">Sign up</a>
+              </div>
+              <input type="submit" id="submit" value="Login" />
+            </>
+          )}
 
- export default LoginPage;
+          {/* WIDOK: PODAWANIE MAILA */}
+          {view === 'forgot' && (
+            <>
+              <div className="inputBox">
+                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                <span>Email Address</span><i></i>
+              </div>
+              <div className="links">
+                <a href="#" onClick={(e) => { e.preventDefault(); setView('login'); }}>Back to Login</a>
+                <span></span>
+              </div>
+              <input type="submit" id="submit" value="Send Code" />
+            </>
+          )}
+
+          {/* WIDOK: WPISYWANIE KODU I NOWEGO HASŁA */}
+          {view === 'reset' && (
+            <>
+              <div className="inputBox">
+                <input type="text" required value={token} onChange={(e) => setToken(e.target.value)} />
+                <span>Reset Token</span><i></i>
+              </div>
+              <div className="inputBox">
+                <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+                <span>New Password</span><i></i>
+              </div>
+              <div className="inputBox">
+                <input type="password" required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+                <span>Confirm Password</span><i></i>
+              </div>
+              <div className="links">
+                <a href="#" onClick={(e) => { e.preventDefault(); setView('forgot'); }}>Resend Code</a>
+                <span></span>
+              </div>
+              <input type="submit" id="submit" value="Update Password" />
+            </>
+          )}
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default LoginPage;
