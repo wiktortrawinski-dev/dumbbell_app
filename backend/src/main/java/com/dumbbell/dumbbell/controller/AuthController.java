@@ -57,7 +57,7 @@ public class AuthController {
             // Wyślij maila
             sendEmail(user.getEmailAddress(), code);
 
-            return ResponseEntity.ok(Map.of("message", "Kod został wysłany na Twój e-mail."));
+            return ResponseEntity.ok(Map.of("message", "Code has been send on your email."));
         }).orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "Nie znaleziono użytkownika z tym mailem.")));
     }
 
@@ -83,8 +83,8 @@ public class AuthController {
     private void sendEmail(String to, String code) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(to);
-        message.setSubject("Kod do resetowania hasła");
-        message.setText("Twój kod resetujący to: " + code + "\nKod jest ważny przez 15 minut.");
+        message.setSubject("Code for reseting your password.");
+        message.setText("Your code: " + code + "\nCode is working for 15 minutes.");
         mailSender.send(message);
     }
 
