@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './LoginPage.css';
+import {validatePassword} from '../../utils/validatepassword';
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -75,6 +76,12 @@ const LoginPage = () => {
       setIsError(true);
       return;
     }
+    const { score } = validatePassword(newPassword);
+            if (score < 4) {
+            setIsError(true);
+            setMessage('Password is too weak! Use: 8+ chars, uppercase, number, and special char.');
+            return;
+        }
     axios.post('/api/auth/reset-password', { token, newPassword })
       .then(() => {
         setMessage('Password changed! You can login now.');
