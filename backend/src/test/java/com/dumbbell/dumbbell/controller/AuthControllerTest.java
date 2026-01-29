@@ -3,6 +3,7 @@ package com.dumbbell.dumbbell.controller;
 import com.dumbbell.dumbbell.dto.LoginRequest;
 import com.dumbbell.dumbbell.dto.RegisterRequest;
 import com.dumbbell.dumbbell.entity.User;
+import com.dumbbell.dumbbell.repository.PasswordResetTokenRepository;
 import com.dumbbell.dumbbell.repository.UserRepository;
 import com.dumbbell.dumbbell.service.AuthService;
 import com.dumbbell.dumbbell.service.JwtService;
@@ -45,6 +46,15 @@ class AuthControllerTest {
 
     @MockBean
     private UserDetailsService userDetailsService;
+
+    @MockBean
+    private PasswordResetTokenRepository passwordResetTokenRepository;
+
+    @MockBean
+    private org.springframework.mail.javamail.JavaMailSender javaMailSender;
+
+    @MockBean
+    private org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
     @Test
     void registerUser_ShouldReturnCreated() throws Exception {
